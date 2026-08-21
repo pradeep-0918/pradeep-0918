@@ -448,32 +448,15 @@ Selected among **800+ candidates**
 * [ ] 🌱 Contribute to Open Source
 * [ ] 💼 Crack top technology companies
 
----
-
-# 📈 GitHub Statistics
-
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=pradeep-0918&show_icons=true&theme=tokyonight&hide_border=true&count_private=true" height="180"/>
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=pradeep-0918&layout=compact&theme=tokyonight&hide_border=true" height="180"/>
-</p>
-
----
-
-# 🔥 Contribution Streak
-
-<p align="center">
-  <img src="https://streak-stats.demolab.com?user=pradeep-0918&theme=tokyonight&hide_border=true" />
-</p>
-
----
-
 # 🐍 Contribution Snake
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/pradeep-0918/pradeep-0918/output/github-contribution-grid-snake.svg" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/pradeep-0918/pradeep-0918/output/github-contribution-grid-snake-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/pradeep-0918/pradeep-0918/output/github-contribution-grid-snake.svg">
+    <img alt="GitHub Contribution Snake" src="https://raw.githubusercontent.com/pradeep-0918/pradeep-0918/output/github-contribution-grid-snake.svg">
+  </picture>
 </p>
-
----
 
 # 💡 Engineering Philosophy
 
