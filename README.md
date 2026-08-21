@@ -1,4 +1,4 @@
-# 👋 Hi, I'm Pradeep L
+# 👋 Hi, I'm Pradeep Loganathan!!
 
 <p align="center">
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=24&pause=1000&center=true&vCenter=true&width=850&lines=Data+Engineer+Fresher;Machine+Learning+Enthusiast;Big+Data+%7C+Python+%7C+SQL;Kafka+%7C+Spark+%7C+PostgreSQL;Real-Time+Data+Engineering+%F0%9F%9A%80" />
@@ -18,21 +18,17 @@
 
 ---
 
-## 🧑‍💻 About Me
+## About Me
 
-🎓 Pre-final year **Computer Science Engineering student** at **SRM TRP Engineering College, Trichy**
+Pre-final year **Computer Science Engineering student** at **SRM TRP Engineering College, Trichy**
 
 📊 **Data Engineer Fresher | Machine Learning Enthusiast**
 
-⚡ Hands-on experience building **real-time data pipelines** using Kafka, Spark, and PostgreSQL.
-
-🐍 Experienced with Python-based data workflows, ML models, data cleaning, and feature engineering.
-
-🧠 Solved **120+ DSA problems** and **50+ SQL problems**.
-
-🏆 Finalist in **two national-level hackathons**.
-
-🌱 Currently focused on **Data Engineering, Big Data, Real-Time Processing, SQL, Cloud, and Machine Learning**.
+Hands-on experience building **real-time data pipelines** using Kafka, Spark, and PostgreSQL.
+Experienced with Python-based data workflows, ML models, data cleaning, and feature engineering.
+Solved **200+ DSA problems** and **50+ SQL problems**.
+Finalist in **two national-level hackathons**.
+Currently focused on **Data Engineering, Big Data, Real-Time Processing, SQL, Cloud, and Machine Learning**.
 
 ---
 
