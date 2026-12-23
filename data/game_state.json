@@ -1,8 +1,8 @@
 {
   "board": [
+    "X",
     "",
-    "",
-    "",
+    "O",
     "",
     "X",
     "",
@@ -20,7 +20,7 @@
     "human_wins": 0,
     "bot_wins": 0,
     "draws": 0,
-    "moves": 2
+    "moves": 4
   },
-  "message": "Your turn (X) \u2014 click an open cell!"
+  "message": "@pradeep-0918 took #1, Bot took #3. Your turn!"
 }

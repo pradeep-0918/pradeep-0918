@@ -61,7 +61,7 @@
 
 | | | |
 |:---:|:---:|:---:|
-| [Play 1](https://github.com/pradeep-0918/pradeep-0918/issues/new?title=tictactoe%3Amove%3A0&body=Click+%22Submit+new+issue%22+to+play+cell+1!) | [Play 2](https://github.com/pradeep-0918/pradeep-0918/issues/new?title=tictactoe%3Amove%3A1&body=Click+%22Submit+new+issue%22+to+play+cell+2!) | [Play 3](https://github.com/pradeep-0918/pradeep-0918/issues/new?title=tictactoe%3Amove%3A2&body=Click+%22Submit+new+issue%22+to+play+cell+3!) |
+| **X** | [Play 2](https://github.com/pradeep-0918/pradeep-0918/issues/new?title=tictactoe%3Amove%3A1&body=Click+%22Submit+new+issue%22+to+play+cell+2!) | **O** |
 | [Play 4](https://github.com/pradeep-0918/pradeep-0918/issues/new?title=tictactoe%3Amove%3A3&body=Click+%22Submit+new+issue%22+to+play+cell+4!) | **X** | [Play 6](https://github.com/pradeep-0918/pradeep-0918/issues/new?title=tictactoe%3Amove%3A5&body=Click+%22Submit+new+issue%22+to+play+cell+6!) |
 | [Play 7](https://github.com/pradeep-0918/pradeep-0918/issues/new?title=tictactoe%3Amove%3A6&body=Click+%22Submit+new+issue%22+to+play+cell+7!) | [Play 8](https://github.com/pradeep-0918/pradeep-0918/issues/new?title=tictactoe%3Amove%3A7&body=Click+%22Submit+new+issue%22+to+play+cell+8!) | **O** |
 
