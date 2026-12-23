@@ -75,12 +75,12 @@
 
 | Repository | Language | Updated |
 |---|---|---|
-| [`zippto-night-owl`](https://github.com/pradeep-0918/zippto-night-owl) | Python | Dec 23 |
-| [`personal-mastery-os`](https://github.com/pradeep-0918/personal-mastery-os) | Docs / SQL | Nov 18 |
-| [`CN-Website`](https://github.com/pradeep-0918/CN-Website) — Mastering Computer Networks | TypeScript | Oct 19 |
-| [`MK_Group_Innovations`](https://github.com/pradeep-0918/MK_Group_Innovations) | Docs / SQL | Sep 25 |
-| [`Real_Time_Clickstream_Analytics_Pipeline-`](https://github.com/pradeep-0918/Real_Time_Clickstream_Analytics_Pipeline-) — A real-time data engineering pipeline that captures user clickstream eve… | Docs / SQL | Sep 20 |
-| [`HCL`](https://github.com/pradeep-0918/HCL) — Preparation for HCL on-Campus Placement Obsidian Notes... | Docs / SQL | Aug 24 |
+| [`Obsidian-Notes-For-DataEngineer`](https://github.com/pradeep-0918/Obsidian-Notes-For-DataEngineer) — Structured Obsidian vault covering SQL, Apache Spark, Kafka, Computer Ne… | Docs / SQL | Dec 23 |
+| [`HCL`](https://github.com/pradeep-0918/HCL) — Structured Obsidian notes and roadmap for HCL on-campus placement prepar… | Docs / SQL | Dec 23 |
+| [`SCT_ML_04`](https://github.com/pradeep-0918/SCT_ML_04) — SkillCraft Technology ML Task 4: Hand gesture recognition model in Pytho… | Python | Dec 23 |
+| [`SCT_-ML_03`](https://github.com/pradeep-0918/SCT_-ML_03) — SkillCraft Technology ML Task 3: SVM image classifier for cats vs. dogs | Jupyter Notebook | Dec 23 |
+| [`SCT_ML_02`](https://github.com/pradeep-0918/SCT_ML_02) — SkillCraft Technology ML Task 2: Customer segmentation using K-Means clu… | Jupyter Notebook | Dec 23 |
+| [`SCT_ML_01`](https://github.com/pradeep-0918/SCT_ML_01) — SkillCraft Technology ML Task 1: House price prediction using regression… | Jupyter Notebook | Dec 23 |
 
 <!-- AUTO:RECENT:END -->
 

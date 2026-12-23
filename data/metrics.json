@@ -19,219 +19,219 @@
     ],
     "recent": [
       {
-        "name": "pradeep-0918",
-        "description": "i'm pradeep",
-        "url": "https://github.com/pradeep-0918/pradeep-0918",
-        "language": "Python",
-        "stars": 0,
-        "forks": 0,
-        "pushed_at": "2026-12-23",
-        "archived": false
-      },
-      {
-        "name": "zippto-night-owl",
-        "description": "",
-        "url": "https://github.com/pradeep-0918/zippto-night-owl",
-        "language": "Python",
-        "stars": 0,
-        "forks": 0,
-        "pushed_at": "2026-12-23",
-        "archived": false
-      },
-      {
-        "name": "Birthday_wish",
-        "description": "Birthday",
-        "url": "https://github.com/pradeep-0918/Birthday_wish",
-        "language": "TypeScript",
-        "stars": 0,
-        "forks": 0,
-        "pushed_at": "2026-12-20",
-        "archived": false
-      },
-      {
-        "name": "personal-mastery-os",
-        "description": "",
-        "url": "https://github.com/pradeep-0918/personal-mastery-os",
-        "language": "",
-        "stars": 0,
-        "forks": 0,
-        "pushed_at": "2026-11-18",
-        "archived": false
-      },
-      {
-        "name": "CN-Website",
-        "description": "Mastering Computer Networks",
-        "url": "https://github.com/pradeep-0918/CN-Website",
-        "language": "TypeScript",
-        "stars": 0,
-        "forks": 0,
-        "pushed_at": "2026-10-19",
-        "archived": false
-      },
-      {
-        "name": "MK_Group_Innovations",
-        "description": "",
-        "url": "https://github.com/pradeep-0918/MK_Group_Innovations",
-        "language": "",
-        "stars": 0,
-        "forks": 0,
-        "pushed_at": "2026-09-25",
-        "archived": false
-      },
-      {
-        "name": "Real_Time_Clickstream_Analytics_Pipeline-",
-        "description": "A real-time data engineering pipeline that captures user clickstream events, processes them using Apache Kafka and Apache Spark Structured Streaming, performs real-time behavioral analytics and anomaly detection, and exposes processed insights for monitoring and visualization.",
-        "url": "https://github.com/pradeep-0918/Real_Time_Clickstream_Analytics_Pipeline-",
-        "language": "",
-        "stars": 0,
-        "forks": 0,
-        "pushed_at": "2026-09-20",
-        "archived": false
-      },
-      {
-        "name": "HCL",
-        "description": "Preparation for HCL on-Campus Placement Obsidian Notes...",
-        "url": "https://github.com/pradeep-0918/HCL",
-        "language": "",
-        "stars": 0,
-        "forks": 0,
-        "pushed_at": "2026-08-24",
-        "archived": false
-      },
-      {
         "name": "Obsidian-Notes-For-DataEngineer",
-        "description": "A structured collection of my Obsidian notes, learning resources, projects, roadmaps, and practical knowledge for becoming a skilled Data Engineer. Covers SQL, Python, Spark, Kafka, data pipelines, databases, cloud, system design, and interview preparation.",
+        "description": "Structured Obsidian vault covering SQL, Apache Spark, Kafka, Computer Networks, DSA, Aptitude & Data Engineering roadmaps",
         "url": "https://github.com/pradeep-0918/Obsidian-Notes-For-DataEngineer",
         "language": "",
         "stars": 0,
         "forks": 0,
-        "pushed_at": "2026-08-13",
+        "pushed_at": "2026-12-23",
         "archived": false
       },
       {
-        "name": "obsidian-notes",
-        "description": "",
-        "url": "https://github.com/pradeep-0918/obsidian-notes",
+        "name": "HCL",
+        "description": "Structured Obsidian notes and roadmap for HCL on-campus placement preparation",
+        "url": "https://github.com/pradeep-0918/HCL",
         "language": "",
         "stars": 0,
         "forks": 0,
-        "pushed_at": "2026-07-30",
+        "pushed_at": "2026-12-23",
         "archived": false
       },
       {
-        "name": "DSA",
-        "description": "Preparation for my DSA",
-        "url": "https://github.com/pradeep-0918/DSA",
-        "language": "Java",
-        "stars": 0,
-        "forks": 0,
-        "pushed_at": "2026-06-14",
-        "archived": false
-      },
-      {
-        "name": "814723104111",
-        "description": "",
-        "url": "https://github.com/pradeep-0918/814723104111",
-        "language": "JavaScript",
-        "stars": 0,
-        "forks": 0,
-        "pushed_at": "2026-05-02",
-        "archived": false
-      },
-      {
-        "name": "sample",
-        "description": "",
-        "url": "https://github.com/pradeep-0918/sample",
-        "language": "JavaScript",
-        "stars": 0,
-        "forks": 0,
-        "pushed_at": "2026-05-02",
-        "archived": false
-      },
-      {
-        "name": "WordCountProgram",
-        "description": "My First Hadoop project on Ubuntu Linux",
-        "url": "https://github.com/pradeep-0918/WordCountProgram",
-        "language": "",
-        "stars": 0,
-        "forks": 0,
-        "pushed_at": "2026-04-30",
-        "archived": false
-      },
-      {
-        "name": "images",
-        "description": "",
-        "url": "https://github.com/pradeep-0918/images",
-        "language": "",
-        "stars": 0,
-        "forks": 0,
-        "pushed_at": "2026-03-25",
-        "archived": false
-      },
-      {
-        "name": "restaurant-intelligence-system",
-        "description": "",
-        "url": "https://github.com/pradeep-0918/restaurant-intelligence-system",
+        "name": "SCT_ML_04",
+        "description": "SkillCraft Technology ML Task 4: Hand gesture recognition model in Python",
+        "url": "https://github.com/pradeep-0918/SCT_ML_04",
         "language": "Python",
         "stars": 0,
         "forks": 0,
-        "pushed_at": "2026-03-10",
+        "pushed_at": "2026-12-23",
+        "archived": false
+      },
+      {
+        "name": "SCT_-ML_03",
+        "description": "SkillCraft Technology ML Task 3: SVM image classifier for cats vs. dogs",
+        "url": "https://github.com/pradeep-0918/SCT_-ML_03",
+        "language": "Jupyter Notebook",
+        "stars": 0,
+        "forks": 0,
+        "pushed_at": "2026-12-23",
+        "archived": false
+      },
+      {
+        "name": "SCT_ML_02",
+        "description": "SkillCraft Technology ML Task 2: Customer segmentation using K-Means clustering",
+        "url": "https://github.com/pradeep-0918/SCT_ML_02",
+        "language": "Jupyter Notebook",
+        "stars": 0,
+        "forks": 0,
+        "pushed_at": "2026-12-23",
+        "archived": false
+      },
+      {
+        "name": "SCT_ML_01",
+        "description": "SkillCraft Technology ML Task 1: House price prediction using regression in Python",
+        "url": "https://github.com/pradeep-0918/SCT_ML_01",
+        "language": "Jupyter Notebook",
+        "stars": 0,
+        "forks": 0,
+        "pushed_at": "2026-12-23",
+        "archived": false
+      },
+      {
+        "name": "fcc_cat_dog_ipynb",
+        "description": "Convolutional neural network image classifier for cats vs. dogs (freeCodeCamp ML task)",
+        "url": "https://github.com/pradeep-0918/fcc_cat_dog_ipynb",
+        "language": "Jupyter Notebook",
+        "stars": 0,
+        "forks": 0,
+        "pushed_at": "2026-12-23",
+        "archived": false
+      },
+      {
+        "name": "Predict-Restaurant-Rating-",
+        "description": "Regression ML notebook predicting restaurant ratings from structured features",
+        "url": "https://github.com/pradeep-0918/Predict-Restaurant-Rating-",
+        "language": "Jupyter Notebook",
+        "stars": 0,
+        "forks": 0,
+        "pushed_at": "2026-12-23",
+        "archived": false
+      },
+      {
+        "name": "Restaurant_Restaurant_Recommendation_Based_on_Content_Filtering_Method",
+        "description": "Content-based restaurant recommendation system built in Python and Jupyter Notebook",
+        "url": "https://github.com/pradeep-0918/Restaurant_Restaurant_Recommendation_Based_on_Content_Filtering_Method",
+        "language": "Jupyter Notebook",
+        "stars": 0,
+        "forks": 0,
+        "pushed_at": "2026-12-23",
+        "archived": false
+      },
+      {
+        "name": "Cuisine-Classification",
+        "description": "Machine learning notebook classifying restaurants by cuisine type using Python and scikit-learn",
+        "url": "https://github.com/pradeep-0918/Cuisine-Classification",
+        "language": "Jupyter Notebook",
+        "stars": 0,
+        "forks": 0,
+        "pushed_at": "2026-12-23",
+        "archived": false
+      },
+      {
+        "name": "MK_Group_Innovations",
+        "description": "Website documentation & live deployment reference for MK Group Innovations",
+        "url": "https://github.com/pradeep-0918/MK_Group_Innovations",
+        "language": "",
+        "stars": 0,
+        "forks": 0,
+        "pushed_at": "2026-12-23",
+        "archived": false
+      },
+      {
+        "name": "Ai_CubeSat-Swarm",
+        "description": "Concept & architecture notes on autonomous AI-coordinated CubeSat swarms for space exploration",
+        "url": "https://github.com/pradeep-0918/Ai_CubeSat-Swarm",
+        "language": "",
+        "stars": 0,
+        "forks": 0,
+        "pushed_at": "2026-12-23",
         "archived": false
       },
       {
         "name": "mind-in-motion",
-        "description": "Mutimedia_and_Animation_assignment1",
+        "description": "Interactive multimedia & animation web project built with HTML, CSS, and JavaScript",
         "url": "https://github.com/pradeep-0918/mind-in-motion",
         "language": "JavaScript",
         "stars": 0,
         "forks": 0,
-        "pushed_at": "2026-02-15",
+        "pushed_at": "2026-12-23",
+        "archived": false
+      },
+      {
+        "name": "Real_Time_Clickstream_Analytics_Pipeline-",
+        "description": "System design & architecture spec for real-time clickstream ingestion with Kafka, Spark Structured Streaming & PostgreSQL",
+        "url": "https://github.com/pradeep-0918/Real_Time_Clickstream_Analytics_Pipeline-",
+        "language": "",
+        "stars": 0,
+        "forks": 0,
+        "pushed_at": "2026-12-23",
+        "archived": false
+      },
+      {
+        "name": "AI_App",
+        "description": "Python AI application with data ingestion, models, optimization modules & React Native client",
+        "url": "https://github.com/pradeep-0918/AI_App",
+        "language": "Python",
+        "stars": 0,
+        "forks": 0,
+        "pushed_at": "2026-12-23",
         "archived": false
       },
       {
         "name": "mini-project",
-        "description": "",
+        "description": "Exploratory data analysis of public transport usage trends for UN SDG 11 Sustainable Cities",
         "url": "https://github.com/pradeep-0918/mini-project",
         "language": "Jupyter Notebook",
         "stars": 0,
         "forks": 0,
-        "pushed_at": "2025-11-05",
+        "pushed_at": "2026-12-23",
         "archived": false
       },
       {
-        "name": "Cryptography-and-Cyber-Security---mini-project",
-        "description": "",
-        "url": "https://github.com/pradeep-0918/Cryptography-and-Cyber-Security---mini-project",
-        "language": "TypeScript",
+        "name": "model",
+        "description": "PyTorch and scikit-learn model training script with Roboflow-formatted dataset",
+        "url": "https://github.com/pradeep-0918/model",
+        "language": "Python",
         "stars": 0,
         "forks": 0,
-        "pushed_at": "2025-10-24",
+        "pushed_at": "2026-12-23",
         "archived": false
       },
       {
         "name": "ComputerNetworks-Miniproject",
-        "description": "",
+        "description": "Python IMAP email spam filter mini-project and documentation for Computer Networks",
         "url": "https://github.com/pradeep-0918/ComputerNetworks-Miniproject",
         "language": "Python",
         "stars": 0,
         "forks": 0,
-        "pushed_at": "2025-10-23",
+        "pushed_at": "2026-12-23",
+        "archived": false
+      },
+      {
+        "name": "personal-mastery-os",
+        "description": "Structured 19-module Obsidian vault covering CS, Data Engineering, AI/ML, System Design & GATE DA",
+        "url": "https://github.com/pradeep-0918/personal-mastery-os",
+        "language": "",
+        "stars": 0,
+        "forks": 0,
+        "pushed_at": "2026-12-23",
+        "archived": false
+      },
+      {
+        "name": "B5-1M1B-GREEN-INTERNSHIP",
+        "description": "1M1B Foundation Green Internship (Batch 5) project artifacts, server code & learning certificate",
+        "url": "https://github.com/pradeep-0918/B5-1M1B-GREEN-INTERNSHIP",
+        "language": "",
+        "stars": 0,
+        "forks": 0,
+        "pushed_at": "2026-12-23",
         "archived": false
       }
     ]
   },
   "contributions": {
-    "total": 197,
-    "commits": 158,
+    "total": 233,
+    "commits": 193,
     "prs": 0,
-    "issues": 0,
+    "issues": 1,
     "private": 19,
     "active_days": 54,
     "days_window": 368,
     "longest_streak": 5,
     "current_streak": 1,
-    "peak_count": 12,
-    "peak_date": "2026-08-21"
+    "peak_count": 42,
+    "peak_date": "2026-12-23"
   },
   "monthly": [
     {
@@ -280,14 +280,14 @@
     },
     {
       "ym": "2026-12",
-      "count": 13
+      "count": 49
     }
   ],
   "languages": [
     {
       "name": "Jupyter Notebook",
       "bytes": 2745340,
-      "pct": 54.9
+      "pct": 54.8
     },
     {
       "name": "TypeScript",
@@ -301,8 +301,8 @@
     },
     {
       "name": "Python",
-      "bytes": 151604,
-      "pct": 3.0
+      "bytes": 152798,
+      "pct": 3.1
     },
     {
       "name": "Other",
@@ -2357,7 +2357,7 @@
           "weekday": 2
         },
         {
-          "contributionCount": 6,
+          "contributionCount": 42,
           "date": "2026-12-23",
           "weekday": 3
         }
