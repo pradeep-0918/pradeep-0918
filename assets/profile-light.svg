@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="240" viewBox="0 0 1000 240" role="img" aria-labelledby="t d">
+  <title id="t">Experience, Achievements and Education</title>
+  <desc id="d">Bento profile card detailing 1M1B Foundation internship, national hackathon finals, B.E. CSE degree, and DSA/SQL practice.</desc>
+  <defs>
+    <linearGradient id="prof-light-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <pattern id="prof-light-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#d9e2ef" opacity="0.55"/>
+    </pattern>
+    <radialGradient id="prof-light-glow-c" cx="85%" cy="18%" r="48%">
+      <stop offset="0%" stop-color="#0891b2" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0891b2" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="prof-light-glow-i" cx="12%" cy="92%" r="46%">
+      <stop offset="0%" stop-color="#4f46e5" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#4f46e5" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="prof-light-clip"><rect x="1" y="1" width="998" height="238" rx="18"/></clipPath>
+  </defs>
+  <style>
+    .sans { font-family: ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, 'SFMono-Regular', 'Cascadia Code', Consolas, monospace; }
+  </style>
+  <g clip-path="url(#prof-light-clip)">
+    <rect x="0" y="0" width="1000" height="240" fill="url(#prof-light-bg)"/>
+    <rect x="0" y="0" width="1000" height="240" fill="url(#prof-light-glow-i)" opacity="0.45"/>
+    <text x="26" y="32" class="mono" font-size="10.5" font-weight="700" letter-spacing="1.4" fill="#b45309">04 &#183; BACKGROUND</text>
+    <text x="166" y="32" class="sans" font-size="12.5" font-weight="600" fill="#52637a">Experience, Hackathons &amp; Academics</text>
+    <text x="974" y="32" text-anchor="end" class="mono" font-size="9.5" fill="#75869d">LeetCode &#183; GFG &#183; HackerRank</text>
+    
+    <rect x="24" y="52" width="424" height="164" rx="13" fill="#ffffff" stroke="#dce4ef" stroke-width="1"/>
+    <text x="42" y="74" class="mono" font-size="9" font-weight="700" letter-spacing="0.9" fill="#0891b2">EXPERIENCE</text>
+    <rect x="318" y="61" width="112" height="18" rx="9" fill="rgba(8,145,178,0.10)" stroke="rgba(8,145,178,0.32)" stroke-width="0.9"/>
+    <text x="374" y="73" text-anchor="middle" class="mono" font-size="8.2" font-weight="700" fill="#0891b2">SEP &#8211; DEC 2025</text>
+
+    <text x="42" y="100" class="sans" font-size="15.5" font-weight="800" fill="#0f172a">Data Engineer &amp; ML Intern</text>
+    <text x="42" y="117" class="sans" font-size="11.5" font-weight="600" fill="#334155">1M1B Foundation &#183; Remote</text>
+    <line x1="42" y1="127" x2="430" y2="127" stroke="#e8edf5" stroke-width="1"/>
+
+    <circle cx="47" cy="144" r="2.6" fill="#0891b2"/>
+    <text x="58" y="147.5" class="sans" font-size="11" fill="#52637a">Built scalable data workflows for carbon-credit tracking.</text>
+    <circle cx="47" cy="164" r="2.6" fill="#0891b2"/>
+    <text x="58" y="167.5" class="sans" font-size="11" fill="#52637a">Integrated Python ML models with a blockchain platform.</text>
+    <circle cx="47" cy="184" r="2.6" fill="#0891b2"/>
+    <text x="58" y="187.5" class="sans" font-size="11" fill="#52637a">Designed ingestion pipelines for real-time green-credit reporting.</text>
+    <circle cx="47" cy="204" r="2.6" fill="#0891b2"/>
+    <text x="58" y="207.5" class="sans" font-size="11" fill="#52637a">Developed SME environmental impact scoring analytics.</text>
+    
+    <rect x="462" y="52" width="276" height="164" rx="13" fill="#ffffff" stroke="#dce4ef" stroke-width="1"/>
+    <text x="480" y="74" class="mono" font-size="9" font-weight="700" letter-spacing="0.9" fill="#b45309">HACKATHONS &amp; HONORS</text>
+
+    <rect x="480" y="88" width="240" height="36" rx="8" fill="#f8fafc" stroke="#e8edf5" stroke-width="1"/>
+    <text x="492" y="103" class="sans" font-size="11" font-weight="700" fill="#0f172a">Ceronix'25 &#183; National 30-Hr Finalist</text>
+    <text x="492" y="117" class="sans" font-size="9.5" fill="#52637a">SRM Easwari Engineering College &#183; 2025</text>
+
+    <rect x="480" y="130" width="240" height="36" rx="8" fill="#f8fafc" stroke="#e8edf5" stroke-width="1"/>
+    <text x="492" y="145" class="sans" font-size="11" font-weight="700" fill="#0f172a">Sindhanni AI Hackathon &#183; Finalist</text>
+    <text x="492" y="159" class="sans" font-size="9.5" fill="#52637a">SRM TRP Engineering College &#183; 2025</text>
+
+    <rect x="480" y="172" width="240" height="34" rx="8" fill="rgba(5,150,105,0.10)" stroke="rgba(5,150,105,0.32)" stroke-width="0.9"/>
+    <text x="492" y="187" class="sans" font-size="10.8" font-weight="700" fill="#059669">1M1B Green Volunteer</text>
+    <text x="492" y="200" class="sans" font-size="9.4" fill="#334155">Selected from 800+ applicants</text>
+    
+    <rect x="752" y="52" width="224" height="164" rx="13" fill="#ffffff" stroke="#dce4ef" stroke-width="1"/>
+    <text x="770" y="74" class="mono" font-size="9" font-weight="700" letter-spacing="0.9" fill="#4f46e5">EDUCATION &amp; DSA</text>
+
+    <circle cx="775" cy="96" r="4" fill="#4f46e5"/>
+    <line x1="775" y1="100" x2="775" y2="140" stroke="#dce4ef" stroke-width="1.5"/>
+    <text x="787" y="99" class="sans" font-size="11.5" font-weight="800" fill="#0f172a">B.E. CSE &#183; 2023&#8211;2027</text>
+    <text x="787" y="113" class="sans" font-size="9.6" fill="#52637a">SRM TRP, Trichy</text>
+    <text x="787" y="126" class="mono" font-size="9.5" font-weight="700" fill="#059669">GPA 8.21 / 10</text>
+
+    <circle cx="775" cy="145" r="3.5" fill="#75869d"/>
+    <text x="787" y="148" class="sans" font-size="10.8" font-weight="700" fill="#334155">HSC &#183; 2023 &#183; 82.3%</text>
+    <text x="787" y="161" class="sans" font-size="9.3" fill="#52637a">MVM HSS, Hosur</text>
+
+    <line x1="770" y1="173" x2="958" y2="173" stroke="#e8edf5" stroke-width="1"/>
+    <rect x="770" y="182" width="94" height="24" rx="6" fill="rgba(79,70,229,0.09)" stroke="rgba(79,70,229,0.30)" stroke-width="0.9"/>
+    <text x="817" y="197.5" text-anchor="middle" class="mono" font-size="9.4" font-weight="700" fill="#4f46e5">200+ DSA</text>
+    <rect x="872" y="182" width="86" height="24" rx="6" fill="rgba(217,119,6,0.10)" stroke="rgba(217,119,6,0.32)" stroke-width="0.9"/>
+    <text x="915" y="197.5" text-anchor="middle" class="mono" font-size="9.4" font-weight="700" fill="#b45309">50+ SQL</text>
+  </g>
+  <rect x="0.75" y="0.75" width="998.5" height="238.5" rx="18" fill="none" stroke="#dce4ef" stroke-width="1.2"/>
+</svg>

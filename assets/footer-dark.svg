@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="68" viewBox="0 0 1000 68" role="img" aria-labelledby="t d">
+  <title id="t">Pradeep Loganathan Footer</title>
+  <desc id="d">Animated horizon footer for github.com/pradeep-0918.</desc>
+  <defs>
+    <linearGradient id="ftr-dark-bg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0f1623"/>
+      <stop offset="50%" stop-color="#141e30"/>
+      <stop offset="100%" stop-color="#0f1623"/>
+    </linearGradient>
+    <linearGradient id="ftr-dark-bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#22d3ee"/>
+      <stop offset="70%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="ftr-dark-clip"><rect x="1" y="1" width="998" height="66" rx="14"/></clipPath>
+  </defs>
+  <style>
+    .mono { font-family: ui-monospace, 'SFMono-Regular', 'Cascadia Code', Consolas, monospace; }
+    .sans { font-family: ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    @keyframes scan { 0% { transform: translateX(-320px); } 100% { transform: translateX(320px); } }
+    @keyframes cur { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
+    .scanline { animation: scan 4.8s ease-in-out infinite alternate; }
+    .cursor { animation: cur 1.1s step-end infinite; }
+  </style>
+  <g clip-path="url(#ftr-dark-clip)">
+    <rect x="0" y="0" width="1000" height="68" fill="url(#ftr-dark-bg)"/>
+    <line x1="0" y1="2" x2="1000" y2="2" stroke="#243249" stroke-width="2"/>
+    <rect x="300" y="0" width="400" height="3.2" rx="1.6" fill="url(#ftr-dark-bar)" class="scanline"/>
+    <text x="30" y="40" class="sans" font-size="13.5" font-weight="700" fill="#f8fafc">Building with data. <tspan fill="#22d3ee">Verifying with math.</tspan> Learning in public.<tspan class="cursor" fill="#10b981"> _</tspan></text>
+    <text x="970" y="40" text-anchor="end" class="mono" font-size="10.5" fill="#8fa3bf">github.com/pradeep-0918 &#183; synced 2026-12-23</text>
+  </g>
+  <rect x="0.75" y="0.75" width="998.5" height="66.5" rx="14" fill="none" stroke="#243249" stroke-width="1.2"/>
+</svg>
