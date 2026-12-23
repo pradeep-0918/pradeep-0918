@@ -1,13 +1,17 @@
-"""Generate quiet, GitHub-native editorial SVGs for pradeep-0918.
+"""Generate trendy, designer-crafted Bento SVGs for pradeep-0918.
+
+Palette: Warm-neutral Carbon (dark) / Editorial Paper (light) + single crisp
+emerald signature accent (zero AI neon-rainbow glows).
 
 Zero third-party dependencies (Python 3.10+ stdlib only).
-Reads verified GitHub telemetry from ``data/metrics.json`` (or refreshes via
-GitHub GraphQL API when ``--refresh`` and ``GITHUB_TOKEN`` are provided) and
-writes paired dark/light SVGs into ``assets/``:
-
-  - assets/header-{dark,light}.svg       (masthead + 365-day commit rhythm strip)
-  - assets/activity-{dark,light}.svg     (stats, 53w heatmap, monthly bars, languages)
-  - assets/architecture-{dark,light}.svg (shipped vs. spec pipeline schematic)
+Writes paired dark/light SVGs into ``assets/``:
+  - masthead-{dark,light}.svg          (2-card hero bento + live build widget)
+  - telemetry-{dark,light}.svg         (3-tile stats + 53w heatmap + languages)
+  - pipeline-{dark,light}.svg          (shipped DuckDB lane + clickstream spec)
+  - card-zippto-{dark,light}.svg       (clickable project bento card 1)
+  - card-1m1b-{dark,light}.svg         (clickable project bento card 2)
+  - card-vault-{dark,light}.svg        (clickable project bento card 3)
+  - card-clickstream-{dark,light}.svg  (clickable project bento card 4)
 """
 
 from __future__ import annotations
@@ -27,59 +31,63 @@ ASSETS_DIR = ROOT / "assets"
 
 THEMES: dict[str, dict[str, Any]] = {
     "dark": {
-        "surface": "#0d1117",
-        "surface_2": "#161b22",
-        "surface_3": "#1c2128",
-        "border": "#30363d",
-        "border_soft": "#21262d",
-        "ink": "#e6edf3",
-        "ink_2": "#8d96a0",
-        "ink_3": "#6e7681",
-        "accent": "#58a6ff",
-        "shipped": "#3fb950",
-        "heat": ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"],
-        "bar_muted": "#30363d",
-        "bar_peak": "#3fb950",
+        "card": "#161619",
+        "card_alt": "#1c1c20",
+        "card_inner": "#111114",
+        "border": "#2a2a30",
+        "border_soft": "#222227",
+        "ink": "#f4f4f5",
+        "ink_2": "#a1a1aa",
+        "ink_3": "#71717a",
+        "accent": "#4ade80",
+        "accent_ink": "#22c55e",
+        "accent_soft": "rgba(74,222,128,0.11)",
+        "accent_border": "rgba(74,222,128,0.32)",
+        "pill_bg": "#202025",
+        "pill_border": "#303038",
+        "heat": ["#202025", "#14532d", "#15803d", "#22c55e", "#4ade80"],
+        "bar_muted": "#2d2d34",
         "langs": {
-            "Jupyter Notebook": "#DA5B0B",
-            "TypeScript": "#3178c6",
-            "JavaScript": "#f1e05a",
-            "Python": "#3572A5",
-            "Other": "#8b949e",
+            "Jupyter Notebook": "#ea580c",
+            "TypeScript": "#3b82f6",
+            "JavaScript": "#eab308",
+            "Python": "#4ade80",
+            "Other": "#71717a",
         },
-        "spark_bar": "#3fb950",
-        "spark_zero": "#21262d",
-        "arrow": "#6e7681",
+        "arrow": "#71717a",
+        "top_highlight": "rgba(255,255,255,0.05)",
     },
     "light": {
-        "surface": "#ffffff",
-        "surface_2": "#f6f8fa",
-        "surface_3": "#f0f3f6",
-        "border": "#d0d7de",
-        "border_soft": "#e1e6ec",
-        "ink": "#1f2328",
-        "ink_2": "#59636e",
-        "ink_3": "#6e7781",
-        "accent": "#0969da",
-        "shipped": "#1a7f37",
-        "heat": ["#ebedf0", "#9be9a8", "#40c463", "#30a14e", "#216e39"],
-        "bar_muted": "#d8dee4",
-        "bar_peak": "#1a7f37",
+        "card": "#f7f7f8",
+        "card_alt": "#ffffff",
+        "card_inner": "#ffffff",
+        "border": "#e4e4e7",
+        "border_soft": "#ececef",
+        "ink": "#09090b",
+        "ink_2": "#52525b",
+        "ink_3": "#71717a",
+        "accent": "#16a34a",
+        "accent_ink": "#15803d",
+        "accent_soft": "rgba(22,163,74,0.09)",
+        "accent_border": "rgba(22,163,74,0.28)",
+        "pill_bg": "#ffffff",
+        "pill_border": "#e4e4e7",
+        "heat": ["#ececef", "#bbf7d0", "#4ade80", "#16a34a", "#14532d"],
+        "bar_muted": "#d4d4d8",
         "langs": {
-            "Jupyter Notebook": "#DA5B0B",
-            "TypeScript": "#3178c6",
-            "JavaScript": "#d4a72c",
-            "Python": "#3572A5",
-            "Other": "#8c959f",
+            "Jupyter Notebook": "#ea580c",
+            "TypeScript": "#2563eb",
+            "JavaScript": "#ca8a04",
+            "Python": "#16a34a",
+            "Other": "#71717a",
         },
-        "spark_bar": "#1a7f37",
-        "spark_zero": "#d8dee4",
-        "arrow": "#8c959f",
+        "arrow": "#a1a1aa",
+        "top_highlight": "rgba(255,255,255,0.8)",
     },
 }
 
-SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
-MONO = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace"
+SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Noto Sans', Helvetica, Arial, sans-serif"
+MONO = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace"
 
 
 def esc(val: Any) -> str:
@@ -233,22 +241,19 @@ def normalize_graphql(raw: dict[str, Any], login: str = "pradeep-0918") -> dict[
     }
 
 
+def fmt_short_date(iso: str) -> str:
+    try:
+        d = dt.date.fromisoformat(iso)
+        return f"{d.strftime('%b')} {d.day}"
+    except ValueError:
+        return iso
+
+
 def fmt_month_year(iso: str) -> str:
     try:
         return dt.date.fromisoformat(iso).strftime("%b %Y")
     except ValueError:
         return iso
-
-
-def fmt_short_date(iso: str) -> str:
-    try:
-        return dt.date.fromisoformat(iso).strftime("%b %-d")
-    except ValueError:
-        try:
-            d = dt.date.fromisoformat(iso)
-            return f"{d.strftime('%b')} {d.day}"
-        except ValueError:
-            return iso
 
 
 def fmt_month(ym: str) -> str:
@@ -270,349 +275,370 @@ def heat_level(count: int) -> int:
     return 4
 
 
-def svg_doc(w: int, h: int, title: str, desc: str, body: str, extra_defs: str = "", extra_css: str = "") -> str:
-    defs_block = f"  <defs>\n{extra_defs}\n  </defs>\n" if extra_defs else ""
+def svg_doc(w: int, h: int, title: str, desc: str, body: str, defs: str = "", css: str = "") -> str:
+    d_blk = f"  <defs>\n{defs}\n  </defs>\n" if defs else ""
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
         f'viewBox="0 0 {w} {h}" role="img" aria-labelledby="t d">\n'
         f'  <title id="t">{esc(title)}</title>\n'
         f'  <desc id="d">{esc(desc)}</desc>\n'
-        f"{defs_block}"
+        f"{d_blk}"
         f"  <style>\n"
         f"    .sans {{ font-family: {SANS}; }}\n"
         f"    .mono {{ font-family: {MONO}; }}\n"
-        f"{extra_css}"
+        f"{css}"
         f"  </style>\n"
         f"{body}\n</svg>\n"
     )
 
 
-def build_header(theme_name: str, m: dict[str, Any]) -> str:
+def build_masthead(theme_name: str, m: dict[str, Any]) -> str:
     t = THEMES[theme_name]
-    w, h = 920, 140
-    days = [d for wk in m["weeks"] for d in wk["contributionDays"]]
-    days = days[-365:] if len(days) > 365 else days
-    max_d = max((d["contributionCount"] for d in days), default=1) or 1
+    w, h = 920, 200
+    monthly = m["monthly"]
+    max_mc = max((x["count"] for x in monthly), default=1) or 1
+    peak_ym = max(monthly, key=lambda x: x["count"])["ym"] if monthly else ""
 
-    # Tufte annual barcode / commit rhythm strip (right side: x=612..920, baseline y=88)
-    rx0, rw, base_y, max_h = 612.0, 308.0, 88.0, 44.0
-    n = max(len(days), 1)
-    ticks = [
-        f'<line x1="{rx0}" y1="{base_y}" x2="{rx0 + rw}" y2="{base_y}" stroke="{t["border_soft"]}" stroke-width="1"/>'
-    ]
-    for i, d in enumerate(days):
-        cnt = d["contributionCount"]
-        if cnt <= 0:
-            continue
-        x = rx0 + (i / max(n - 1, 1)) * rw
-        bar_h = max(4.0, (cnt / max_d) * max_h)
-        op = "0.52" if cnt == 1 else ("0.72" if cnt <= 3 else ("0.88" if cnt <= 6 else "1.0"))
-        ticks.append(
-            f'<line x1="{x:.2f}" y1="{base_y:.1f}" x2="{x:.2f}" y2="{base_y - bar_h:.1f}" '
-            f'stroke="{t["spark_bar"]}" stroke-width="1.35" stroke-linecap="round" opacity="{op}"/>'
-        )
+    # Mini monthly sparkbar inside right "Featured build" card (x=638..896, base_y=142)
+    bx0, bw_tot, base_y, max_bh = 638.0, 258.0, 142.0, 42.0
+    slot = bw_tot / max(len(monthly), 1)
+    bar_w = slot * 0.58
+    bars = []
+    for i, item in enumerate(monthly):
+        cnt = item["count"]
+        bh = max(3.0, (cnt / max_mc) * max_bh) if cnt > 0 else 2.0
+        bx = bx0 + i * slot + (slot - bar_w) / 2
+        by = base_y - bh
+        is_peak = item["ym"] == peak_ym
+        col = t["accent"] if is_peak else t["bar_muted"]
+        bars.append(f'<rect x="{bx:.1f}" y="{by:.1f}" width="{bar_w:.1f}" height="{bh:.1f}" rx="2.5" fill="{col}"/>')
 
-    c = m["contributions"]
-    # Month tick labels under barcode
-    month_marks = []
-    seen_m: set[str] = set()
-    for i, d in enumerate(days):
-        ym = d["date"][:7]
-        if ym not in seen_m and d["date"][8:10] in ("01", "02", "03"):
-            seen_m.add(ym)
-            mx = rx0 + (i / max(n - 1, 1)) * rw
-            m_idx = int(d["date"][5:7])
-            if m_idx in (1, 4, 7, 10):
-                month_marks.append(
-                    f'<text x="{mx:.1f}" y="{base_y + 14}" text-anchor="middle" class="mono" font-size="9.2" fill="{t["ink_3"]}">{esc(fmt_month(ym))}</text>'
-                )
+    css = (
+        "    @keyframes breathe { 0%,100% { opacity: 1; } 50% { opacity: 0.38; } }\n"
+        "    .dot { animation: breathe 2.8s ease-in-out infinite; }\n"
+    )
 
-    body = f"""  <!-- Editorial masthead — transparent canvas, single hairline rule -->
-  <text x="0" y="48" class="sans" font-size="36" font-weight="700" letter-spacing="-1.0" fill="{t['ink']}">Pradeep Loganathan</text>
-  <text x="0" y="79" class="sans" font-size="14.5" font-weight="400" fill="{t['ink_2']}">Final-year B.E. CSE student working on data pipelines, SQL analytics, and applied ML.</text>
-  <text x="0" y="106" class="sans" font-size="12.2" fill="{t['ink_3']}">SRM TRP Engineering College, Trichy  &#183;  2023&#8211;2027 (CGPA 8.21)  &#183;  1M1B Foundation intern (2025)</text>
+    body = f"""  <!-- Left Hero Bento Card (x=0..602) -->
+  <rect x="0.5" y="0.5" width="601" height="199" rx="14" fill="{t['card']}" stroke="{t['border']}" stroke-width="1"/>
+  <line x1="18" y1="1.5" x2="584" y2="1.5" stroke="{t['top_highlight']}" stroke-width="1"/>
 
-  <!-- Right: quiet Tufte commit-rhythm barcode -->
-  <text x="{rx0:.0f}" y="38" class="sans" font-size="10.8" font-weight="600" fill="{t['ink_2']}">Daily commit rhythm</text>
-  <text x="{rx0 + rw:.0f}" y="38" text-anchor="end" class="mono" font-size="10.2" fill="{t['ink_3']}">{c['total']} in 12m</text>
-  {"".join(ticks)}
-  {"".join(month_marks)}
+  <rect x="28" y="26" width="166" height="24" rx="12" fill="{t['accent_soft']}" stroke="{t['accent_border']}" stroke-width="1"/>
+  <circle cx="42" cy="38" r="3.4" fill="{t['accent']}" class="dot"/>
+  <text x="53" y="41.5" class="sans" font-size="10.8" font-weight="600" fill="{t['accent_ink']}">Open for 2027 roles</text>
 
-  <!-- Single crisp bottom divider rule -->
-  <line x1="0" y1="{h - 1}" x2="{w}" y2="{h - 1}" stroke="{t['border_soft']}" stroke-width="1"/>"""
+  <text x="28" y="96" class="sans" font-size="40" font-weight="750" letter-spacing="-1.4" fill="{t['ink']}">Pradeep Loganathan</text>
+  <text x="28" y="125" class="sans" font-size="15.5" font-weight="450" fill="{t['ink_2']}">Data engineering, SQL analytics &amp; applied ML.</text>
+
+  <!-- Minimal bottom metadata pills -->
+  <rect x="28" y="148" width="176" height="26" rx="8" fill="{t['pill_bg']}" stroke="{t['pill_border']}" stroke-width="1"/>
+  <text x="116" y="164.5" text-anchor="middle" class="sans" font-size="10.6" font-weight="500" fill="{t['ink_2']}">SRM TRP &#183; B.E. CSE &#8217;27</text>
+  <rect x="212" y="148" width="96" height="26" rx="8" fill="{t['pill_bg']}" stroke="{t['pill_border']}" stroke-width="1"/>
+  <text x="260" y="164.5" text-anchor="middle" class="mono" font-size="10.4" font-weight="600" fill="{t['ink']}">CGPA {esc(m['profile']['degree_gpa'])}</text>
+  <rect x="316" y="148" width="128" height="26" rx="8" fill="{t['pill_bg']}" stroke="{t['pill_border']}" stroke-width="1"/>
+  <text x="380" y="164.5" text-anchor="middle" class="sans" font-size="10.6" font-weight="500" fill="{t['ink_2']}">Ex-1M1B Intern</text>
+  <rect x="452" y="148" width="96" height="26" rx="8" fill="{t['pill_bg']}" stroke="{t['pill_border']}" stroke-width="1"/>
+  <text x="500" y="164.5" text-anchor="middle" class="sans" font-size="10.6" font-weight="500" fill="{t['ink_2']}">Trichy, IN</text>
+
+  <!-- Right Featured Build Bento Card (x=616..920) -->
+  <rect x="616.5" y="0.5" width="303" height="199" rx="14" fill="{t['card']}" stroke="{t['border']}" stroke-width="1"/>
+  <line x1="634" y1="1.5" x2="902" y2="1.5" stroke="{t['top_highlight']}" stroke-width="1"/>
+
+  <text x="638" y="34" class="sans" font-size="11" font-weight="600" fill="{t['ink_3']}">Latest shipped</text>
+  <circle cx="894" cy="30" r="3" fill="{t['accent']}" class="dot"/>
+  <text x="638" y="61" class="mono" font-size="17" font-weight="700" letter-spacing="-0.4" fill="{t['ink']}">zippto-night-owl</text>
+  <text x="638" y="80" class="sans" font-size="11.2" fill="{t['ink_2']}">DuckDB audit &#183; Streamlit &#183; 16p PDF</text>
+
+  {"".join(bars)}
+  <line x1="638" y1="143" x2="896" y2="143" stroke="{t['border_soft']}" stroke-width="1"/>
+
+  <text x="638" y="164" class="mono" font-size="10.2" font-weight="600" fill="{t['ink']}">48/48 tests</text>
+  <text x="722" y="164" class="mono" font-size="10.2" fill="{t['ink_3']}">&#183;</text>
+  <text x="733" y="164" class="mono" font-size="10.2" font-weight="600" fill="{t['accent_ink']}">67/67 SQL parity</text>
+  <text x="638" y="180" class="sans" font-size="9.8" fill="{t['ink_3']}">12-month commit pulse &#183; Peak 57 (Aug)</text>"""
 
     return svg_doc(
         w, h,
         "Pradeep Loganathan",
-        "Minimal editorial GitHub profile header with 365-day daily commit rhythm chart.",
-        body,
+        "Modern two-card Bento profile header featuring identity, availability, latest shipped project zippto-night-owl, and monthly commit pulse.",
+        body, css=css,
     )
 
 
-def build_activity(theme_name: str, m: dict[str, Any]) -> str:
+def build_telemetry(theme_name: str, m: dict[str, Any]) -> str:
     t = THEMES[theme_name]
-    w, h = 920, 256
+    w, h = 920, 166
     c = m["contributions"]
     r = m["repos"]
     weeks = m["weeks"]
-    monthly = m["monthly"]
     langs = m["languages"]
 
-    # Left typographic metrics column (x=0..204)
-    left = f"""  <text x="0" y="22" class="sans" font-size="12" font-weight="600" fill="{t['ink']}">Activity</text>
-  <text x="204" y="22" text-anchor="end" class="mono" font-size="9.8" fill="{t['ink_3']}">{esc(fmt_month_year(m['date_range']['start']))} &#8211; {esc(fmt_month_year(m['date_range']['end']))}</text>
-  <line x1="0" y1="32" x2="204" y2="32" stroke="{t['border_soft']}" stroke-width="1"/>
+    # Tile A: Contributions (x=0..206)
+    ratio = min(c["active_days"] / max(c["days_window"], 1), 1.0)
+    prog_w = 158.0 * ratio
+    tile_a = f"""  <rect x="0.5" y="0.5" width="205" height="165" rx="14" fill="{t['card']}" stroke="{t['border']}" stroke-width="1"/>
+  <text x="24" y="30" class="sans" font-size="11" font-weight="600" fill="{t['ink_3']}">Contributions &#183; 12m</text>
+  <text x="24" y="80" class="sans" font-size="42" font-weight="750" letter-spacing="-1.6" fill="{t['ink']}">{c['total']}</text>
+  <text x="24" y="100" class="sans" font-size="11" fill="{t['ink_2']}">{c['commits']} commits &#183; {c['private']} private</text>
+  <rect x="24" y="118" width="158" height="5" rx="2.5" fill="{t['bar_muted']}"/>
+  <rect x="24" y="118" width="{prog_w:.1f}" height="5" rx="2.5" fill="{t['accent']}"/>
+  <text x="24" y="142" class="mono" font-size="9.6" fill="{t['ink_3']}">{c['active_days']} active days &#183; best {c['longest_streak']}d</text>"""
 
-  <text x="0" y="70" class="sans" font-size="28" font-weight="600" letter-spacing="-0.8" fill="{t['ink']}">{c['total']}</text>
-  <text x="56" y="70" class="sans" font-size="11.5" font-weight="500" fill="{t['ink_2']}">contributions</text>
-  <text x="0" y="88" class="sans" font-size="10.2" fill="{t['ink_3']}">{c['commits']} commits &#183; {c['private']} private</text>
-  <line x1="0" y1="104" x2="204" y2="104" stroke="{t['border_soft']}" stroke-width="1"/>
-
-  <text x="0" y="140" class="sans" font-size="26" font-weight="600" letter-spacing="-0.7" fill="{t['ink']}">{r['public_total']}</text>
-  <text x="42" y="140" class="sans" font-size="11.5" font-weight="500" fill="{t['ink_2']}">public repositories</text>
-  <text x="0" y="158" class="sans" font-size="10.2" fill="{t['ink_3']}">{r['original_public']} original &#183; {r['created_this_year']} created this year</text>
-  <line x1="0" y1="174" x2="204" y2="174" stroke="{t['border_soft']}" stroke-width="1"/>
-
-  <text x="0" y="210" class="sans" font-size="26" font-weight="600" letter-spacing="-0.7" fill="{t['ink']}">{c['active_days']}</text>
-  <text x="42" y="210" class="sans" font-size="11.5" font-weight="500" fill="{t['ink_2']}">active days</text>
-  <text x="0" y="228" class="sans" font-size="10.2" fill="{t['ink_3']}">Longest {c['longest_streak']}d &#183; Peak {c['peak_count']} ({esc(fmt_short_date(c['peak_date']))})</text>"""
-
-    # Vertical hairline separating left metrics from right charts
-    divider = f'<line x1="230" y1="6" x2="230" y2="{h - 14}" stroke="{t["border_soft"]}" stroke-width="1"/>'
-
-    # Right top: 53-week GitHub-native heatmap (right edge flush at x=920)
-    gx, gy = 286.3, 28.0
-    cell, gap = 9.7, 2.3
+    # Tile B: 53-week Heatmap (x=220..684, width=464)
+    bx, bw = 220, 464
+    gx, gy = bx + 20.0, 50.0
+    cell, gap = 6.2, 1.85
     step = cell + gap
     num_w = min(len(weeks), 53)
     slice_w = weeks[len(weeks) - num_w:]
-
     hm = []
-    # Weekday labels (Mon, Wed, Fri)
-    for wd, lbl in ((1, "Mon"), (3, "Wed"), (5, "Fri")):
-        hm.append(
-            f'<text x="{gx - 8}" y="{gy + wd * step + 8:.1f}" text-anchor="end" class="sans" font-size="9.2" fill="{t["ink_3"]}">{lbl}</text>'
-        )
-
-    # Month labels aligned to the actual week containing day 1
     last_mx = -99.0
     for wi, wk in enumerate(slice_w):
-        first_day = wk["contributionDays"][0]["date"] if wk["contributionDays"] else ""
-        if first_day and any(d["date"][8:10] == "01" for d in wk["contributionDays"]):
+        if wk["contributionDays"] and any(d["date"][8:10] == "01" for d in wk["contributionDays"]):
             target = next(d["date"] for d in wk["contributionDays"] if d["date"][8:10] == "01")
             mx = gx + wi * step
-            if mx - last_mx > 30 and mx < 900:
-                hm.append(
-                    f'<text x="{mx:.1f}" y="{gy - 8}" class="sans" font-size="9.5" fill="{t["ink_3"]}">{esc(fmt_month(target[:7]))}</text>'
-                )
+            if mx - last_mx > 34 and mx < bx + bw - 30:
+                hm.append(f'<text x="{mx:.1f}" y="{gy - 8}" class="sans" font-size="8.8" fill="{t["ink_3"]}">{esc(fmt_month(target[:7]))}</text>')
                 last_mx = mx
-
     for wi, wk in enumerate(slice_w):
         for d in wk["contributionDays"]:
-            wd = d["weekday"]
-            lvl = heat_level(d["contributionCount"])
             x = gx + wi * step
-            y = gy + wd * step
-            hm.append(
-                f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell}" height="{cell}" rx="2" fill="{t["heat"][lvl]}"/>'
-            )
+            y = gy + d["weekday"] * step
+            lvl = heat_level(d["contributionCount"])
+            hm.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell}" height="{cell}" rx="1.6" fill="{t["heat"][lvl]}"/>')
 
-    # Subtle inline legend under bottom-right of heatmap
-    leg_y = gy + 7 * step + 4
-    leg_x = gx + num_w * step - gap
-    legend = [
-        f'<text x="{leg_x - 95}" y="{leg_y + 7.5}" text-anchor="end" class="sans" font-size="9.2" fill="{t["ink_3"]}">Less</text>'
-    ]
+    # Legend row under heatmap
+    ly = 138
+    leg_end = bx + bw - 20
+    leg = [f'<text x="{leg_end - 80}" y="{ly + 6.8}" text-anchor="end" class="sans" font-size="8.8" fill="{t["ink_3"]}">Less</text>']
     for i, col in enumerate(t["heat"]):
-        legend.append(f'<rect x="{leg_x - 89 + i * 11}" y="{leg_y}" width="8.5" height="8.5" rx="1.8" fill="{col}"/>')
-    legend.append(f'<text x="{leg_x}" y="{leg_y + 7.5}" text-anchor="end" class="sans" font-size="9.2" fill="{t["ink_3"]}">More</text>')
+        leg.append(f'<rect x="{leg_end - 74 + i * 9.5}" y="{ly}" width="7.2" height="7.2" rx="1.5" fill="{col}"/>')
+    leg.append(f'<text x="{leg_end}" y="{ly + 6.8}" text-anchor="end" class="sans" font-size="8.8" fill="{t["ink_3"]}">More</text>')
 
-    # Right bottom left: Monthly contribution bar chart (x=256..608, y=160..226)
-    bx0, bw_tot, base_y, max_bh = 256.0, 344.0, 222.0, 48.0
-    max_mc = max((item["count"] for item in monthly), default=1) or 1
-    peak_ym = max(monthly, key=lambda item: item["count"])["ym"] if monthly else ""
-    bar_slot = bw_tot / max(len(monthly), 1)
-    bar_w = bar_slot * 0.62
-    bars = [
-        f'<text x="{bx0}" y="156" class="sans" font-size="10.8" font-weight="600" fill="{t["ink_2"]}">Monthly contributions</text>',
-        f'<line x1="{bx0}" y1="{base_y}" x2="{bx0 + bw_tot}" y2="{base_y}" stroke="{t["border_soft"]}" stroke-width="1"/>',
-    ]
-    for i, item in enumerate(monthly):
-        cnt = item["count"]
-        bh = max(2.0, (cnt / max_mc) * max_bh) if cnt > 0 else 1.0
-        bx = bx0 + i * bar_slot + (bar_slot - bar_w) / 2
-        by = base_y - bh
-        is_peak = item["ym"] == peak_ym
-        col = t["bar_peak"] if is_peak else t["bar_muted"]
-        bars.append(f'<rect x="{bx:.1f}" y="{by:.1f}" width="{bar_w:.1f}" height="{bh:.1f}" rx="2" fill="{col}"/>')
-        if is_peak:
-            bars.append(
-                f'<text x="{bx + bar_w / 2:.1f}" y="{by - 4:.1f}" text-anchor="middle" class="mono" font-size="9.2" font-weight="600" fill="{t["shipped"]}">{cnt}</text>'
-            )
-        bars.append(
-            f'<text x="{bx + bar_w / 2:.1f}" y="{base_y + 13}" text-anchor="middle" class="sans" font-size="8.6" fill="{t["ink_3"]}">{esc(fmt_month(item["ym"])[0])}</text>'
-        )
+    tile_b = f"""  <rect x="{bx + 0.5}" y="0.5" width="{bw - 1}" height="165" rx="14" fill="{t['card']}" stroke="{t['border']}" stroke-width="1"/>
+  <text x="{bx + 20}" y="30" class="sans" font-size="11" font-weight="600" fill="{t['ink_3']}">Activity matrix</text>
+  <text x="{bx + bw - 20}" y="30" text-anchor="end" class="mono" font-size="9.5" fill="{t['ink_3']}">Peak {c['peak_count']} &#183; {esc(fmt_short_date(c['peak_date']))}</text>
+  {"".join(hm)}
+  <text x="{bx + 20}" y="{ly + 6.8}" class="sans" font-size="9" fill="{t['ink_3']}">{esc(fmt_month_year(m['date_range']['start']))} &#8211; {esc(fmt_month_year(m['date_range']['end']))}</text>
+  {"".join(leg)}"""
 
-    # Right bottom right: Language share strip (flush right edge at x=920)
-    lx0, lw = 638.0, 282.0
-    ly_bar = 169.0
-    cur_x = lx0
+    # Tile C: Public Repos & Codebase Mix (x=698..920, width=222)
+    cx, cw = 698, 222
+    bar_x, bar_y, bar_w = cx + 22.0, 92.0, cw - 44.0
+    cur_x = bar_x
     segs = []
     for i, lg in enumerate(langs):
-        sw = max((lg["pct"] / 100.0) * lw, 3.0 if lg["pct"] > 0 else 0)
+        sw = max((lg["pct"] / 100.0) * bar_w, 3.0 if lg["pct"] > 0 else 0)
         if i == len(langs) - 1:
-            sw = max(lx0 + lw - cur_x, 0)
-        col = t["langs"].get(lg["name"], t["ink_3"])
-        segs.append(f'<rect x="{cur_x:.1f}" y="{ly_bar}" width="{sw:.1f}" height="7" fill="{col}"/>')
+            sw = max(bar_x + bar_w - cur_x, 0)
+        segs.append(f'<rect x="{cur_x:.1f}" y="{bar_y}" width="{sw:.1f}" height="7" fill="{t["langs"].get(lg["name"], t["ink_3"])}"/>')
         cur_x += sw
 
-    lang_legend = []
-    for i, lg in enumerate(langs):
-        col = t["langs"].get(lg["name"], t["ink_3"])
+    top4 = langs[:4]
+    lg_rows = []
+    for i, lg in enumerate(top4):
         col_i = i % 2
         row_i = i // 2
-        tx = lx0 + col_i * 144
-        ty = 197 + row_i * 17
-        label = "Jupyter" if lg["name"] == "Jupyter Notebook" else lg["name"]
-        lang_legend.append(
-            f'<circle cx="{tx + 3.5}" cy="{ty - 3}" r="3.2" fill="{col}"/>'
-            f'<text x="{tx + 12}" y="{ty}" class="sans" font-size="10.2" font-weight="500" fill="{t["ink"]}">{esc(label)}</text>'
-            f'<text x="{tx + 134}" y="{ty}" text-anchor="end" class="mono" font-size="9.6" fill="{t["ink_3"]}">{lg["pct"]:.1f}%</text>'
+        tx = cx + 22 + col_i * 94
+        ty = 122 + row_i * 19
+        lbl = "Jupyter" if lg["name"] == "Jupyter Notebook" else ("TS" if lg["name"] == "TypeScript" else ("JS" if lg["name"] == "JavaScript" else lg["name"]))
+        lg_rows.append(
+            f'<circle cx="{tx + 3}" cy="{ty - 3}" r="3" fill="{t["langs"].get(lg["name"], t["ink_3"])}"/>'
+            f'<text x="{tx + 11}" y="{ty}" class="sans" font-size="9.8" font-weight="500" fill="{t["ink_2"]}">{esc(lbl)}</text>'
+            f'<text x="{tx + 82}" y="{ty}" text-anchor="end" class="mono" font-size="9.2" fill="{t["ink_3"]}">{lg["pct"]:.0f}%</text>'
         )
 
-    lang_panel = (
-        f'<text x="{lx0}" y="156" class="sans" font-size="10.8" font-weight="600" fill="{t["ink_2"]}">Languages</text>'
-        f'<text x="{lx0 + lw}" y="156" text-anchor="end" class="sans" font-size="9.6" fill="{t["ink_3"]}">by bytes &#183; {r["original_public"]} repos</text>'
-        f'<clipPath id="lbar-{theme_name}"><rect x="{lx0}" y="{ly_bar}" width="{lw}" height="7" rx="3.5"/></clipPath>'
-        f'<rect x="{lx0}" y="{ly_bar}" width="{lw}" height="7" rx="3.5" fill="{t["surface_2"]}"/>'
-        f'<g clip-path="url(#lbar-{theme_name})">{"".join(segs)}</g>'
-        f'{"".join(lang_legend)}'
-    )
-
-    body = f"""  {left}
-  {divider}
-  {"".join(hm)}
-  {"".join(legend)}
-  {"".join(bars)}
-  {lang_panel}
-  <line x1="0" y1="{h - 1}" x2="{w}" y2="{h - 1}" stroke="{t['border_soft']}" stroke-width="1"/>"""
+    tile_c = f"""  <rect x="{cx + 0.5}" y="0.5" width="{cw - 1}" height="165" rx="14" fill="{t['card']}" stroke="{t['border']}" stroke-width="1"/>
+  <text x="{cx + 22}" y="30" class="sans" font-size="11" font-weight="600" fill="{t['ink_3']}">Public repos</text>
+  <text x="{cx + 22}" y="76" class="sans" font-size="38" font-weight="750" letter-spacing="-1.4" fill="{t['ink']}">{r['public_total']}</text>
+  <text x="{cx + 80}" y="73" class="sans" font-size="10.8" fill="{t['ink_2']}">{r['original_public']} original</text>
+  <clipPath id="cl-{theme_name}"><rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="7" rx="3.5"/></clipPath>
+  <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="7" rx="3.5" fill="{t['bar_muted']}"/>
+  <g clip-path="url(#cl-{theme_name})">{"".join(segs)}</g>
+  {"".join(lg_rows)}"""
 
     return svg_doc(
         w, h,
-        "GitHub Activity Overview",
-        f"{c['total']} contributions across {c['active_days']} active days, {r['public_total']} public repositories, monthly bars, and language distribution.",
-        body,
+        "GitHub Telemetry Bento Row",
+        f"{c['total']} contributions, 53-week activity matrix, and {r['public_total']} public repositories with byte-share language breakdown.",
+        tile_a + "\n" + tile_b + "\n" + tile_c,
     )
 
 
-def build_architecture(theme_name: str) -> str:
+def build_pipeline(theme_name: str) -> str:
     t = THEMES[theme_name]
-    w, h = 920, 198
-    p = f"arch-{theme_name}"
-
-    defs = f"""    <marker id="{p}-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M 0 1 L 7 4 L 0 7" fill="none" stroke="{t['arrow']}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
-    </marker>
-    <path id="{p}-lane" d="M 152 60 L 892 60"/>"""
-
-    # Top Lane: Shipped pipeline (zippto-night-owl)
-    shipped_nodes = [
-        (0, "Raw CSV / JSON", "316k+ orders"),
-        (190, "DuckDB SQL", "clean &amp; UTC fix"),
-        (380, "ZSTD Parquet", "~16 MB tracked"),
-        (570, "Python stats", "48 tests · 0 diff"),
-        (760, "Streamlit + PDF", "16-page readout"),
-    ]
-    top_svg = [
-        f'<circle cx="5" cy="18" r="3.4" fill="{t["shipped"]}"/>',
-        f'<text x="16" y="21.5" class="sans" font-size="11.5" font-weight="600" fill="{t["ink"]}">Shipped</text>',
-        f'<text x="68" y="21.5" class="mono" font-size="10.4" fill="{t["ink_2"]}">zippto-night-owl</text>',
-        f'<text x="{w}" y="21.5" text-anchor="end" class="sans" font-size="10.2" fill="{t["ink_3"]}">DuckDB &#183; Python &#183; Streamlit</text>',
-    ]
-    nw, nh, ny = 160, 50, 35
-    for idx, (nx, title, sub) in enumerate(shipped_nodes):
-        if idx < len(shipped_nodes) - 1:
-            x1 = nx + nw
-            x2 = shipped_nodes[idx + 1][0] - 2
-            top_svg.append(
-                f'<line x1="{x1}" y1="{ny + nh/2}" x2="{x2}" y2="{ny + nh/2}" stroke="{t["arrow"]}" stroke-width="1.2" marker-end="url(#{p}-arr)"/>'
-            )
-        stroke = t["shipped"] if idx == len(shipped_nodes) - 1 else t["border"]
-        top_svg.append(
-            f'<rect x="{nx}" y="{ny}" width="{nw}" height="{nh}" rx="6" fill="{t["surface_2"]}" stroke="{stroke}" stroke-width="1"/>'
-            f'<text x="{nx + 14}" y="{ny + 22}" class="sans" font-size="12" font-weight="600" fill="{t["ink"]}">{title}</text>'
-            f'<text x="{nx + 14}" y="{ny + 38}" class="mono" font-size="9.6" fill="{t["ink_2"]}">{sub}</text>'
-        )
-
-    # Single quiet traveling pulse dot on shipped pipeline (calm 6.5s cycle)
-    top_svg.append(
-        f'<circle r="2.6" fill="{t["shipped"]}" opacity="0.85">'
-        f'<animateMotion dur="6.5s" repeatCount="indefinite" path="M 160 60 L 760 60"/>'
-        f'<animate attributeName="opacity" values="0;0.85;0.85;0" keyTimes="0;0.08;0.92;1" dur="6.5s" repeatCount="indefinite"/>'
-        f'</circle>'
+    w, h = 920, 114
+    p = f"pipe-{theme_name}"
+    defs = (
+        f'    <marker id="{p}-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto">'
+        f'<path d="M 0 1 L 7 4 L 0 7" fill="none" stroke="{t["arrow"]}" stroke-width="1.3" stroke-linecap="round"/></marker>'
     )
-
-    # Subtle divider between shipped and spec
-    mid = f'<line x1="0" y1="103" x2="{w}" y2="103" stroke="{t["border_soft"]}" stroke-width="1" stroke-dasharray="3 4"/>'
-
-    # Bottom Lane: Design spec (Real-Time Clickstream Pipeline)
-    spec_nodes = [
-        (0, "Clickstream events", "page views, carts"),
-        (242, "Apache Kafka", "event ingestion"),
-        (484, "Spark Streaming", "windows &amp; anomalies"),
-        (726, "PostgreSQL", "serving &amp; metrics"),
+    nodes = [
+        (24, 152, "Raw CSV / JSON"),
+        (206, 148, "DuckDB SQL"),
+        (384, 152, "ZSTD Parquet"),
+        (566, 148, "Python + Tests"),
+        (744, 152, "Streamlit + PDF"),
     ]
-    sw, sy = 194, 136
-    bot_svg = [
-        f'<circle cx="5" cy="120" r="3.4" fill="none" stroke="{t["ink_3"]}" stroke-width="1.3"/>',
-        f'<text x="16" y="123.5" class="sans" font-size="11.5" font-weight="600" fill="{t["ink_2"]}">Architecture spec</text>',
-        f'<text x="122" y="123.5" class="mono" font-size="10.4" fill="{t["ink_3"]}">Real_Time_Clickstream_Analytics_Pipeline-</text>',
-        f'<text x="{w}" y="123.5" text-anchor="end" class="sans" font-size="10.2" fill="{t["ink_3"]}">Design doc only &#183; code not pushed</text>',
-    ]
-    for idx, (nx, title, sub) in enumerate(spec_nodes):
-        if idx < len(spec_nodes) - 1:
-            x1 = nx + sw
-            x2 = spec_nodes[idx + 1][0] - 2
-            bot_svg.append(
-                f'<line x1="{x1}" y1="{sy + nh/2}" x2="{x2}" y2="{sy + nh/2}" stroke="{t["arrow"]}" stroke-width="1.1" stroke-dasharray="4 3" marker-end="url(#{p}-arr)"/>'
-            )
-        bot_svg.append(
-            f'<rect x="{nx}" y="{sy}" width="{sw}" height="{nh}" rx="6" fill="none" stroke="{t["border"]}" stroke-width="1" stroke-dasharray="4 3"/>'
-            f'<text x="{nx + 14}" y="{sy + 22}" class="sans" font-size="12" font-weight="600" fill="{t["ink_2"]}">{title}</text>'
-            f'<text x="{nx + 14}" y="{sy + 38}" class="mono" font-size="9.6" fill="{t["ink_3"]}">{sub}</text>'
+    n_svg = []
+    for i, (nx, nw, lbl) in enumerate(nodes):
+        if i < len(nodes) - 1:
+            x1 = nx + nw
+            x2 = nodes[i + 1][0] - 2
+            n_svg.append(f'<line x1="{x1}" y1="48" x2="{x2}" y2="48" stroke="{t["arrow"]}" stroke-width="1.2" marker-end="url(#{p}-a)"/>')
+        stroke = t["accent_border"] if i == len(nodes) - 1 else t["border"]
+        fill = t["accent_soft"] if i == len(nodes) - 1 else t["pill_bg"]
+        fg = t["accent_ink"] if i == len(nodes) - 1 else t["ink"]
+        n_svg.append(
+            f'<rect x="{nx}" y="30" width="{nw}" height="36" rx="9" fill="{fill}" stroke="{stroke}" stroke-width="1"/>'
+            f'<text x="{nx + nw/2}" y="52" text-anchor="middle" class="sans" font-size="11.5" font-weight="600" fill="{fg}">{lbl}</text>'
         )
 
-    body = f"""  {"".join(top_svg)}
-  {mid}
-  {"".join(bot_svg)}"""
+    body = f"""  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="14" fill="{t['card']}" stroke="{t['border']}" stroke-width="1"/>
+  <text x="24" y="20" class="sans" font-size="10.2" font-weight="600" fill="{t['ink_3']}">How I ship analytics</text>
+  <text x="{w - 24}" y="20" text-anchor="end" class="mono" font-size="9.5" fill="{t['accent_ink']}">zippto-night-owl</text>
+  {"".join(n_svg)}
+  <circle r="2.6" fill="{t['accent']}">
+    <animateMotion dur="5.8s" repeatCount="indefinite" path="M 176 48 L 744 48"/>
+    <animate attributeName="opacity" values="0;0.9;0.9;0" keyTimes="0;0.08;0.92;1" dur="5.8s" repeatCount="indefinite"/>
+  </circle>
+  <line x1="24" y1="80" x2="{w - 24}" y2="80" stroke="{t['border_soft']}" stroke-width="1"/>
+  <circle cx="29" cy="96" r="3" fill="none" stroke="{t['ink_3']}" stroke-width="1.2"/>
+  <text x="40" y="99.5" class="sans" font-size="10.4" fill="{t['ink_3']}"><tspan font-weight="600" fill="{t['ink_2']}">Design spec (README only):</tspan>  Clickstream events  &#8594;  Apache Kafka  &#8594;  Spark Streaming  &#8594;  PostgreSQL</text>"""
 
     return svg_doc(
         w, h,
-        "Pipeline Architecture — Shipped vs Design Spec",
-        "Flat technical schematic comparing the shipped DuckDB/Python/Streamlit workflow in zippto-night-owl against the Kafka/Spark/PostgreSQL clickstream design spec.",
-        body,
-        extra_defs=defs,
+        "Data Pipeline Flow",
+        "Shipped DuckDB to Streamlit/PDF workflow alongside the Kafka/Spark/PostgreSQL clickstream design spec.",
+        body, defs=defs,
     )
+
+
+def build_project_card(
+    theme_name: str,
+    slug: str,
+    tag: str,
+    title: str,
+    line1: str,
+    line2: str,
+    chips: list[str],
+    meta: str,
+    glyph: str,
+    accent_tag: bool = False,
+    dashed: bool = False,
+) -> str:
+    t = THEMES[theme_name]
+    w, h = 452, 146
+    stroke_attr = ' stroke-dasharray="5 3"' if dashed else ""
+    pill_fill = t["accent_soft"] if accent_tag else t["pill_bg"]
+    pill_stroke = t["accent_border"] if accent_tag else t["pill_border"]
+    pill_fg = t["accent_ink"] if accent_tag else t["ink_2"]
+    tag_w = len(tag) * 6.0 + 18
+
+    cx = 22.0
+    chip_svg = []
+    for ch in chips:
+        cw = len(ch) * 5.8 + 16
+        chip_svg.append(
+            f'<rect x="{cx:.1f}" y="108" width="{cw:.1f}" height="21" rx="6" fill="{t["pill_bg"]}" stroke="{t["pill_border"]}" stroke-width="1"/>'
+            f'<text x="{cx + cw/2:.1f}" y="121.8" text-anchor="middle" class="mono" font-size="9" font-weight="500" fill="{t["ink_2"]}">{esc(ch)}</text>'
+        )
+        cx += cw + 6
+
+    body = f"""  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="14" fill="{t['card']}" stroke="{t['border']}" stroke-width="1"{stroke_attr}/>
+  <rect x="22" y="18" width="{tag_w:.1f}" height="20" rx="10" fill="{pill_fill}" stroke="{pill_stroke}" stroke-width="0.9"/>
+  <text x="{22 + tag_w/2:.1f}" y="31.2" text-anchor="middle" class="sans" font-size="9.4" font-weight="600" fill="{pill_fg}">{esc(tag)}</text>
+  {glyph}
+  <text x="22" y="61" class="sans" font-size="16.5" font-weight="700" letter-spacing="-0.3" fill="{t['ink']}">{esc(title)}</text>
+  <text x="22" y="79" class="sans" font-size="11.2" fill="{t['ink_2']}">{esc(line1)}</text>
+  <text x="22" y="94" class="sans" font-size="11.2" fill="{t['ink_2']}">{esc(line2)}</text>
+  {"".join(chip_svg)}
+  <text x="{w - 22}" y="122" text-anchor="end" class="sans" font-size="9.6" font-weight="500" fill="{t['ink_3']}">{esc(meta)} &#8599;</text>"""
+
+    return svg_doc(
+        w, h,
+        f"{title} — {tag}",
+        f"{line1} {line2}",
+        body,
+    )
+
+
+def project_builders() -> dict[str, Any]:
+    def g_zippto(th: str) -> str:
+        t = THEMES[th]
+        return (
+            f'<polyline points="392,35 402,30 411,36 420,23 429,27" fill="none" stroke="{t["accent"]}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+            f'<circle cx="429" cy="27" r="2.6" fill="{t["accent"]}"/>'
+        )
+
+    def g_1m1b(th: str) -> str:
+        t = THEMES[th]
+        return (
+            f'<path d="M418 17 l9 3.6 v7.2 c0 5.4 -4 9 -9 10.8 c-5 -1.8 -9 -5.4 -9 -10.8 v-7.2 z" fill="none" stroke="{t["ink_2"]}" stroke-width="1.5" stroke-linejoin="round"/>'
+            f'<polyline points="414,28 417,31 422.5,25" fill="none" stroke="{t["accent"]}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'
+        )
+
+    def g_vault(th: str) -> str:
+        t = THEMES[th]
+        return (
+            f'<rect x="410" y="18" width="18" height="21" rx="3.2" fill="none" stroke="{t["ink_2"]}" stroke-width="1.5"/>'
+            f'<line x1="414" y1="24.5" x2="424" y2="24.5" stroke="{t["ink_2"]}" stroke-width="1.3"/>'
+            f'<line x1="414" y1="29" x2="424" y2="29" stroke="{t["ink_2"]}" stroke-width="1.3"/>'
+            f'<line x1="414" y1="33.5" x2="420" y2="33.5" stroke="{t["ink_3"]}" stroke-width="1.3"/>'
+        )
+
+    def g_stream(th: str) -> str:
+        t = THEMES[th]
+        return (
+            f'<circle cx="394" cy="28" r="2.8" fill="none" stroke="{t["ink_2"]}" stroke-width="1.4"/>'
+            f'<line x1="397" y1="28" x2="408" y2="28" stroke="{t["ink_3"]}" stroke-width="1.3" stroke-dasharray="2 2"/>'
+            f'<circle cx="411" cy="28" r="2.8" fill="none" stroke="{t["ink_2"]}" stroke-width="1.4"/>'
+            f'<line x1="414" y1="28" x2="425" y2="28" stroke="{t["ink_3"]}" stroke-width="1.3" stroke-dasharray="2 2"/>'
+            f'<circle cx="428" cy="28" r="2.8" fill="none" stroke="{t["ink_2"]}" stroke-width="1.4"/>'
+        )
+
+    return {
+        "card-zippto": lambda th: build_project_card(
+            th, "zippto", "Flagship", "zippto-night-owl",
+            "Quick-commerce unit economics & experiment audit with 48/48 tests,",
+            "67/67 SQL-Pandas parity, 16-page PDF & guarded Text-to-SQL app.",
+            ["DuckDB", "Python", "Streamlit", "Parquet"], "Open repo", g_zippto(th), accent_tag=True,
+        ),
+        "card-1m1b": lambda th: build_project_card(
+            th, "1m1b", "Internship · Full-stack", "1M1B Carbon & AI Verification",
+            "Carbon-credit tracking & SME environmental impact app built with",
+            "client/server/shared TypeScript architecture for 1M1B Foundation.",
+            ["TypeScript", "JavaScript", "ML"], "Open repo", g_1m1b(th),
+        ),
+        "card-vault": lambda th: build_project_card(
+            th, "vault", "Knowledge base", "DE Obsidian Vault",
+            "Structured notes covering SQL, Spark, Kafka, Computer Networks,",
+            "DSA, and on-campus placement prep from my Data Engineering track.",
+            ["SQL", "Spark", "Kafka", "Markdown"], "Browse notes", g_vault(th),
+        ),
+        "card-clickstream": lambda th: build_project_card(
+            th, "clickstream", "Design spec only", "Clickstream Pipeline Spec",
+            "Architecture doc for real-time clickstream window analytics and",
+            "anomaly detection into PostgreSQL (no code pushed yet).",
+            ["Kafka", "Spark Streaming", "PostgreSQL"], "Read spec", g_stream(th), dashed=True,
+        ),
+    }
 
 
 def generate_all(metrics: dict[str, Any]) -> list[Path]:
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
-    # Remove any legacy v1 SVGs so assets/ stays clean
-    keep = {
-        f"{name}-{th}.svg"
-        for name in ("header", "activity", "architecture")
-        for th in ("dark", "light")
+    builders: dict[str, Any] = {
+        "masthead": lambda th: build_masthead(th, metrics),
+        "telemetry": lambda th: build_telemetry(th, metrics),
+        "pipeline": build_pipeline,
     }
+    builders.update(project_builders())
+
+    keep = {f"{name}-{th}.svg" for name in builders for th in ("dark", "light")}
     for old in ASSETS_DIR.glob("*.svg"):
         if old.name not in keep:
             old.unlink()
 
     written: list[Path] = []
-    builders = {
-        "header": lambda th: build_header(th, metrics),
-        "activity": lambda th: build_activity(th, metrics),
-        "architecture": build_architecture,
-    }
     for name, fn in builders.items():
         for th in ("dark", "light"):
             out = ASSETS_DIR / f"{name}-{th}.svg"

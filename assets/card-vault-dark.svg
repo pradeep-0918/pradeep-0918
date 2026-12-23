@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="452" height="146" viewBox="0 0 452 146" role="img" aria-labelledby="t d">
+  <title id="t">DE Obsidian Vault — Knowledge base</title>
+  <desc id="d">Structured notes covering SQL, Spark, Kafka, Computer Networks, DSA, and on-campus placement prep from my Data Engineering track.</desc>
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Noto Sans', Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; }
+  </style>
+  <rect x="0.5" y="0.5" width="451" height="145" rx="14" fill="#161619" stroke="#2a2a30" stroke-width="1"/>
+  <rect x="22" y="18" width="102.0" height="20" rx="10" fill="#202025" stroke="#303038" stroke-width="0.9"/>
+  <text x="73.0" y="31.2" text-anchor="middle" class="sans" font-size="9.4" font-weight="600" fill="#a1a1aa">Knowledge base</text>
+  <rect x="410" y="18" width="18" height="21" rx="3.2" fill="none" stroke="#a1a1aa" stroke-width="1.5"/><line x1="414" y1="24.5" x2="424" y2="24.5" stroke="#a1a1aa" stroke-width="1.3"/><line x1="414" y1="29" x2="424" y2="29" stroke="#a1a1aa" stroke-width="1.3"/><line x1="414" y1="33.5" x2="420" y2="33.5" stroke="#71717a" stroke-width="1.3"/>
+  <text x="22" y="61" class="sans" font-size="16.5" font-weight="700" letter-spacing="-0.3" fill="#f4f4f5">DE Obsidian Vault</text>
+  <text x="22" y="79" class="sans" font-size="11.2" fill="#a1a1aa">Structured notes covering SQL, Spark, Kafka, Computer Networks,</text>
+  <text x="22" y="94" class="sans" font-size="11.2" fill="#a1a1aa">DSA, and on-campus placement prep from my Data Engineering track.</text>
+  <rect x="22.0" y="108" width="33.4" height="21" rx="6" fill="#202025" stroke="#303038" stroke-width="1"/><text x="38.7" y="121.8" text-anchor="middle" class="mono" font-size="9" font-weight="500" fill="#a1a1aa">SQL</text><rect x="61.4" y="108" width="45.0" height="21" rx="6" fill="#202025" stroke="#303038" stroke-width="1"/><text x="83.9" y="121.8" text-anchor="middle" class="mono" font-size="9" font-weight="500" fill="#a1a1aa">Spark</text><rect x="112.4" y="108" width="45.0" height="21" rx="6" fill="#202025" stroke="#303038" stroke-width="1"/><text x="134.9" y="121.8" text-anchor="middle" class="mono" font-size="9" font-weight="500" fill="#a1a1aa">Kafka</text><rect x="163.4" y="108" width="62.4" height="21" rx="6" fill="#202025" stroke="#303038" stroke-width="1"/><text x="194.6" y="121.8" text-anchor="middle" class="mono" font-size="9" font-weight="500" fill="#a1a1aa">Markdown</text>
+  <text x="430" y="122" text-anchor="end" class="sans" font-size="9.6" font-weight="500" fill="#71717a">Browse notes &#8599;</text>
+</svg>

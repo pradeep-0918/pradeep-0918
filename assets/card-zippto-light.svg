@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="452" height="146" viewBox="0 0 452 146" role="img" aria-labelledby="t d">
+  <title id="t">zippto-night-owl — Flagship</title>
+  <desc id="d">Quick-commerce unit economics &amp; experiment audit with 48/48 tests, 67/67 SQL-Pandas parity, 16-page PDF &amp; guarded Text-to-SQL app.</desc>
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Noto Sans', Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; }
+  </style>
+  <rect x="0.5" y="0.5" width="451" height="145" rx="14" fill="#f7f7f8" stroke="#e4e4e7" stroke-width="1"/>
+  <rect x="22" y="18" width="66.0" height="20" rx="10" fill="rgba(22,163,74,0.09)" stroke="rgba(22,163,74,0.28)" stroke-width="0.9"/>
+  <text x="55.0" y="31.2" text-anchor="middle" class="sans" font-size="9.4" font-weight="600" fill="#15803d">Flagship</text>
+  <polyline points="392,35 402,30 411,36 420,23 429,27" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="429" cy="27" r="2.6" fill="#16a34a"/>
+  <text x="22" y="61" class="sans" font-size="16.5" font-weight="700" letter-spacing="-0.3" fill="#09090b">zippto-night-owl</text>
+  <text x="22" y="79" class="sans" font-size="11.2" fill="#52525b">Quick-commerce unit economics &amp; experiment audit with 48/48 tests,</text>
+  <text x="22" y="94" class="sans" font-size="11.2" fill="#52525b">67/67 SQL-Pandas parity, 16-page PDF &amp; guarded Text-to-SQL app.</text>
+  <rect x="22.0" y="108" width="50.8" height="21" rx="6" fill="#ffffff" stroke="#e4e4e7" stroke-width="1"/><text x="47.4" y="121.8" text-anchor="middle" class="mono" font-size="9" font-weight="500" fill="#52525b">DuckDB</text><rect x="78.8" y="108" width="50.8" height="21" rx="6" fill="#ffffff" stroke="#e4e4e7" stroke-width="1"/><text x="104.2" y="121.8" text-anchor="middle" class="mono" font-size="9" font-weight="500" fill="#52525b">Python</text><rect x="135.6" y="108" width="68.2" height="21" rx="6" fill="#ffffff" stroke="#e4e4e7" stroke-width="1"/><text x="169.7" y="121.8" text-anchor="middle" class="mono" font-size="9" font-weight="500" fill="#52525b">Streamlit</text><rect x="209.8" y="108" width="56.6" height="21" rx="6" fill="#ffffff" stroke="#e4e4e7" stroke-width="1"/><text x="238.1" y="121.8" text-anchor="middle" class="mono" font-size="9" font-weight="500" fill="#52525b">Parquet</text>
+  <text x="430" y="122" text-anchor="end" class="sans" font-size="9.6" font-weight="500" fill="#71717a">Open repo &#8599;</text>
+</svg>
