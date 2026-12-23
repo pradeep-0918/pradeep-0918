@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="452" height="146" viewBox="0 0 452 146" role="img" aria-labelledby="t d">
-  <title id="t">Clickstream Pipeline Spec — Design spec only</title>
+  <title id="t">Clickstream Pipeline Spec</title>
   <desc id="d">Architecture doc for real-time clickstream window analytics and anomaly detection into PostgreSQL (no code pushed yet).</desc>
   <style>
     .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Noto Sans', Helvetica, Arial, sans-serif; }

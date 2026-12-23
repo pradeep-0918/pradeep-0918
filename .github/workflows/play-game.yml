@@ -1,0 +1,53 @@
+name: Play Community Tic-Tac-Toe
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  move:
+    if: startsWith(github.event.issue.title, 'tictactoe:')
+    runs-on: ubuntu-latest
+    concurrency:
+      group: tictactoe-board
+      cancel-in-progress: false
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Apply move & re-render board
+        env:
+          GAME_ACTION: ${{ github.event.issue.title }}
+          GAME_PLAYER: ${{ github.event.issue.user.login }}
+          GAME_REPLY_FILE: /tmp/game_reply.txt
+        run: |
+          python scripts/game_engine.py --init --apply-env
+          python scripts/build_dashboard.py --update-readme
+
+      - name: Commit updated board
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/game_state.json assets/game-board-dark.svg assets/game-board-light.svg README.md
+            git commit -m "game: update community Tic-Tac-Toe board"
+            git push
+          fi
+
+      - name: Comment & auto-close issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          REPLY=$(cat /tmp/game_reply.txt)
+          gh issue comment "$ISSUE_NUMBER" --body "$REPLY — view the updated board at https://github.com/pradeep-0918"
+          gh issue close "$ISSUE_NUMBER" --reason completed

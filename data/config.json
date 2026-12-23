@@ -1,0 +1,73 @@
+{
+  "login": "pradeep-0918",
+  "featured_mode": "hybrid",
+  "ignore_repos": [
+    "pradeep-0918",
+    "images",
+    "sample",
+    "814723104111",
+    "Birthday_wish"
+  ],
+  "featured_repos": [
+    {
+      "name": "zippto-night-owl",
+      "tag": "Flagship",
+      "title": "zippto-night-owl",
+      "line1": "Quick-commerce unit economics & experiment audit with 48/48 tests,",
+      "line2": "67/67 SQL-Pandas parity, 16-page PDF & guarded Text-to-SQL app.",
+      "chips": ["DuckDB", "Python", "Streamlit", "Parquet"],
+      "meta": "Open repo",
+      "glyph": "chart",
+      "accent": true,
+      "dashed": false
+    },
+    {
+      "name": "1M1B-GREEN-INTERSHIP-X-SALEFORCE",
+      "tag": "Internship · Full-stack",
+      "title": "1M1B Carbon & AI Verification",
+      "line1": "Carbon-credit tracking & SME environmental impact app built with",
+      "line2": "client/server/shared TypeScript architecture for 1M1B Foundation.",
+      "chips": ["TypeScript", "JavaScript", "ML"],
+      "meta": "Open repo",
+      "glyph": "shield",
+      "accent": false,
+      "dashed": false
+    },
+    {
+      "name": "Obsidian-Notes-For-DataEngineer",
+      "tag": "Knowledge base",
+      "title": "DE Obsidian Vault",
+      "line1": "Structured notes covering SQL, Spark, Kafka, Computer Networks,",
+      "line2": "DSA, and on-campus placement prep from my Data Engineering track.",
+      "chips": ["SQL", "Spark", "Kafka", "Markdown"],
+      "meta": "Browse notes",
+      "glyph": "doc",
+      "accent": false,
+      "dashed": false
+    },
+    {
+      "name": "Real_Time_Clickstream_Analytics_Pipeline-",
+      "tag": "Design spec only",
+      "title": "Clickstream Pipeline Spec",
+      "line1": "Architecture doc for real-time clickstream window analytics and",
+      "line2": "anomaly detection into PostgreSQL (no code pushed yet).",
+      "chips": ["Kafka", "Spark Streaming", "PostgreSQL"],
+      "meta": "Read spec",
+      "glyph": "stream",
+      "accent": false,
+      "dashed": true
+    }
+  ],
+  "arcade_url": "https://pradeep-0918.github.io/pradeep-0918/",
+  "profile": {
+    "name": "Pradeep Loganathan",
+    "subtitle": "Data engineering, SQL analytics & applied ML.",
+    "college": "SRM TRP · B.E. CSE '27",
+    "cgpa": "CGPA 8.21",
+    "internship": "Ex-1M1B Intern",
+    "location": "Trichy, IN",
+    "status": "Open for 2027 roles",
+    "email": "pradeeplavrp09@gmail.com",
+    "linkedin": "https://linkedin.com/in/praddy789"
+  }
+}

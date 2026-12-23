@@ -1,0 +1,26 @@
+{
+  "board": [
+    "",
+    "",
+    "",
+    "",
+    "X",
+    "",
+    "",
+    "",
+    "O"
+  ],
+  "status": "playing",
+  "win_line": [],
+  "last_player": "pradeep-0918",
+  "recent_players": [
+    "pradeep-0918"
+  ],
+  "stats": {
+    "human_wins": 0,
+    "bot_wins": 0,
+    "draws": 0,
+    "moves": 2
+  },
+  "message": "Your turn (X) \u2014 click an open cell!"
+}

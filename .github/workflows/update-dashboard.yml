@@ -1,18 +1,18 @@
-name: Update Bento Profile Dashboard
+name: Auto-Sync Profile Dashboard
 
 on:
   schedule:
-    - cron: "0 3 * * 0" # Every Sunday at 03:00 UTC
+    - cron: "15 2,14 * * *" # Twice daily (02:15 & 14:15 UTC)
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  refresh-svgs:
+  sync:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout profile repository
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Set up Python
@@ -20,17 +20,20 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Regenerate dashboard SVGs from GitHub GraphQL API
+      - name: Refresh metrics, SVGs & README auto-markers
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python scripts/build_dashboard.py --refresh
+          METRICS_TOKEN: ${{ secrets.METRICS_TOKEN }}
+        run: |
+          python scripts/build_dashboard.py --refresh --update-readme
+          python scripts/game_engine.py --init
 
-      - name: Commit updated telemetry & SVGs
+      - name: Commit updated assets & telemetry
         run: |
           if [ -n "$(git status --porcelain)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/metrics.json assets/
-            git commit -m "chore: refresh Bento dashboard telemetry"
+            git add data/ assets/ README.md
+            git commit -m "chore: auto-sync profile telemetry, snake & recent repos"
             git push
           fi

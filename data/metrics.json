@@ -9,11 +9,220 @@
     "public_total": 45,
     "original_public": 38,
     "created_this_year": 20,
-    "stars": 0
+    "stars": 0,
+    "pinned": [
+      "1M1B-GREEN-INTERSHIP-X-SALEFORCE",
+      "obsidian-notes",
+      "Restaurant_Restaurant_Recommendation_Based_on_Content_Filtering_Method",
+      "mind-in-motion",
+      "my_portfolio"
+    ],
+    "recent": [
+      {
+        "name": "pradeep-0918",
+        "description": "i'm pradeep",
+        "url": "https://github.com/pradeep-0918/pradeep-0918",
+        "language": "Python",
+        "stars": 0,
+        "forks": 0,
+        "pushed_at": "2026-12-23",
+        "archived": false
+      },
+      {
+        "name": "zippto-night-owl",
+        "description": "",
+        "url": "https://github.com/pradeep-0918/zippto-night-owl",
+        "language": "Python",
+        "stars": 0,
+        "forks": 0,
+        "pushed_at": "2026-12-23",
+        "archived": false
+      },
+      {
+        "name": "Birthday_wish",
+        "description": "Birthday",
+        "url": "https://github.com/pradeep-0918/Birthday_wish",
+        "language": "TypeScript",
+        "stars": 0,
+        "forks": 0,
+        "pushed_at": "2026-12-20",
+        "archived": false
+      },
+      {
+        "name": "personal-mastery-os",
+        "description": "",
+        "url": "https://github.com/pradeep-0918/personal-mastery-os",
+        "language": "",
+        "stars": 0,
+        "forks": 0,
+        "pushed_at": "2026-11-18",
+        "archived": false
+      },
+      {
+        "name": "CN-Website",
+        "description": "Mastering Computer Networks",
+        "url": "https://github.com/pradeep-0918/CN-Website",
+        "language": "TypeScript",
+        "stars": 0,
+        "forks": 0,
+        "pushed_at": "2026-10-19",
+        "archived": false
+      },
+      {
+        "name": "MK_Group_Innovations",
+        "description": "",
+        "url": "https://github.com/pradeep-0918/MK_Group_Innovations",
+        "language": "",
+        "stars": 0,
+        "forks": 0,
+        "pushed_at": "2026-09-25",
+        "archived": false
+      },
+      {
+        "name": "Real_Time_Clickstream_Analytics_Pipeline-",
+        "description": "A real-time data engineering pipeline that captures user clickstream events, processes them using Apache Kafka and Apache Spark Structured Streaming, performs real-time behavioral analytics and anomaly detection, and exposes processed insights for monitoring and visualization.",
+        "url": "https://github.com/pradeep-0918/Real_Time_Clickstream_Analytics_Pipeline-",
+        "language": "",
+        "stars": 0,
+        "forks": 0,
+        "pushed_at": "2026-09-20",
+        "archived": false
+      },
+      {
+        "name": "HCL",
+        "description": "Preparation for HCL on-Campus Placement Obsidian Notes...",
+        "url": "https://github.com/pradeep-0918/HCL",
+        "language": "",
+        "stars": 0,
+        "forks": 0,
+        "pushed_at": "2026-08-24",
+        "archived": false
+      },
+      {
+        "name": "Obsidian-Notes-For-DataEngineer",
+        "description": "A structured collection of my Obsidian notes, learning resources, projects, roadmaps, and practical knowledge for becoming a skilled Data Engineer. Covers SQL, Python, Spark, Kafka, data pipelines, databases, cloud, system design, and interview preparation.",
+        "url": "https://github.com/pradeep-0918/Obsidian-Notes-For-DataEngineer",
+        "language": "",
+        "stars": 0,
+        "forks": 0,
+        "pushed_at": "2026-08-13",
+        "archived": false
+      },
+      {
+        "name": "obsidian-notes",
+        "description": "",
+        "url": "https://github.com/pradeep-0918/obsidian-notes",
+        "language": "",
+        "stars": 0,
+        "forks": 0,
+        "pushed_at": "2026-07-30",
+        "archived": false
+      },
+      {
+        "name": "DSA",
+        "description": "Preparation for my DSA",
+        "url": "https://github.com/pradeep-0918/DSA",
+        "language": "Java",
+        "stars": 0,
+        "forks": 0,
+        "pushed_at": "2026-06-14",
+        "archived": false
+      },
+      {
+        "name": "814723104111",
+        "description": "",
+        "url": "https://github.com/pradeep-0918/814723104111",
+        "language": "JavaScript",
+        "stars": 0,
+        "forks": 0,
+        "pushed_at": "2026-05-02",
+        "archived": false
+      },
+      {
+        "name": "sample",
+        "description": "",
+        "url": "https://github.com/pradeep-0918/sample",
+        "language": "JavaScript",
+        "stars": 0,
+        "forks": 0,
+        "pushed_at": "2026-05-02",
+        "archived": false
+      },
+      {
+        "name": "WordCountProgram",
+        "description": "My First Hadoop project on Ubuntu Linux",
+        "url": "https://github.com/pradeep-0918/WordCountProgram",
+        "language": "",
+        "stars": 0,
+        "forks": 0,
+        "pushed_at": "2026-04-30",
+        "archived": false
+      },
+      {
+        "name": "images",
+        "description": "",
+        "url": "https://github.com/pradeep-0918/images",
+        "language": "",
+        "stars": 0,
+        "forks": 0,
+        "pushed_at": "2026-03-25",
+        "archived": false
+      },
+      {
+        "name": "restaurant-intelligence-system",
+        "description": "",
+        "url": "https://github.com/pradeep-0918/restaurant-intelligence-system",
+        "language": "Python",
+        "stars": 0,
+        "forks": 0,
+        "pushed_at": "2026-03-10",
+        "archived": false
+      },
+      {
+        "name": "mind-in-motion",
+        "description": "Mutimedia_and_Animation_assignment1",
+        "url": "https://github.com/pradeep-0918/mind-in-motion",
+        "language": "JavaScript",
+        "stars": 0,
+        "forks": 0,
+        "pushed_at": "2026-02-15",
+        "archived": false
+      },
+      {
+        "name": "mini-project",
+        "description": "",
+        "url": "https://github.com/pradeep-0918/mini-project",
+        "language": "Jupyter Notebook",
+        "stars": 0,
+        "forks": 0,
+        "pushed_at": "2025-11-05",
+        "archived": false
+      },
+      {
+        "name": "Cryptography-and-Cyber-Security---mini-project",
+        "description": "",
+        "url": "https://github.com/pradeep-0918/Cryptography-and-Cyber-Security---mini-project",
+        "language": "TypeScript",
+        "stars": 0,
+        "forks": 0,
+        "pushed_at": "2025-10-24",
+        "archived": false
+      },
+      {
+        "name": "ComputerNetworks-Miniproject",
+        "description": "",
+        "url": "https://github.com/pradeep-0918/ComputerNetworks-Miniproject",
+        "language": "Python",
+        "stars": 0,
+        "forks": 0,
+        "pushed_at": "2025-10-23",
+        "archived": false
+      }
+    ]
   },
   "contributions": {
-    "total": 193,
-    "commits": 154,
+    "total": 197,
+    "commits": 158,
     "prs": 0,
     "issues": 0,
     "private": 19,
@@ -71,29 +280,29 @@
     },
     {
       "ym": "2026-12",
-      "count": 9
+      "count": 13
     }
   ],
   "languages": [
     {
       "name": "Jupyter Notebook",
       "bytes": 2745340,
-      "pct": 55.5
+      "pct": 54.9
     },
     {
       "name": "TypeScript",
       "bytes": 1765497,
-      "pct": 35.7
+      "pct": 35.3
     },
     {
       "name": "JavaScript",
       "bytes": 291960,
-      "pct": 5.9
+      "pct": 5.8
     },
     {
       "name": "Python",
-      "bytes": 97837,
-      "pct": 2.0
+      "bytes": 151604,
+      "pct": 3.0
     },
     {
       "name": "Other",
@@ -2148,20 +2357,11 @@
           "weekday": 2
         },
         {
-          "contributionCount": 2,
+          "contributionCount": 6,
           "date": "2026-12-23",
           "weekday": 3
         }
       ]
     }
-  ],
-  "profile": {
-    "name": "Pradeep Loganathan",
-    "degree_gpa": "8.21",
-    "grad_year": "2027",
-    "college": "SRM TRP Engineering College, Trichy",
-    "hsc_pct": "82.3%",
-    "dsa_label": "200+ DSA",
-    "sql_label": "50+ SQL"
-  }
+  ]
 }

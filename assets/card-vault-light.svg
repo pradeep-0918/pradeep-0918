@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="452" height="146" viewBox="0 0 452 146" role="img" aria-labelledby="t d">
-  <title id="t">DE Obsidian Vault — Knowledge base</title>
+  <title id="t">DE Obsidian Vault</title>
   <desc id="d">Structured notes covering SQL, Spark, Kafka, Computer Networks, DSA, and on-campus placement prep from my Data Engineering track.</desc>
   <style>
     .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Noto Sans', Helvetica, Arial, sans-serif; }

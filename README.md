@@ -9,17 +9,25 @@
   &nbsp;&middot;&nbsp;
   <a href="mailto:pradeeplavrp09@gmail.com"><strong>Email</strong></a>
   &nbsp;&middot;&nbsp;
+  <a href="https://pradeep-0918.github.io/pradeep-0918/"><strong>Play Pipeline Rush</strong></a>
+  &nbsp;&middot;&nbsp;
   <a href="https://github.com/pradeep-0918/zippto-night-owl"><strong>Zippto Night Owl</strong></a>
   &nbsp;&middot;&nbsp;
-  <a href="https://github.com/pradeep-0918/CN-Website"><strong>CN-Website</strong></a>
-  &nbsp;&middot;&nbsp;
-  <a href="https://github.com/pradeep-0918?tab=repositories"><strong>All 45 Repos</strong></a>
+  <a href="https://github.com/pradeep-0918?tab=repositories"><strong>All Repos</strong></a>
 </p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/telemetry-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="assets/telemetry-light.svg" />
   <img alt="GitHub activity overview: contributions, 53-week matrix, public repositories, and language mix." src="assets/telemetry-light.svg" width="100%" />
+</picture>
+
+<br />
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/snake-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/snake-light.svg" />
+  <img alt="Animated contribution snake traversing the 53-week GitHub commit grid." src="assets/snake-light.svg" width="100%" />
 </picture>
 
 <br />
@@ -40,7 +48,40 @@
   <a href="https://github.com/pradeep-0918/Real_Time_Clickstream_Analytics_Pipeline-"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-clickstream-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/card-clickstream-light.svg" /><img src="assets/card-clickstream-light.svg" width="49%" alt="Clickstream Pipeline Spec" /></picture></a>
 </p>
 
-Also worth browsing: [`CN-Website`](https://github.com/pradeep-0918/CN-Website) (TypeScript + Vite Computer Networks site) · [`restaurant-intelligence-system`](https://github.com/pradeep-0918/restaurant-intelligence-system) (Python) · [`WordCountProgram`](https://github.com/pradeep-0918/WordCountProgram) (Hadoop on Ubuntu) · [`DSA`](https://github.com/pradeep-0918/DSA) (Java) · [`Cryptography-and-Cyber-Security---mini-project`](https://github.com/pradeep-0918/Cryptography-and-Cyber-Security---mini-project) (TS + PL/pgSQL).
+### Interactive arcade
+
+<p align="center">
+  <a href="https://pradeep-0918.github.io/pradeep-0918/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/arcade-banner-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/arcade-banner-light.svg" /><img src="assets/arcade-banner-light.svg" width="49%" alt="Play Pipeline Rush 60fps browser arcade game" /></picture></a>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/game-board-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/game-board-light.svg" /><img src="assets/game-board-light.svg" width="49%" alt="Community Tic-Tac-Toe Board" /></picture>
+</p>
+
+<details>
+<summary><strong>Play Tic-Tac-Toe right here (click any open cell 1–9)</strong></summary>
+
+<!-- AUTO:GAME_PAD:START -->
+| | | |
+|:---:|:---:|:---:|
+| [Play 1](https://github.com/pradeep-0918/pradeep-0918/issues/new?title=tictactoe%3Amove%3A0&body=Click+%22Submit+new+issue%22+to+play+cell+1!) | [Play 2](https://github.com/pradeep-0918/pradeep-0918/issues/new?title=tictactoe%3Amove%3A1&body=Click+%22Submit+new+issue%22+to+play+cell+2!) | [Play 3](https://github.com/pradeep-0918/pradeep-0918/issues/new?title=tictactoe%3Amove%3A2&body=Click+%22Submit+new+issue%22+to+play+cell+3!) |
+| [Play 4](https://github.com/pradeep-0918/pradeep-0918/issues/new?title=tictactoe%3Amove%3A3&body=Click+%22Submit+new+issue%22+to+play+cell+4!) | **X** | [Play 6](https://github.com/pradeep-0918/pradeep-0918/issues/new?title=tictactoe%3Amove%3A5&body=Click+%22Submit+new+issue%22+to+play+cell+6!) |
+| [Play 7](https://github.com/pradeep-0918/pradeep-0918/issues/new?title=tictactoe%3Amove%3A6&body=Click+%22Submit+new+issue%22+to+play+cell+7!) | [Play 8](https://github.com/pradeep-0918/pradeep-0918/issues/new?title=tictactoe%3Amove%3A7&body=Click+%22Submit+new+issue%22+to+play+cell+8!) | **O** |
+
+[New game](https://github.com/pradeep-0918/pradeep-0918/issues/new?title=tictactoe%3Areset&body=Click+%22Submit+new+issue%22+to+start+a+new+game!) · Last: `@pradeep-0918`
+<!-- AUTO:GAME_PAD:END -->
+
+</details>
+
+### Recently updated *(auto-synced)*
+
+<!-- AUTO:RECENT:START -->
+| Repository | Language | Updated |
+|---|---|---|
+| [`zippto-night-owl`](https://github.com/pradeep-0918/zippto-night-owl) | Python | Dec 23 |
+| [`personal-mastery-os`](https://github.com/pradeep-0918/personal-mastery-os) | Docs / SQL | Nov 18 |
+| [`CN-Website`](https://github.com/pradeep-0918/CN-Website) — Mastering Computer Networks | TypeScript | Oct 19 |
+| [`MK_Group_Innovations`](https://github.com/pradeep-0918/MK_Group_Innovations) | Docs / SQL | Sep 25 |
+| [`Real_Time_Clickstream_Analytics_Pipeline-`](https://github.com/pradeep-0918/Real_Time_Clickstream_Analytics_Pipeline-) — A real-time data engineering pipeline that captures user clickstream eve… | Docs / SQL | Sep 20 |
+| [`HCL`](https://github.com/pradeep-0918/HCL) — Preparation for HCL on-Campus Placement Obsidian Notes... | Docs / SQL | Aug 24 |
+<!-- AUTO:RECENT:END -->
 
 ### Experience
 
@@ -67,6 +108,17 @@ Also worth browsing: [`CN-Website`](https://github.com/pradeep-0918/CN-Website) 
 - **Green Volunteer**, 1M1B Green Internship (selected among 800+ applicants)
 - **Practice:** 200+ DSA problems · 50+ SQL problems (LeetCode, GeeksforGeeks, HackerRank)
 
+<details>
+<summary><strong>How auto-sync works (including private commits)</strong></summary>
+
+- Every 12 hours (`02:15` &amp; `14:15 UTC`), GitHub Actions runs [`scripts/build_dashboard.py`](scripts/build_dashboard.py) against the GitHub GraphQL API to refresh your **Latest push** card, **Telemetry**, **Contribution Snake**, **Recently updated** table, and footer count automatically whenever you create or push to any repo.
+- To include **private contributions** automatically too, add a read-only classic/fine-grained PAT (`read:user`) as repository secret **`METRICS_TOKEN`** in **Settings → Secrets and variables → Actions** — the workflow already uses `${{ secrets.METRICS_TOKEN }}` when present and falls back to `GITHUB_TOKEN`.
+- Community Tic-Tac-Toe moves run safely via [`.github/workflows/play-game.yml`](.github/workflows/play-game.yml) using strict regex validation and auto-closing issues.
+
+</details>
+
 ---
 
-<sub>Trichy, India · Graphs generated from GitHub GraphQL via <a href="scripts/build_dashboard.py"><code>scripts/build_dashboard.py</code></a> (Python stdlib) · <a href=".github/workflows/update-dashboard.yml">weekly sync</a>.</sub>
+<!-- AUTO:FOOTER:START -->
+<sub>Trichy, India · 45 public repos · Auto-synced 2026-12-23 via <a href="scripts/build_dashboard.py"><code>build_dashboard.py</code></a> and <a href=".github/workflows/update-dashboard.yml">GitHub Actions</a>.</sub>
+<!-- AUTO:FOOTER:END -->
