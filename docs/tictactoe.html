@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
+<title>Tic-Tac-Toe — Pradeep Loganathan</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --card: #161619;
+    --alt: #1e1e23;
+    --border: #2a2a30;
+    --ink: #f4f4f5;
+    --muted: #a1a1aa;
+    --accent: #4ade80;
+    --accent-soft: rgba(74, 222, 128, 0.14);
+    --btn-fg: #09090b;
+    --bot: #e4e4e7;
+  }
+  [data-theme="light"] {
+    --bg: #f4f4f5;
+    --card: #ffffff;
+    --alt: #f7f7f8;
+    --border: #e4e4e7;
+    --ink: #09090b;
+    --muted: #52525b;
+    --accent: #16a34a;
+    --accent-soft: rgba(22, 163, 74, 0.11);
+    --btn-fg: #ffffff;
+    --bot: #27272a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 14px;
+  }
+  .shell {
+    width: 100%;
+    max-width: 460px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .mono-badge {
+    width: 32px; height: 32px; border-radius: 9px;
+    border: 1px solid var(--border); background: var(--alt);
+    display: grid; place-items: center;
+    font: 700 12px ui-monospace, Menlo, Consolas, monospace;
+  }
+  h1 { font-size: 16px; margin: 0; font-weight: 700; letter-spacing: -0.3px; }
+  .sub { font-size: 11.5px; color: var(--muted); }
+  .controls { display: flex; gap: 6px; flex-wrap: wrap; }
+  .btn {
+    background: var(--alt); color: var(--ink);
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 6px 10px; font-size: 12px; font-weight: 600;
+    cursor: pointer; text-decoration: none;
+  }
+  .btn:hover { border-color: var(--accent); }
+  .btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+  .btn.primary { background: var(--accent); color: var(--btn-fg); border-color: var(--accent); }
+  .modes { display: flex; gap: 6px; margin-bottom: 14px; }
+  .modes .btn { flex: 1; text-align: center; }
+  .status {
+    background: var(--alt);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 14px;
+  }
+  .board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .cell {
+    aspect-ratio: 1 / 1;
+    background: var(--alt);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    font: 800 44px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--ink);
+    transition: transform 0.08s ease, border-color 0.12s ease, background 0.15s ease;
+    padding: 0;
+  }
+  .cell:hover:not(:disabled) { border-color: var(--accent); transform: translateY(-1px); }
+  .cell:disabled { cursor: default; }
+  .cell.x { color: var(--accent); }
+  .cell.o { color: var(--bot); }
+  .cell.win { background: var(--accent-soft); border-color: var(--accent); }
+  .scores {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .sc {
+    background: var(--alt);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px;
+    text-align: center;
+  }
+  .sc .v { font: 700 20px ui-monospace, Menlo, Consolas, monospace; }
+  .sc .k { font-size: 10.5px; color: var(--muted); }
+  .sc.x .v { color: var(--accent); }
+  .footer-actions { display: flex; gap: 8px; }
+  .footer-actions .btn { flex: 1; text-align: center; padding: 9px 12px; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="topbar">
+    <div class="brand">
+      <div class="mono-badge">PL</div>
+      <div>
+        <h1>Tic-Tac-Toe</h1>
+        <div class="sub">Instant browser mode &middot; No login</div>
+      </div>
+    </div>
+    <div class="controls">
+      <button class="btn" id="themeBtn" type="button">Theme</button>
+      <a class="btn" href="./">Pipeline Rush</a>
+    </div>
+  </div>
+
+  <div class="modes">
+    <button class="btn active" id="modeEasy" type="button">Bot (Fair)</button>
+    <button class="btn" id="modeHard" type="button">Bot (Minimax)</button>
+    <button class="btn" id="modePvp" type="button">2 Players</button>
+  </div>
+
+  <div class="status" id="statusEl">Your turn (X)</div>
+
+  <div class="board" id="boardEl"></div>
+
+  <div class="scores">
+    <div class="sc x"><div class="v" id="sX">0</div><div class="k">X wins</div></div>
+    <div class="sc"><div class="v" id="sD">0</div><div class="k">Draws</div></div>
+    <div class="sc"><div class="v" id="sO">0</div><div class="k" id="oLabel">Bot (O)</div></div>
+  </div>
+
+  <div class="footer-actions">
+    <button class="btn primary" id="resetBtn" type="button">New game</button>
+    <a class="btn" href="https://github.com/pradeep-0918">Back to GitHub &nearr;</a>
+  </div>
+</div>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const savedTheme = localStorage.getItem("pr_theme") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+  root.setAttribute("data-theme", savedTheme);
+
+  const LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  const boardEl = document.getElementById("boardEl");
+  const statusEl = document.getElementById("statusEl");
+  const sX = document.getElementById("sX"), sD = document.getElementById("sD"), sO = document.getElementById("sO");
+  const oLabel = document.getElementById("oLabel");
+  const modeEasy = document.getElementById("modeEasy");
+  const modeHard = document.getElementById("modeHard");
+  const modePvp = document.getElementById("modePvp");
+
+  let audioCtx = null;
+  function tone(freq, dur = 0.09) {
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = "triangle"; o.frequency.value = freq;
+      g.gain.setValueAtTime(0.05, audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(); o.stop(audioCtx.currentTime + dur);
+    } catch {}
+  }
+
+  let mode = "easy"; // easy | hard | pvp
+  let board = Array(9).fill("");
+  let turn = "X";
+  let over = false;
+  let winLine = [];
+  let scores = JSON.parse(localStorage.getItem("pr_ttt_scores") || '{"x":0,"d":0,"o":0}');
+
+  function checkWin(b) {
+    for (const [a, c, d] of LINES) {
+      if (b[a] && b[a] === b[c] && b[a] === b[d]) return { w: b[a], line: [a, c, d] };
+    }
+    if (b.every(Boolean)) return { w: "draw", line: [] };
+    return null;
+  }
+
+  function minimax(b, isMax) {
+    const r = checkWin(b);
+    if (r) return r.w === "O" ? 1 : (r.w === "X" ? -1 : 0);
+    let best = isMax ? -2 : 2;
+    for (let i = 0; i < 9; i++) {
+      if (!b[i]) {
+        b[i] = isMax ? "O" : "X";
+        const sc = minimax(b, !isMax);
+        b[i] = "";
+        best = isMax ? Math.max(best, sc) : Math.min(best, sc);
+      }
+    }
+    return best;
+  }
+
+  function botMove() {
+    const empties = board.map((v, i) => v ? -1 : i).filter(i => i >= 0);
+    if (!empties.length) return -1;
+    // Always take immediate win
+    for (const i of empties) {
+      board[i] = "O";
+      const w = checkWin(board);
+      board[i] = "";
+      if (w && w.w === "O") return i;
+    }
+    // Fair mode occasionally misses a fork so players can win
+    if (mode === "easy" && Math.random() < 0.32) {
+      return empties[Math.floor(Math.random() * empties.length)];
+    }
+    // Block immediate X win
+    for (const i of empties) {
+      board[i] = "X";
+      const w = checkWin(board);
+      board[i] = "";
+      if (w && w.w === "X") return i;
+    }
+    let bestSc = -2, bestIdx = empties[0];
+    for (const i of empties) {
+      board[i] = "O";
+      const sc = minimax(board, false);
+      board[i] = "";
+      if (sc > bestSc) { bestSc = sc; bestIdx = i; }
+    }
+    return bestIdx;
+  }
+
+  function saveScores() {
+    localStorage.setItem("pr_ttt_scores", JSON.stringify(scores));
+    sX.textContent = scores.x; sD.textContent = scores.d; sO.textContent = scores.o;
+  }
+
+  function render() {
+    boardEl.innerHTML = "";
+    const ws = new Set(winLine);
+    board.forEach((val, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "cell" + (val === "X" ? " x" : val === "O" ? " o" : "") + (ws.has(i) ? " win" : "");
+      b.textContent = val;
+      b.disabled = over || Boolean(val);
+      b.setAttribute("aria-label", val ? `Cell ${i+1}: ${val}` : `Play cell ${i+1}`);
+      b.addEventListener("click", () => handleMove(i));
+      boardEl.appendChild(b);
+    });
+    saveScores();
+  }
+
+  function finish(res) {
+    over = true;
+    winLine = res.line;
+    if (res.w === "X") { scores.x++; statusEl.textContent = mode === "pvp" ? "Player X wins!" : "You won! (X)"; tone(660, 0.18); }
+    else if (res.w === "O") { scores.o++; statusEl.textContent = mode === "pvp" ? "Player O wins!" : "Bot wins! (O)"; tone(200, 0.2); }
+    else { scores.d++; statusEl.textContent = "It's a draw!"; tone(390, 0.14); }
+    render();
+  }
+
+  function handleMove(i) {
+    if (over || board[i]) return;
+    board[i] = turn;
+    tone(turn === "X" ? 480 : 340);
+    const res = checkWin(board);
+    if (res) return finish(res);
+    if (mode === "pvp") {
+      turn = turn === "X" ? "O" : "X";
+      statusEl.textContent = `Player ${turn}'s turn`;
+      render();
+      return;
+    }
+    statusEl.textContent = "Bot thinking...";
+    render();
+    setTimeout(() => {
+      if (over) return;
+      const bi = botMove();
+      if (bi >= 0) { board[bi] = "O"; tone(320); }
+      const r2 = checkWin(board);
+      if (r2) return finish(r2);
+      statusEl.textContent = "Your turn (X)";
+      render();
+    }, 180);
+  }
+
+  function reset() {
+    board = Array(9).fill("");
+    turn = "X"; over = false; winLine = [];
+    statusEl.textContent = mode === "pvp" ? "Player X's turn" : "Your turn (X)";
+    render();
+  }
+
+  function setMode(m) {
+    mode = m;
+    modeEasy.classList.toggle("active", m === "easy");
+    modeHard.classList.toggle("active", m === "hard");
+    modePvp.classList.toggle("active", m === "pvp");
+    oLabel.textContent = m === "pvp" ? "O wins" : "Bot (O)";
+    reset();
+  }
+
+  modeEasy.addEventListener("click", () => setMode("easy"));
+  modeHard.addEventListener("click", () => setMode("hard"));
+  modePvp.addEventListener("click", () => setMode("pvp"));
+  document.getElementById("resetBtn").addEventListener("click", reset);
+  document.getElementById("themeBtn").addEventListener("click", () => {
+    const nxt = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", nxt);
+    localStorage.setItem("pr_theme", nxt);
+  });
+  render();
+})();
+</script>
+</body>
+</html>

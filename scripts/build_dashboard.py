@@ -813,7 +813,8 @@ def replace_marker(text: str, name: str, content: str) -> str:
     pattern = re.compile(rf"(<!-- AUTO:{name}:START -->)(.*?)(<!-- AUTO:{name}:END -->)", re.S)
     if not pattern.search(text):
         return text
-    return pattern.sub(rf"\1\n{content}\n\3", text)
+    # Blank lines around injected Markdown guarantee GitHub GFM parses tables properly
+    return pattern.sub(rf"\1\n\n{content}\n\n\3", text)
 
 
 def generate_all(m: dict[str, Any], cfg: dict[str, Any]) -> list[Path]:

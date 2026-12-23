@@ -317,8 +317,8 @@ def render_board(theme_name: str, state: dict[str, Any]) -> str:
   <text x="397" y="160" text-anchor="middle" class="sans" font-size="16" font-weight="700" fill="{t['bot']}">{st['bot_wins']}</text>
   <text x="397" y="175" text-anchor="middle" class="sans" font-size="8.6" fill="{t['ink_3']}">Bot</text>
 
-  <text x="218" y="206" class="sans" font-size="9.6" fill="{t['ink_3']}">Click cells <tspan class="mono" fill="{t['ink_2']}">1&#8211;9</tspan> below to play &#8595;</text>
-  <text x="218" y="218" class="mono" font-size="8.8" fill="{t['ink_3']}">Powered by GitHub Issues &amp; Actions</text>
+  <text x="218" y="206" class="sans" font-size="9.4" fill="{t['ink_3']}">Click board to play now &#183; or <tspan class="mono" fill="{t['ink_2']}">1&#8211;9</tspan> below</text>
+  <text x="218" y="218" class="mono" font-size="8.6" fill="{t['ink_3']}">Instant browser mode + GitHub Issues</text>
 </svg>
 """
     return svg

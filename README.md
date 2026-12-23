@@ -52,13 +52,13 @@
 
 <p align="center">
   <a href="https://pradeep-0918.github.io/pradeep-0918/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/arcade-banner-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/arcade-banner-light.svg" /><img src="assets/arcade-banner-light.svg" width="49%" alt="Play Pipeline Rush 60fps browser arcade game" /></picture></a>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/game-board-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/game-board-light.svg" /><img src="assets/game-board-light.svg" width="49%" alt="Community Tic-Tac-Toe Board" /></picture>
+  <a href="https://pradeep-0918.github.io/pradeep-0918/tictactoe.html"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/game-board-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/game-board-light.svg" /><img src="assets/game-board-light.svg" width="49%" alt="Play Tic-Tac-Toe instantly in browser" /></picture></a>
 </p>
 
-<details>
-<summary><strong>Play Tic-Tac-Toe right here (click any open cell 1–9)</strong></summary>
+**[Play Tic-Tac-Toe instantly (no login)](https://pradeep-0918.github.io/pradeep-0918/tictactoe.html)** &nbsp;&middot;&nbsp; **[Play Pipeline Rush](https://pradeep-0918.github.io/pradeep-0918/)** &nbsp;&middot;&nbsp; *Or click any open cell below to play on the shared GitHub README board (opens a pre-filled Issue & auto-closes in ~15s):*
 
 <!-- AUTO:GAME_PAD:START -->
+
 | | | |
 |:---:|:---:|:---:|
 | [Play 1](https://github.com/pradeep-0918/pradeep-0918/issues/new?title=tictactoe%3Amove%3A0&body=Click+%22Submit+new+issue%22+to+play+cell+1!) | [Play 2](https://github.com/pradeep-0918/pradeep-0918/issues/new?title=tictactoe%3Amove%3A1&body=Click+%22Submit+new+issue%22+to+play+cell+2!) | [Play 3](https://github.com/pradeep-0918/pradeep-0918/issues/new?title=tictactoe%3Amove%3A2&body=Click+%22Submit+new+issue%22+to+play+cell+3!) |
@@ -66,13 +66,13 @@
 | [Play 7](https://github.com/pradeep-0918/pradeep-0918/issues/new?title=tictactoe%3Amove%3A6&body=Click+%22Submit+new+issue%22+to+play+cell+7!) | [Play 8](https://github.com/pradeep-0918/pradeep-0918/issues/new?title=tictactoe%3Amove%3A7&body=Click+%22Submit+new+issue%22+to+play+cell+8!) | **O** |
 
 [New game](https://github.com/pradeep-0918/pradeep-0918/issues/new?title=tictactoe%3Areset&body=Click+%22Submit+new+issue%22+to+start+a+new+game!) · Last: `@pradeep-0918`
-<!-- AUTO:GAME_PAD:END -->
 
-</details>
+<!-- AUTO:GAME_PAD:END -->
 
 ### Recently updated *(auto-synced)*
 
 <!-- AUTO:RECENT:START -->
+
 | Repository | Language | Updated |
 |---|---|---|
 | [`zippto-night-owl`](https://github.com/pradeep-0918/zippto-night-owl) | Python | Dec 23 |
@@ -81,6 +81,7 @@
 | [`MK_Group_Innovations`](https://github.com/pradeep-0918/MK_Group_Innovations) | Docs / SQL | Sep 25 |
 | [`Real_Time_Clickstream_Analytics_Pipeline-`](https://github.com/pradeep-0918/Real_Time_Clickstream_Analytics_Pipeline-) — A real-time data engineering pipeline that captures user clickstream eve… | Docs / SQL | Sep 20 |
 | [`HCL`](https://github.com/pradeep-0918/HCL) — Preparation for HCL on-Campus Placement Obsidian Notes... | Docs / SQL | Aug 24 |
+
 <!-- AUTO:RECENT:END -->
 
 ### Experience
@@ -120,5 +121,7 @@
 ---
 
 <!-- AUTO:FOOTER:START -->
+
 <sub>Trichy, India · 45 public repos · Auto-synced 2026-12-23 via <a href="scripts/build_dashboard.py"><code>build_dashboard.py</code></a> and <a href=".github/workflows/update-dashboard.yml">GitHub Actions</a>.</sub>
+
 <!-- AUTO:FOOTER:END -->
