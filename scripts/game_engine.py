@@ -278,7 +278,12 @@ def render_board(theme_name: str, state: dict[str, Any]) -> str:
         "You won" if state["status"] == "x_win" else
         "Bot won" if state["status"] == "o_win" else "Draw"
     )
-    msg = state["message"][:38]
+    raw_msg = state["message"]
+    if len(raw_msg) > 40:
+        cut = raw_msg[:40].rsplit(" ", 1)[0]
+        msg = cut.rstrip(".,;-") + "…"
+    else:
+        msg = raw_msg
     last_p = esc(state.get("last_player", "pradeep-0918"))
 
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-labelledby="t d">
@@ -300,7 +305,7 @@ def render_board(theme_name: str, state: dict[str, Any]) -> str:
 
   <text x="218" y="59" class="sans" font-size="10.2" font-weight="600" fill="{t['ink_3']}">LAST MOVE</text>
   <text x="218" y="76" class="mono" font-size="12.5" font-weight="700" fill="{t['ink']}">@{last_p}</text>
-  <text x="218" y="95" class="sans" font-size="10.2" fill="{t['ink_2']}">{esc(msg)}</text>
+  <text x="218" y="95" class="sans" font-size="9.4" fill="{t['ink_2']}">{esc(msg)}</text>
 
   <line x1="218" y1="112" x2="430" y2="112" stroke="{t['border']}" stroke-width="1"/>
   <text x="218" y="130" class="sans" font-size="9.8" font-weight="600" fill="{t['ink_3']}">SCOREBOARD</text>

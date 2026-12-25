@@ -13,5 +13,5 @@
   <text x="22" y="79" class="sans" font-size="11.2" fill="#52525b">Architecture doc for real-time clickstream window analytics and</text>
   <text x="22" y="94" class="sans" font-size="11.2" fill="#52525b">anomaly detection into PostgreSQL (no code pushed yet).</text>
   <rect x="22.0" y="108" width="45.0" height="21" rx="6" fill="#ffffff" stroke="#e4e4e7" stroke-width="1"/><text x="44.5" y="121.8" text-anchor="middle" class="mono" font-size="9" font-weight="500" fill="#52525b">Kafka</text><rect x="73.0" y="108" width="103.0" height="21" rx="6" fill="#ffffff" stroke="#e4e4e7" stroke-width="1"/><text x="124.5" y="121.8" text-anchor="middle" class="mono" font-size="9" font-weight="500" fill="#52525b">Spark Streaming</text><rect x="182.0" y="108" width="74.0" height="21" rx="6" fill="#ffffff" stroke="#e4e4e7" stroke-width="1"/><text x="219.0" y="121.8" text-anchor="middle" class="mono" font-size="9" font-weight="500" fill="#52525b">PostgreSQL</text>
-  <text x="430" y="122" text-anchor="end" class="sans" font-size="9.6" font-weight="500" fill="#71717a">Read spec &#8599;</text>
+  <text x="430" y="122" text-anchor="end" class="sans" font-size="9.2" font-weight="500" fill="#71717a">Dec 23 · Read spec &#8599;</text>
 </svg>

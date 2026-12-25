@@ -2,7 +2,12 @@ name: Auto-Sync Profile Dashboard
 
 on:
   schedule:
-    - cron: "15 2,14 * * *" # Twice daily (02:15 & 14:15 UTC)
+    - cron: "0 */2 * * *" # Every 2 hours (00:00, 02:00, ... UTC)
+  push:
+    branches: [main]
+    paths:
+      - "scripts/build_dashboard.py"
+      - "data/config.json"
   workflow_dispatch:
 
 permissions:
@@ -11,6 +16,9 @@ permissions:
 jobs:
   sync:
     runs-on: ubuntu-latest
+    concurrency:
+      group: profile-auto-sync
+      cancel-in-progress: true
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -20,20 +28,31 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Refresh metrics, SVGs & README auto-markers
+      - name: Refresh metrics, health ring, snake & SVGs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           METRICS_TOKEN: ${{ secrets.METRICS_TOKEN }}
         run: |
-          python scripts/build_dashboard.py --refresh --update-readme
+          python scripts/build_dashboard.py --refresh --update-readme --skip-if-unchanged
           python scripts/game_engine.py --init
 
-      - name: Commit updated assets & telemetry
+      - name: Validate all generated SVGs as XML
+        run: |
+          python - <<'PY'
+          import pathlib, xml.etree.ElementTree as ET
+          svgs = sorted(pathlib.Path("assets").glob("*.svg"))
+          assert len(svgs) >= 20, f"Unexpected SVG count: {len(svgs)}"
+          for p in svgs:
+              ET.parse(p)
+          print(f"Validated {len(svgs)} SVGs.")
+          PY
+
+      - name: Commit only when data or visuals changed
         run: |
           if [ -n "$(git status --porcelain)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add data/ assets/ README.md
-            git commit -m "chore: auto-sync profile telemetry, snake & recent repos"
+            git commit -m "chore: auto-sync profile telemetry, health & recent repos"
             git push
           fi

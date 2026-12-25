@@ -9,7 +9,7 @@
   &nbsp;&middot;&nbsp;
   <a href="mailto:pradeeplavrp09@gmail.com"><strong>Email</strong></a>
   &nbsp;&middot;&nbsp;
-  <a href="https://pradeep-0918.github.io/pradeep-0918/"><strong>Play Pipeline Rush</strong></a>
+  <a href="https://pradeep-0918.github.io/pradeep-0918/"><strong>Arcade (3 Games)</strong></a>
   &nbsp;&middot;&nbsp;
   <a href="https://github.com/pradeep-0918/zippto-night-owl"><strong>Zippto Night Owl</strong></a>
   &nbsp;&middot;&nbsp;
@@ -25,10 +25,20 @@
 <br />
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/snake-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="assets/snake-light.svg" />
-  <img alt="Animated contribution snake traversing the 53-week GitHub commit grid." src="assets/snake-light.svg" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="assets/insights-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/insights-light.svg" />
+  <img alt="Weekly commit rhythm and live portfolio documentation health score." src="assets/insights-light.svg" width="100%" />
 </picture>
+
+<br />
+
+<a href="https://pradeep-0918.github.io/pradeep-0918/snake.html">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/snake-light.svg" />
+    <img alt="Animated contribution snake traversing the 53-week GitHub commit grid — click to play Commit Snake." src="assets/snake-light.svg" width="100%" />
+  </picture>
+</a>
 
 <br />
 
@@ -55,7 +65,7 @@
   <a href="https://pradeep-0918.github.io/pradeep-0918/tictactoe.html"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/game-board-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/game-board-light.svg" /><img src="assets/game-board-light.svg" width="49%" alt="Play Tic-Tac-Toe instantly in browser" /></picture></a>
 </p>
 
-**[Play Tic-Tac-Toe instantly (no login)](https://pradeep-0918.github.io/pradeep-0918/tictactoe.html)** &nbsp;&middot;&nbsp; **[Play Pipeline Rush](https://pradeep-0918.github.io/pradeep-0918/)** &nbsp;&middot;&nbsp; *Or click any open cell below to play on the shared GitHub README board (opens a pre-filled Issue & auto-closes in ~15s):*
+**[Pipeline Rush](https://pradeep-0918.github.io/pradeep-0918/)** &nbsp;&middot;&nbsp; **[Commit Snake](https://pradeep-0918.github.io/pradeep-0918/snake.html)** &nbsp;&middot;&nbsp; **[Tic-Tac-Toe (Instant)](https://pradeep-0918.github.io/pradeep-0918/tictactoe.html)** &nbsp;&middot;&nbsp; *Or click any open cell below for the shared GitHub Issues board (~15s auto-update):*
 
 <!-- AUTO:GAME_PAD:START -->
 
@@ -69,18 +79,20 @@
 
 <!-- AUTO:GAME_PAD:END -->
 
-### Recently updated *(auto-synced)*
+### Recently updated *(auto-synced every 2h)*
 
 <!-- AUTO:RECENT:START -->
 
 | Repository | Language | Updated |
 |---|---|---|
-| [`Obsidian-Notes-For-DataEngineer`](https://github.com/pradeep-0918/Obsidian-Notes-For-DataEngineer) — Structured Obsidian vault covering SQL, Apache Spark, Kafka, Computer Ne… | Docs / SQL | Dec 23 |
-| [`HCL`](https://github.com/pradeep-0918/HCL) — Structured Obsidian notes and roadmap for HCL on-campus placement prepar… | Docs / SQL | Dec 23 |
-| [`SCT_ML_04`](https://github.com/pradeep-0918/SCT_ML_04) — SkillCraft Technology ML Task 4: Hand gesture recognition model in Pytho… | Python | Dec 23 |
-| [`SCT_-ML_03`](https://github.com/pradeep-0918/SCT_-ML_03) — SkillCraft Technology ML Task 3: SVM image classifier for cats vs. dogs | Jupyter Notebook | Dec 23 |
-| [`SCT_ML_02`](https://github.com/pradeep-0918/SCT_ML_02) — SkillCraft Technology ML Task 2: Customer segmentation using K-Means clu… | Jupyter Notebook | Dec 23 |
-| [`SCT_ML_01`](https://github.com/pradeep-0918/SCT_ML_01) — SkillCraft Technology ML Task 1: House price prediction using regression… | Jupyter Notebook | Dec 23 |
+| [`Obsidian-Notes-For-DataEngineer`](https://github.com/pradeep-0918/Obsidian-Notes-For-DataEngineer) `NEW` — Structured Obsidian vault covering SQL, Apache Spark, Kafka, C… | Docs / SQL | Dec 23 |
+| [`HCL`](https://github.com/pradeep-0918/HCL) `NEW` — Structured Obsidian notes and roadmap for HCL on-campus placem… | Docs / SQL | Dec 23 |
+| [`SCT_ML_04`](https://github.com/pradeep-0918/SCT_ML_04) `NEW` — SkillCraft Technology ML Task 4: Hand gesture recognition mode… | Python | Dec 23 |
+| [`SCT_-ML_03`](https://github.com/pradeep-0918/SCT_-ML_03) `NEW` — SkillCraft Technology ML Task 3: SVM image classifier for cats… | Jupyter Notebook | Dec 23 |
+| [`SCT_ML_02`](https://github.com/pradeep-0918/SCT_ML_02) `NEW` — SkillCraft Technology ML Task 2: Customer segmentation using K… | Jupyter Notebook | Dec 23 |
+| [`SCT_ML_01`](https://github.com/pradeep-0918/SCT_ML_01) `NEW` — SkillCraft Technology ML Task 1: House price prediction using… | Jupyter Notebook | Dec 23 |
+| [`fcc_cat_dog_ipynb`](https://github.com/pradeep-0918/fcc_cat_dog_ipynb) `NEW` — Convolutional neural network image classifier for cats vs. dog… | Jupyter Notebook | Dec 23 |
+| [`Predict-Restaurant-Rating-`](https://github.com/pradeep-0918/Predict-Restaurant-Rating-) `NEW` — Regression ML notebook predicting restaurant ratings from stru… | Jupyter Notebook | Dec 23 |
 
 <!-- AUTO:RECENT:END -->
 
@@ -110,11 +122,11 @@
 - **Practice:** 200+ DSA problems · 50+ SQL problems (LeetCode, GeeksforGeeks, HackerRank)
 
 <details>
-<summary><strong>How auto-sync works (including private commits)</strong></summary>
+<summary><strong>How auto-sync works</strong></summary>
 
-- Every 12 hours (`02:15` &amp; `14:15 UTC`), GitHub Actions runs [`scripts/build_dashboard.py`](scripts/build_dashboard.py) against the GitHub GraphQL API to refresh your **Latest push** card, **Telemetry**, **Contribution Snake**, **Recently updated** table, and footer count automatically whenever you create or push to any repo.
-- To include **private contributions** automatically too, add a read-only classic/fine-grained PAT (`read:user`) as repository secret **`METRICS_TOKEN`** in **Settings → Secrets and variables → Actions** — the workflow already uses `${{ secrets.METRICS_TOKEN }}` when present and falls back to `GITHUB_TOKEN`.
-- Community Tic-Tac-Toe moves run safely via [`.github/workflows/play-game.yml`](.github/workflows/play-game.yml) using strict regex validation and auto-closing issues.
+- Every **2 hours** (and on any push to `scripts/build_dashboard.py` or `data/config.json`, or manually via **Actions → Run workflow**), GitHub Actions runs [`scripts/build_dashboard.py`](scripts/build_dashboard.py) against the GitHub GraphQL API to refresh **Latest push**, **Telemetry**, **Weekly rhythm &amp; Portfolio health**, **Contribution Snake**, **Selected work dates/stars**, and the **Recently updated** table automatically.
+- XML validation runs before every commit so broken SVGs can never land on `main`; quiet runs with no real changes skip committing cleanly.
+- Community Tic-Tac-Toe moves run via [`.github/workflows/play-game.yml`](.github/workflows/play-game.yml) with strict regex validation and auto-closing issues.
 
 </details>
 
@@ -122,6 +134,6 @@
 
 <!-- AUTO:FOOTER:START -->
 
-<sub>Trichy, India · 45 public repos · Auto-synced 2026-12-25 via <a href="scripts/build_dashboard.py"><code>build_dashboard.py</code></a> and <a href=".github/workflows/update-dashboard.yml">GitHub Actions</a>.</sub>
+<sub>Trichy, India · 45 public repos · 236 contribs (12m) · Health 76% · Synced 2026-12-25 · <a href="https://github.com/pradeep-0918/pradeep-0918/actions/workflows/update-dashboard.yml">Sync now &#8599;</a></sub>
 
 <!-- AUTO:FOOTER:END -->

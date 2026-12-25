@@ -1,6 +1,10 @@
 {
   "login": "pradeep-0918",
   "updated_date": "2026-12-25",
+  "account": {
+    "created_at": "2025-02-21",
+    "followers": 2
+  },
   "date_range": {
     "start": "2025-12-21",
     "end": "2026-12-25"
@@ -10,6 +14,7 @@
     "original_public": 38,
     "created_this_year": 20,
     "stars": 0,
+    "forks": 0,
     "pinned": [
       "1M1B-GREEN-INTERSHIP-X-SALEFORCE",
       "obsidian-notes",
@@ -25,7 +30,7 @@
         "language": "Python",
         "stars": 0,
         "forks": 0,
-        "pushed_at": "2026-12-24",
+        "pushed_at": "2026-12-25",
         "archived": false
       },
       {
@@ -217,8 +222,66 @@
         "forks": 0,
         "pushed_at": "2026-12-23",
         "archived": false
+      },
+      {
+        "name": "B5-1M1B-GREEN-INTERNSHIP",
+        "description": "1M1B Foundation Green Internship (Batch 5) project artifacts, server code & learning certificate",
+        "url": "https://github.com/pradeep-0918/B5-1M1B-GREEN-INTERNSHIP",
+        "language": "",
+        "stars": 0,
+        "forks": 0,
+        "pushed_at": "2026-12-23",
+        "archived": false
+      },
+      {
+        "name": "CN-Website",
+        "description": "Network Mastery Lab: Interactive Computer Networks learning platform with simulators, packet visualizers, quizzes & React 19",
+        "url": "https://github.com/pradeep-0918/CN-Website",
+        "language": "TypeScript",
+        "stars": 0,
+        "forks": 0,
+        "pushed_at": "2026-12-23",
+        "archived": false
+      },
+      {
+        "name": "1M1B-GREEN-INTERSHIP-X-SALEFORCE",
+        "description": "GreenCredits: Full-stack TypeScript/Express/MongoDB app for carbon-credit tracking & AI verification (1M1B x Salesforce)",
+        "url": "https://github.com/pradeep-0918/1M1B-GREEN-INTERSHIP-X-SALEFORCE",
+        "language": "TypeScript",
+        "stars": 0,
+        "forks": 0,
+        "pushed_at": "2026-12-23",
+        "archived": false
+      },
+      {
+        "name": "Cryptography-and-Cyber-Security---mini-project",
+        "description": "Secure web app with login, encrypted OTP 2FA, bcrypt hashing, JWT sessions & Supabase backend",
+        "url": "https://github.com/pradeep-0918/Cryptography-and-Cyber-Security---mini-project",
+        "language": "TypeScript",
+        "stars": 0,
+        "forks": 0,
+        "pushed_at": "2026-12-23",
+        "archived": false
+      },
+      {
+        "name": "zippto-night-owl",
+        "description": "Quick-commerce unit economics & free-delivery experiment audit with DuckDB, Python, Streamlit, 16-page CFO PDF & 48/48 passing tests",
+        "url": "https://github.com/pradeep-0918/zippto-night-owl",
+        "language": "Python",
+        "stars": 0,
+        "forks": 0,
+        "pushed_at": "2026-12-23",
+        "archived": false
       }
     ]
+  },
+  "health": {
+    "total": 38,
+    "with_readme": 36,
+    "with_desc": 29,
+    "with_topics": 25,
+    "with_license": 25,
+    "score_pct": 76
   },
   "contributions": {
     "total": 236,
@@ -226,12 +289,21 @@
     "prs": 0,
     "issues": 1,
     "private": 21,
-    "active_days": 56,
+    "active_days": 55,
     "days_window": 370,
     "longest_streak": 5,
     "current_streak": 1,
     "peak_count": 43,
-    "peak_date": "2026-12-23"
+    "peak_date": "2026-12-23",
+    "weekday_mon_sun": [
+      41,
+      22,
+      71,
+      23,
+      27,
+      25,
+      27
+    ]
   },
   "monthly": [
     {
@@ -782,12 +854,12 @@
     {
       "contributionDays": [
         {
-          "contributionCount": 2,
+          "contributionCount": 1,
           "date": "2026-03-15",
           "weekday": 0
         },
         {
-          "contributionCount": 3,
+          "contributionCount": 4,
           "date": "2026-03-16",
           "weekday": 1
         },
@@ -1601,12 +1673,12 @@
     {
       "contributionDays": [
         {
-          "contributionCount": 2,
+          "contributionCount": 1,
           "date": "2026-08-09",
           "weekday": 0
         },
         {
-          "contributionCount": 9,
+          "contributionCount": 10,
           "date": "2026-08-10",
           "weekday": 1
         },
@@ -1996,12 +2068,12 @@
           "weekday": 0
         },
         {
-          "contributionCount": 1,
+          "contributionCount": 0,
           "date": "2026-10-19",
           "weekday": 1
         },
         {
-          "contributionCount": 2,
+          "contributionCount": 3,
           "date": "2026-10-20",
           "weekday": 2
         },
