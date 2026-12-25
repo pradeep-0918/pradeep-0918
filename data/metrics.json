@@ -1,9 +1,9 @@
 {
   "login": "pradeep-0918",
-  "updated_date": "2026-12-24",
+  "updated_date": "2026-12-25",
   "date_range": {
     "start": "2025-12-21",
-    "end": "2026-12-24"
+    "end": "2026-12-25"
   },
   "repos": {
     "public_total": 45,
@@ -221,13 +221,13 @@
     ]
   },
   "contributions": {
-    "total": 234,
+    "total": 236,
     "commits": 194,
     "prs": 0,
     "issues": 1,
-    "private": 19,
-    "active_days": 55,
-    "days_window": 369,
+    "private": 21,
+    "active_days": 56,
+    "days_window": 370,
     "longest_streak": 5,
     "current_streak": 1,
     "peak_count": 43,
@@ -280,7 +280,7 @@
     },
     {
       "ym": "2026-12",
-      "count": 50
+      "count": 52
     }
   ],
   "languages": [
@@ -2365,6 +2365,11 @@
           "contributionCount": 0,
           "date": "2026-12-24",
           "weekday": 4
+        },
+        {
+          "contributionCount": 2,
+          "date": "2026-12-25",
+          "weekday": 5
         }
       ]
     }
