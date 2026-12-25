@@ -24,6 +24,16 @@
     ],
     "recent": [
       {
+        "name": "pradeep-0918",
+        "description": "GitHub profile README, auto-synced telemetry, contribution snake & interactive arcade",
+        "url": "https://github.com/pradeep-0918/pradeep-0918",
+        "language": "Python",
+        "stars": 0,
+        "forks": 0,
+        "pushed_at": "2026-12-25",
+        "archived": false
+      },
+      {
         "name": "gate-da-2027-studio",
         "description": "GATE DA 2027 Studio v4: 103 interactive syllabus topics, Tanglish explanations, GA Master Lab, 10K verified Qs, 65Q predicted paper & printable formula sheet",
         "url": "https://github.com/pradeep-0918/gate-da-2027-studio",
@@ -37,16 +47,6 @@
         "name": "zippto-night-owl",
         "description": "Quick-commerce unit economics & free-delivery experiment audit with DuckDB, Python, Streamlit, 16-page CFO PDF & 48/48 passing tests",
         "url": "https://github.com/pradeep-0918/zippto-night-owl",
-        "language": "Python",
-        "stars": 0,
-        "forks": 0,
-        "pushed_at": "2026-12-25",
-        "archived": false
-      },
-      {
-        "name": "pradeep-0918",
-        "description": "GitHub profile README, auto-synced telemetry, contribution snake & interactive arcade",
-        "url": "https://github.com/pradeep-0918/pradeep-0918",
         "language": "Python",
         "stars": 0,
         "forks": 0,
