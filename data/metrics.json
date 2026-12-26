@@ -3,7 +3,7 @@
   "updated_date": "2026-12-26",
   "account": {
     "created_at": "2025-02-21",
-    "followers": 2
+    "followers": 3
   },
   "date_range": {
     "start": "2025-12-21",
@@ -24,13 +24,23 @@
     ],
     "recent": [
       {
+        "name": "my_portfolio",
+        "description": "",
+        "url": "https://github.com/pradeep-0918/my_portfolio",
+        "language": "JavaScript",
+        "stars": 0,
+        "forks": 0,
+        "pushed_at": "2026-12-26",
+        "archived": false
+      },
+      {
         "name": "pradeep-0918",
         "description": "GitHub profile README, auto-synced telemetry, contribution snake & interactive arcade",
         "url": "https://github.com/pradeep-0918/pradeep-0918",
         "language": "Python",
         "stars": 0,
         "forks": 0,
-        "pushed_at": "2026-12-25",
+        "pushed_at": "2026-12-26",
         "archived": false
       },
       {
@@ -262,16 +272,6 @@
         "forks": 0,
         "pushed_at": "2026-12-23",
         "archived": false
-      },
-      {
-        "name": "1M1B-GREEN-INTERSHIP-X-SALEFORCE",
-        "description": "GreenCredits: Full-stack TypeScript/Express/MongoDB app for carbon-credit tracking & AI verification (1M1B x Salesforce)",
-        "url": "https://github.com/pradeep-0918/1M1B-GREEN-INTERSHIP-X-SALEFORCE",
-        "language": "TypeScript",
-        "stars": 0,
-        "forks": 0,
-        "pushed_at": "2026-12-23",
-        "archived": false
       }
     ]
   },
@@ -284,15 +284,15 @@
     "score_pct": 76
   },
   "contributions": {
-    "total": 250,
-    "commits": 207,
+    "total": 256,
+    "commits": 213,
     "prs": 0,
     "issues": 1,
     "private": 21,
-    "active_days": 56,
+    "active_days": 57,
     "days_window": 371,
     "longest_streak": 5,
-    "current_streak": 1,
+    "current_streak": 2,
     "peak_count": 43,
     "peak_date": "2026-12-23",
     "weekday_mon_sun": [
@@ -301,7 +301,7 @@
       71,
       23,
       41,
-      25,
+      31,
       29
     ]
   },
@@ -352,34 +352,34 @@
     },
     {
       "ym": "2026-12",
-      "count": 66
+      "count": 72
     }
   ],
   "languages": [
     {
       "name": "Jupyter Notebook",
       "bytes": 2745340,
-      "pct": 35.0
+      "pct": 34.6
     },
     {
       "name": "Python",
       "bytes": 2266248,
-      "pct": 28.9
+      "pct": 28.6
     },
     {
       "name": "TypeScript",
       "bytes": 1765497,
-      "pct": 22.5
+      "pct": 22.3
     },
     {
       "name": "JavaScript",
-      "bytes": 819802,
-      "pct": 10.4
+      "bytes": 866193,
+      "pct": 10.9
     },
     {
       "name": "Other",
-      "bytes": 256478,
-      "pct": 3.3
+      "bytes": 291130,
+      "pct": 3.7
     }
   ],
   "weeks": [
@@ -2444,7 +2444,7 @@
           "weekday": 5
         },
         {
-          "contributionCount": 0,
+          "contributionCount": 6,
           "date": "2026-12-26",
           "weekday": 6
         }

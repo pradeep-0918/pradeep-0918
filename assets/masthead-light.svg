@@ -35,13 +35,13 @@
   <text x="638" y="34" class="sans" font-size="10.8" font-weight="600" fill="#71717a">Latest push &#183; auto-synced</text>
   <rect x="854" y="21" width="42" height="17" rx="8.5" fill="rgba(22,163,74,0.09)" stroke="rgba(22,163,74,0.28)" stroke-width="0.9"/><text x="875" y="32.5" text-anchor="middle" class="mono" font-size="8.2" font-weight="700" fill="#15803d">NEW</text>
 
-  <text x="638" y="61" class="mono" font-size="16.5" font-weight="700" letter-spacing="-0.4" fill="#09090b">gate-da-2027-studio</text>
-  <circle cx="642" cy="79" r="3.4" fill="#16a34a"/>
-  <text x="651" y="82.5" class="sans" font-size="11" fill="#52525b">Python &#183; Dec 25</text>
+  <text x="638" y="61" class="mono" font-size="16.5" font-weight="700" letter-spacing="-0.4" fill="#09090b">my_portfolio</text>
+  <circle cx="642" cy="79" r="3.4" fill="#ca8a04"/>
+  <text x="651" y="82.5" class="sans" font-size="11" fill="#52525b">JavaScript &#183; Dec 26</text>
 
-  <rect x="642.5" y="142.0" width="12.5" height="3.0" rx="2.5" fill="#d4d4d8"/><rect x="664.0" y="142.0" width="12.5" height="3.0" rx="2.5" fill="#d4d4d8"/><rect x="685.5" y="118.3" width="12.5" height="26.7" rx="2.5" fill="#d4d4d8"/><rect x="707.0" y="125.9" width="12.5" height="19.1" rx="2.5" fill="#d4d4d8"/><rect x="728.5" y="138.6" width="12.5" height="6.4" rx="2.5" fill="#d4d4d8"/><rect x="750.0" y="142.0" width="12.5" height="3.0" rx="2.5" fill="#d4d4d8"/><rect x="771.5" y="129.1" width="12.5" height="15.9" rx="2.5" fill="#d4d4d8"/><rect x="793.0" y="108.7" width="12.5" height="36.3" rx="2.5" fill="#d4d4d8"/><rect x="814.5" y="141.8" width="12.5" height="3.2" rx="2.5" fill="#d4d4d8"/><rect x="836.0" y="142.0" width="12.5" height="3.0" rx="2.5" fill="#d4d4d8"/><rect x="857.5" y="142.0" width="12.5" height="3.0" rx="2.5" fill="#d4d4d8"/><rect x="879.0" y="103.0" width="12.5" height="42.0" rx="2.5" fill="#16a34a"/>
+  <rect x="642.5" y="142.0" width="12.5" height="3.0" rx="2.5" fill="#d4d4d8"/><rect x="664.0" y="142.0" width="12.5" height="3.0" rx="2.5" fill="#d4d4d8"/><rect x="685.5" y="120.5" width="12.5" height="24.5" rx="2.5" fill="#d4d4d8"/><rect x="707.0" y="127.5" width="12.5" height="17.5" rx="2.5" fill="#d4d4d8"/><rect x="728.5" y="139.2" width="12.5" height="5.8" rx="2.5" fill="#d4d4d8"/><rect x="750.0" y="142.0" width="12.5" height="3.0" rx="2.5" fill="#d4d4d8"/><rect x="771.5" y="130.4" width="12.5" height="14.6" rx="2.5" fill="#d4d4d8"/><rect x="793.0" y="111.8" width="12.5" height="33.2" rx="2.5" fill="#d4d4d8"/><rect x="814.5" y="142.0" width="12.5" height="3.0" rx="2.5" fill="#d4d4d8"/><rect x="836.0" y="142.0" width="12.5" height="3.0" rx="2.5" fill="#d4d4d8"/><rect x="857.5" y="142.0" width="12.5" height="3.0" rx="2.5" fill="#d4d4d8"/><rect x="879.0" y="103.0" width="12.5" height="42.0" rx="2.5" fill="#16a34a"/>
   <line x1="638" y1="146" x2="896" y2="146" stroke="#ececef" stroke-width="1"/>
 
-  <text x="638" y="167" class="mono" font-size="10" font-weight="600" fill="#15803d">Updated Dec 25 · 0 stars</text>
-  <text x="638" y="183" class="sans" font-size="9.6" fill="#71717a">GATE DA 2027 Studio v4: 103 interacti…</text>
+  <text x="638" y="167" class="mono" font-size="10" font-weight="600" fill="#15803d">Updated Dec 26 · 0 stars</text>
+  <text x="638" y="183" class="sans" font-size="9.6" fill="#71717a">Updated Dec 26</text>
 </svg>
