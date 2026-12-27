@@ -2,11 +2,12 @@ name: Auto-Sync Profile Dashboard
 
 on:
   schedule:
-    - cron: "0 */2 * * *" # Every 2 hours (00:00, 02:00, ... UTC)
+    - cron: "0 */3 * * *" # Every 3 hours (avoids redundant Pages rebuilds)
   push:
     branches: [main]
     paths:
       - "scripts/build_dashboard.py"
+      - "scripts/game_engine.py"
       - "data/config.json"
   workflow_dispatch:
 
@@ -28,7 +29,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Refresh metrics, health ring, snake & SVGs
+      - name: Refresh metrics, SQL console, dashboard & snake
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           METRICS_TOKEN: ${{ secrets.METRICS_TOKEN }}
@@ -36,15 +37,25 @@ jobs:
           python scripts/build_dashboard.py --refresh --update-readme --skip-if-unchanged
           python scripts/game_engine.py --init
 
-      - name: Validate all generated SVGs as XML
+      - name: Run integrity, XML & size-budget tests
         run: |
           python - <<'PY'
-          import pathlib, xml.etree.ElementTree as ET
+          import pathlib, sys, xml.etree.ElementTree as ET
           svgs = sorted(pathlib.Path("assets").glob("*.svg"))
-          assert len(svgs) >= 20, f"Unexpected SVG count: {len(svgs)}"
+          assert len(svgs) == 22, f"Expected 22 SVGs, got {len(svgs)}"
+          total = 0
           for p in svgs:
               ET.parse(p)
-          print(f"Validated {len(svgs)} SVGs.")
+              sz = p.stat().st_size
+              total += sz
+              assert sz < 25_000, f"SVG too large: {p.name} ({sz} B)"
+          print(f"OK: {len(svgs)} SVGs valid XML, total {total/1024:.1f} KB")
+          sys.path.insert(0, "scripts")
+          import game_engine as ge
+          st = ge.default_state()
+          assert "Ignored" in ge.apply_action(st, "bad;cmd", "x")
+          assert ge.apply_action(st, "tictactoe:move:0", "ci_bot").startswith("@ci_bot")
+          print("OK: game_engine smoke test passed")
           PY
 
       - name: Commit only when data or visuals changed
@@ -53,6 +64,8 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add data/ assets/ README.md
-            git commit -m "chore: auto-sync profile telemetry, health & recent repos"
+            git commit -m "chore: auto-sync profile telemetry & health"
             git push
+          else
+            echo "Nothing changed; skipping commit."
           fi

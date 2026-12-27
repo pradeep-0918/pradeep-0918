@@ -1,13 +1,13 @@
-"""Auto-syncing Carbon/Paper Bento README generator (v5) for pradeep-0918.
+"""Ultra-fast Carbon/Paper Bento + DuckDB SQL Console generator (v6).
 
 Zero third-party dependencies (Python 3.10+ stdlib only).
-Updates:
-  - data/metrics.json (telemetry, weekday rhythm, portfolio health, recent repos)
-  - 22 paired dark/light SVGs in assets/:
-      masthead, telemetry, insights, snake, pipeline,
-      card-zippto, card-1m1b, card-vault, card-clickstream,
-      arcade-banner (plus game-board written by game_engine.py)
-  - <!-- AUTO:* --> markers in README.md (RECENT, GAME_PAD, FOOTER)
+Performance-engineered for instant GitHub rendering:
+  - Uses SVG <pattern> for empty heatmap cells (cuts ~315 DOM nodes per SVG)
+  - Uses minimal 14-vertex serpentine path + single <mpath> reference for Snake
+    (shrinks snake SVG from ~63 KB -> ~4 KB; 15x smaller, silky 60fps!)
+  - Merges Telemetry + Weekly Rhythm + Portfolio Health into ONE dashboard SVG
+  - Replaces plain bottom Markdown bullets with a visual Journey & Education SVG
+  - Excludes pradeep-0918 self-pushes from metrics_fingerprint (zero self-loops)
 """
 
 from __future__ import annotations
@@ -44,11 +44,14 @@ THEMES: dict[str, dict[str, Any]] = {
         "accent_mid": "#22c55e",
         "accent_soft": "rgba(74,222,128,0.11)",
         "accent_border": "rgba(74,222,128,0.32)",
+        "kw": "#60a5fa",
+        "str": "#fbbf24",
         "danger": "#f87171",
         "danger_soft": "rgba(248,113,113,0.14)",
         "eye": "#09090b",
         "pill_bg": "#202025",
         "pill_border": "#303038",
+        "empty_cell": "#202025",
         "heat": ["#202025", "#14532d", "#15803d", "#22c55e", "#4ade80"],
         "bar_muted": "#2d2d34",
         "langs": {
@@ -77,11 +80,14 @@ THEMES: dict[str, dict[str, Any]] = {
         "accent_mid": "#22c55e",
         "accent_soft": "rgba(22,163,74,0.09)",
         "accent_border": "rgba(22,163,74,0.28)",
+        "kw": "#2563eb",
+        "str": "#b45309",
         "danger": "#dc2626",
         "danger_soft": "rgba(220,38,38,0.10)",
         "eye": "#ffffff",
         "pill_bg": "#ffffff",
         "pill_border": "#e4e4e7",
+        "empty_cell": "#e8e8ec",
         "heat": ["#e8e8ec", "#bbf7d0", "#4ade80", "#16a34a", "#14532d"],
         "bar_muted": "#d4d4d8",
         "langs": {
@@ -99,8 +105,8 @@ THEMES: dict[str, dict[str, Any]] = {
     },
 }
 
-SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Noto Sans', Helvetica, Arial, sans-serif"
-MONO = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace"
+SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI','Inter',Helvetica,Arial,sans-serif"
+MONO = "ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace"
 
 
 def esc(val: Any) -> str:
@@ -171,7 +177,7 @@ def fetch_live_metrics(login: str) -> dict[str, Any]:
         headers={
             "Authorization": f"bearer {token}",
             "Content-Type": "application/json",
-            "User-Agent": f"{login}-auto-profile-v5",
+            "User-Agent": f"{login}-auto-profile-v6",
         },
     )
     with urllib.request.urlopen(req, timeout=30) as resp:
@@ -206,7 +212,6 @@ def normalize_graphql(raw: dict[str, Any], login: str = "pradeep-0918") -> dict[
         else:
             break
 
-    # GraphQL weekday: 0=Sun..6=Sat -> convert to Mon..Sun
     wd_sun0 = [0] * 7
     for d in days:
         wd_sun0[d["weekday"]] += d["contributionCount"]
@@ -224,15 +229,10 @@ def normalize_graphql(raw: dict[str, Any], login: str = "pradeep-0918") -> dict[
     repo_list = []
     with_readme = with_desc = with_topics = with_license = 0
     for r in nodes:
-        has_rd = bool(r.get("readme"))
-        has_ds = bool((r.get("description") or "").strip())
-        has_tp = bool((r.get("repositoryTopics") or {}).get("nodes"))
-        has_lc = bool(r.get("licenseInfo"))
-        with_readme += int(has_rd)
-        with_desc += int(has_ds)
-        with_topics += int(has_tp)
-        with_license += int(has_lc)
-
+        with_readme += int(bool(r.get("readme")))
+        with_desc += int(bool((r.get("description") or "").strip()))
+        with_topics += int(bool((r.get("repositoryTopics") or {}).get("nodes")))
+        with_license += int(bool(r.get("licenseInfo")))
         pl = r.get("primaryLanguage")
         repo_list.append({
             "name": r["name"],
@@ -314,10 +314,31 @@ def normalize_graphql(raw: dict[str, Any], login: str = "pradeep-0918") -> dict[
     }
 
 
-def metrics_fingerprint(m: dict[str, Any]) -> str:
-    clone = dict(m)
-    clone.pop("updated_date", None)
-    return json.dumps(clone, sort_keys=True)
+def metrics_fingerprint(m: dict[str, Any], self_repo: str = "pradeep-0918") -> str:
+    """Stable hash of meaningful metrics — ignores updated_date, date_range window roll,
+    and self-repo pushed_at so github-actions[bot] never triggers infinite sync loops."""
+    c = m.get("contributions", {})
+    r = m.get("repos", {})
+    non_self = [
+        (x["name"], x.get("pushed_at", ""), x.get("stars", 0), x.get("forks", 0), x.get("language", ""), x.get("description", ""))
+        for x in r.get("recent", [])
+        if x.get("name") != self_repo
+    ][:12]
+    payload = {
+        "followers": (m.get("account") or {}).get("followers", 0),
+        "total": c.get("total", 0),
+        "commits": c.get("commits", 0),
+        "issues": c.get("issues", 0),
+        "private": c.get("private", 0),
+        "active_days": c.get("active_days", 0),
+        "peak": (c.get("peak_count", 0), c.get("peak_date", "")),
+        "wd": c.get("weekday_mon_sun", []),
+        "repos_cnt": (r.get("public_total", 0), r.get("original_public", 0), r.get("stars", 0), r.get("forks", 0)),
+        "health": m.get("health", {}),
+        "langs": [(x["name"], x["pct"]) for x in m.get("languages", [])],
+        "non_self": non_self,
+    }
+    return json.dumps(payload, sort_keys=True)
 
 
 def days_since(iso: str, ref_iso: str) -> int:
@@ -362,19 +383,13 @@ def heat_level(count: int) -> int:
 
 
 def svg_doc(w: int, h: int, title: str, desc: str, body: str, defs: str = "", css: str = "") -> str:
-    d_blk = f"  <defs>\n{defs}\n  </defs>\n" if defs else ""
+    d_blk = f"<defs>{defs}</defs>" if defs else ""
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
-        f'viewBox="0 0 {w} {h}" role="img" aria-labelledby="t d">\n'
-        f'  <title id="t">{esc(title)}</title>\n'
-        f'  <desc id="d">{esc(desc)}</desc>\n'
-        f"{d_blk}"
-        f"  <style>\n"
-        f"    .sans {{ font-family: {SANS}; }}\n"
-        f"    .mono {{ font-family: {MONO}; }}\n"
-        f"{css}"
-        f"  </style>\n"
-        f"{body}\n</svg>\n"
+        f'viewBox="0 0 {w} {h}" role="img" aria-label="{esc(title)}">'
+        f'<title>{esc(title)}</title><desc>{esc(desc)}</desc>'
+        f'{d_blk}<style>.s{{font-family:{SANS}}}.m{{font-family:{MONO}}}{css}</style>'
+        f'{body}</svg>\n'
     )
 
 
@@ -383,13 +398,13 @@ def pick_latest_repo(metrics: dict[str, Any], cfg: dict[str, Any]) -> dict[str, 
     for r in metrics["repos"].get("recent", []):
         if r["name"] not in ignore and not r.get("archived"):
             return r
-    return {"name": "zippto-night-owl", "language": "Python", "description": "DuckDB audit · Streamlit · 16p PDF", "pushed_at": metrics["updated_date"], "stars": 0}
+    return {"name": "gate-da-2027-studio", "language": "Python", "description": "GATE DA 2027 Studio PWA", "pushed_at": metrics["updated_date"], "stars": 1}
 
 
 def build_masthead(theme_name: str, m: dict[str, Any], cfg: dict[str, Any]) -> str:
     t = THEMES[theme_name]
     prof = cfg["profile"]
-    w, h = 920, 206
+    w, h = 920, 200
     monthly = m["monthly"]
     max_mc = max((x["count"] for x in monthly), default=1) or 1
     peak_ym = max(monthly, key=lambda x: x["count"])["ym"] if monthly else ""
@@ -400,137 +415,139 @@ def build_masthead(theme_name: str, m: dict[str, Any], cfg: dict[str, Any]) -> s
         l_name = l_name[:21] + "…"
     l_lang = latest.get("language") or "Docs"
     l_col = t["langs"].get(l_lang, t["accent"])
-    l_desc = latest.get("description") or (
-        "DuckDB audit · Streamlit · 16p PDF" if latest["name"] == "zippto-night-owl" else f"Updated {fmt_short_date(latest.get('pushed_at', ''))}"
-    )
+    l_desc = latest.get("description") or f"Updated {fmt_short_date(latest.get('pushed_at', ''))}"
     if len(l_desc) > 38:
         l_desc = l_desc[:37].rstrip() + "…"
-    l_footer = (
-        "48/48 tests · 67/67 SQL parity" if latest["name"] == "zippto-night-owl"
-        else f"Updated {fmt_short_date(latest.get('pushed_at', ''))} · {latest.get('stars', 0)} stars"
-    )
+    l_footer = f"Updated {fmt_short_date(latest.get('pushed_at', ''))} · ★ {latest.get('stars', 0)}"
     is_new = days_since(latest.get("pushed_at", ""), m["updated_date"]) <= 3
     new_badge = (
-        f'<rect x="854" y="21" width="42" height="17" rx="8.5" fill="{t["accent_soft"]}" stroke="{t["accent_border"]}" stroke-width="0.9"/>'
-        f'<text x="875" y="32.5" text-anchor="middle" class="mono" font-size="8.2" font-weight="700" fill="{t["accent_ink"]}">NEW</text>'
-        if is_new else
-        f'<circle cx="894" cy="30" r="3" fill="{t["accent"]}" class="dot"/>'
+        f'<rect x="854" y="20" width="42" height="17" rx="8.5" fill="{t["accent_soft"]}" stroke="{t["accent_border"]}" stroke-width=".9"/>'
+        f'<text x="875" y="31.5" text-anchor="middle" class="m" font-size="8.2" font-weight="700" fill="{t["accent_ink"]}">NEW</text>'
+        if is_new else f'<circle cx="894" cy="28" r="3" fill="{t["accent"]}" class="d"/>'
     )
 
-    bx0, bw_tot, base_y, max_bh = 638.0, 258.0, 145.0, 42.0
+    bx0, bw_tot, base_y, max_bh = 638.0, 258.0, 140.0, 40.0
     slot = bw_tot / max(len(monthly), 1)
     bar_w = slot * 0.58
-    bars = []
-    for i, item in enumerate(monthly):
-        cnt = item["count"]
-        bh = max(3.0, (cnt / max_mc) * max_bh) if cnt > 0 else 2.0
-        bx = bx0 + i * slot + (slot - bar_w) / 2
-        by = base_y - bh
-        is_peak = item["ym"] == peak_ym
-        col = t["accent"] if is_peak else t["bar_muted"]
-        bars.append(f'<rect x="{bx:.1f}" y="{by:.1f}" width="{bar_w:.1f}" height="{bh:.1f}" rx="2.5" fill="{col}"/>')
-
-    css = (
-        "    @keyframes breathe { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }\n"
-        "    .dot { animation: breathe 2.6s ease-in-out infinite; }\n"
+    bars = "".join(
+        f'<rect x="{bx0+i*slot+(slot-bar_w)/2:.1f}" y="{base_y-(max(3,(x["count"]/max_mc)*max_bh) if x["count"] else 2):.1f}" width="{bar_w:.1f}" height="{(max(3,(x["count"]/max_mc)*max_bh) if x["count"] else 2):.1f}" rx="2.5" fill="{t["accent"] if x["ym"]==peak_ym else t["bar_muted"]}"/>'
+        for i, x in enumerate(monthly)
     )
-
-    body = f"""  <rect x="0.5" y="0.5" width="601" height="205" rx="14" fill="{t['card']}" stroke="{t['border']}" stroke-width="1"/>
-  <line x1="18" y1="1.5" x2="584" y2="1.5" stroke="{t['top_hi']}" stroke-width="1"/>
-
-  <rect x="28" y="25" width="32" height="32" rx="9" fill="{t['pill_bg']}" stroke="{t['pill_border']}" stroke-width="1"/>
-  <text x="44" y="45.5" text-anchor="middle" class="mono" font-size="12.5" font-weight="700" fill="{t['ink']}">PL</text>
-
-  <rect x="70" y="29" width="160" height="24" rx="12" fill="{t['accent_soft']}" stroke="{t['accent_border']}" stroke-width="1"/>
-  <circle cx="84" cy="41" r="3.2" fill="{t['accent']}" class="dot"/>
-  <text x="94" y="44.5" class="sans" font-size="10.6" font-weight="600" fill="{t['accent_ink']}">{esc(prof['status'])}</text>
-
-  <text x="28" y="102" class="sans" font-size="40" font-weight="750" letter-spacing="-1.4" fill="{t['ink']}">{esc(prof['name'])}</text>
-  <text x="28" y="130" class="sans" font-size="15" font-weight="450" fill="{t['ink_2']}">{esc(prof['subtitle'])}</text>
-
-  <rect x="28" y="153" width="176" height="26" rx="8" fill="{t['pill_bg']}" stroke="{t['pill_border']}" stroke-width="1"/>
-  <text x="116" y="169.5" text-anchor="middle" class="sans" font-size="10.5" font-weight="500" fill="{t['ink_2']}">{esc(prof['college'])}</text>
-  <rect x="212" y="153" width="96" height="26" rx="8" fill="{t['pill_bg']}" stroke="{t['pill_border']}" stroke-width="1"/>
-  <text x="260" y="169.5" text-anchor="middle" class="mono" font-size="10.3" font-weight="600" fill="{t['ink']}">{esc(prof['cgpa'])}</text>
-  <rect x="316" y="153" width="126" height="26" rx="8" fill="{t['pill_bg']}" stroke="{t['pill_border']}" stroke-width="1"/>
-  <text x="379" y="169.5" text-anchor="middle" class="sans" font-size="10.5" font-weight="500" fill="{t['ink_2']}">{esc(prof['internship'])}</text>
-  <rect x="450" y="153" width="96" height="26" rx="8" fill="{t['pill_bg']}" stroke="{t['pill_border']}" stroke-width="1"/>
-  <text x="498" y="169.5" text-anchor="middle" class="sans" font-size="10.5" font-weight="500" fill="{t['ink_2']}">{esc(prof['location'])}</text>
-
-  <rect x="616.5" y="0.5" width="303" height="205" rx="14" fill="{t['card']}" stroke="{t['border']}" stroke-width="1"/>
-  <line x1="634" y1="1.5" x2="902" y2="1.5" stroke="{t['top_hi']}" stroke-width="1"/>
-
-  <text x="638" y="34" class="sans" font-size="10.8" font-weight="600" fill="{t['ink_3']}">Latest push &#183; auto-synced</text>
-  {new_badge}
-
-  <text x="638" y="61" class="mono" font-size="16.5" font-weight="700" letter-spacing="-0.4" fill="{t['ink']}">{esc(l_name)}</text>
-  <circle cx="642" cy="79" r="3.4" fill="{l_col}"/>
-  <text x="651" y="82.5" class="sans" font-size="11" fill="{t['ink_2']}">{esc(l_lang)} &#183; {esc(fmt_short_date(latest.get('pushed_at', '')))}</text>
-
-  {"".join(bars)}
-  <line x1="638" y1="146" x2="896" y2="146" stroke="{t['border_soft']}" stroke-width="1"/>
-
-  <text x="638" y="167" class="mono" font-size="10" font-weight="600" fill="{t['accent_ink']}">{esc(l_footer)}</text>
-  <text x="638" y="183" class="sans" font-size="9.6" fill="{t['ink_3']}">{esc(l_desc)}</text>"""
-
-    return svg_doc(w, h, prof["name"], "Auto-syncing two-card Bento hero with latest pushed repository widget.", body, css=css)
+    css = "@keyframes b{0%,100%{opacity:1}50%{opacity:.35}}.d{animation:b 2.8s ease-in-out infinite}"
+    body = (
+        f'<rect x=".5" y=".5" width="601" height="199" rx="14" fill="{t["card"]}" stroke="{t["border"]}"/>'
+        f'<line x1="18" y1="1.5" x2="584" y2="1.5" stroke="{t["top_hi"]}"/>'
+        f'<rect x="28" y="24" width="32" height="32" rx="9" fill="{t["pill_bg"]}" stroke="{t["pill_border"]}"/>'
+        f'<text x="44" y="44.5" text-anchor="middle" class="m" font-size="12.5" font-weight="700" fill="{t["ink"]}">PL</text>'
+        f'<rect x="70" y="28" width="160" height="24" rx="12" fill="{t["accent_soft"]}" stroke="{t["accent_border"]}"/>'
+        f'<circle cx="84" cy="40" r="3.2" fill="{t["accent"]}" class="d"/>'
+        f'<text x="94" y="43.5" class="s" font-size="10.6" font-weight="600" fill="{t["accent_ink"]}">{esc(prof["status"])}</text>'
+        f'<text x="28" y="99" class="s" font-size="40" font-weight="750" letter-spacing="-1.4" fill="{t["ink"]}">{esc(prof["name"])}</text>'
+        f'<text x="28" y="126" class="s" font-size="15" fill="{t["ink_2"]}">{esc(prof["subtitle"])}</text>'
+        f'<rect x="28" y="148" width="176" height="26" rx="8" fill="{t["pill_bg"]}" stroke="{t["pill_border"]}"/>'
+        f'<text x="116" y="164.5" text-anchor="middle" class="s" font-size="10.5" font-weight="500" fill="{t["ink_2"]}">{esc(prof["college"])}</text>'
+        f'<rect x="212" y="148" width="96" height="26" rx="8" fill="{t["pill_bg"]}" stroke="{t["pill_border"]}"/>'
+        f'<text x="260" y="164.5" text-anchor="middle" class="m" font-size="10.3" font-weight="600" fill="{t["ink"]}">{esc(prof["cgpa"])}</text>'
+        f'<rect x="316" y="148" width="126" height="26" rx="8" fill="{t["pill_bg"]}" stroke="{t["pill_border"]}"/>'
+        f'<text x="379" y="164.5" text-anchor="middle" class="s" font-size="10.5" font-weight="500" fill="{t["ink_2"]}">{esc(prof["internship"])}</text>'
+        f'<rect x="450" y="148" width="96" height="26" rx="8" fill="{t["pill_bg"]}" stroke="{t["pill_border"]}"/>'
+        f'<text x="498" y="164.5" text-anchor="middle" class="s" font-size="10.5" font-weight="500" fill="{t["ink_2"]}">{esc(prof["location"])}</text>'
+        f'<rect x="616.5" y=".5" width="303" height="199" rx="14" fill="{t["card"]}" stroke="{t["border"]}"/>'
+        f'<line x1="634" y1="1.5" x2="902" y2="1.5" stroke="{t["top_hi"]}"/>'
+        f'<text x="638" y="33" class="s" font-size="10.8" font-weight="600" fill="{t["ink_3"]}">Latest push · auto-synced</text>{new_badge}'
+        f'<text x="638" y="59" class="m" font-size="16" font-weight="700" letter-spacing="-.4" fill="{t["ink"]}">{esc(l_name)}</text>'
+        f'<circle cx="642" cy="76" r="3.4" fill="{l_col}"/>'
+        f'<text x="651" y="79.5" class="s" font-size="11" fill="{t["ink_2"]}">{esc(l_lang)} · {esc(fmt_short_date(latest.get("pushed_at", "")))}</text>'
+        f'{bars}<line x1="638" y1="141" x2="896" y2="141" stroke="{t["border_soft"]}"/>'
+        f'<text x="638" y="161" class="m" font-size="10" font-weight="600" fill="{t["accent_ink"]}">{esc(l_footer)}</text>'
+        f'<text x="638" y="177" class="s" font-size="9.6" fill="{t["ink_3"]}">{esc(l_desc)}</text>'
+    )
+    return svg_doc(w, h, prof["name"], "Auto-syncing Carbon/Paper Bento hero.", body, css=css)
 
 
-def build_telemetry(theme_name: str, m: dict[str, Any]) -> str:
+def build_sql_card(theme_name: str, m: dict[str, Any], cfg: dict[str, Any]) -> str:
+    """Signature unique Data Engineer visual: live DuckDB SQL profile console."""
     t = THEMES[theme_name]
-    w, h = 920, 166
+    w, h = 920, 122
     c = m["contributions"]
     r = m["repos"]
-    weeks = m["weeks"]
-    langs = m["languages"]
+    hl = m.get("health", {})
+    wd_vals = c.get("weekday_mon_sun") or [0] * 7
+    wd_names = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+    peak_i = wd_vals.index(max(wd_vals)) if sum(wd_vals) else 0
+    peak_pct = round(wd_vals[peak_i] / (sum(wd_vals) or 1) * 100)
+    latest = pick_latest_repo(m, cfg)
+    top_str = latest["name"][:20] + ("…" if len(latest["name"]) > 20 else "")
+    if latest.get("stars", 0):
+        top_str += f" ★{latest['stars']}"
 
-    ratio = min(c["active_days"] / max(c["days_window"], 1), 1.0)
-    prog_w = 158.0 * ratio
-    tile_a = f"""  <rect x="0.5" y="0.5" width="205" height="165" rx="14" fill="{t['card']}" stroke="{t['border']}" stroke-width="1"/>
-  <text x="24" y="30" class="sans" font-size="11" font-weight="600" fill="{t['ink_3']}">Contributions &#183; 12m</text>
-  <text x="24" y="80" class="sans" font-size="42" font-weight="750" letter-spacing="-1.6" fill="{t['ink']}">{c['total']}</text>
-  <text x="24" y="100" class="sans" font-size="11" fill="{t['ink_2']}">{c['commits']} commits &#183; {c['private']} private</text>
-  <rect x="24" y="118" width="158" height="5" rx="2.5" fill="{t['bar_muted']}"/>
-  <rect x="24" y="118" width="{prog_w:.1f}" height="5" rx="2.5" fill="{t['accent']}"/>
-  <text x="24" y="142" class="mono" font-size="9.5" fill="{t['ink_3']}">{c['active_days']} active days &#183; best {c['longest_streak']}d</text>"""
+    cols = [
+        (24, "ROLE", "Data Eng · ML", t["ink"]),
+        (168, "REPOS", f"{r['public_total']} ({r['original_public']} orig)", t["ink"]),
+        (312, "CONTRIBS_12M", f"{c['total']} (+{c['private']} priv)", t["accent_ink"]),
+        (466, "STREAK", f"{c['longest_streak']}d best · {c['current_streak']}d now", t["ink"]),
+        (618, "PEAK_DAY", f"{wd_names[peak_i]} ({peak_pct}%)", t["ink"]),
+        (734, "LATEST_REPO", top_str, t["accent_ink"]),
+    ]
+    tbl_hdr = "".join(f'<text x="{x}" y="77" class="m" font-size="8.6" font-weight="700" fill="{t["ink_3"]}">{lbl}</text>' for x, lbl, _, _ in cols)
+    tbl_val = "".join(f'<text x="{x}" y="97" class="m" font-size="10.4" font-weight="600" fill="{col}">{esc(val)}</text>' for x, _, val, col in cols)
+    css = "@keyframes k{0%,49%{opacity:1}50%,100%{opacity:0}}.k{animation:k 1.2s step-end infinite}"
+    body = (
+        f'<rect x=".5" y=".5" width="{w-1}" height="{h-1}" rx="14" fill="{t["card"]}" stroke="{t["border"]}"/>'
+        f'<circle cx="22" cy="19" r="3.4" fill="{t["accent"]}"/><text x="33" y="22.5" class="m" font-size="9.6" font-weight="600" fill="{t["ink_3"]}">duckdb · profile.sql</text>'
+        f'<text x="896" y="22.5" text-anchor="end" class="m" font-size="9" fill="{t["ink_3"]}">1 row · {esc(m["updated_date"])} · live</text>'
+        f'<line x1="16" y1="30" x2="904" y2="30" stroke="{t["border_soft"]}"/>'
+        f'<text x="24" y="49" class="m" font-size="10.6" fill="{t["ink_2"]}"><tspan fill="{t["kw"]}" font-weight="700">SELECT</tspan> role, repos, contribs_12m, streak, peak_day, latest_repo <tspan fill="{t["kw"]}" font-weight="700">FROM</tspan> github.pradeep_0918 <tspan fill="{t["kw"]}" font-weight="700">WHERE</tspan> status=<tspan fill="{t["str"]}">\'open_2027\'</tspan>;<tspan class="k" fill="{t["accent"]}"> ▌</tspan></text>'
+        f'<rect x="16" y="61" width="888" height="47" rx="8" fill="{t["card_alt"]}" stroke="{t["border_soft"]}"/>'
+        f'{tbl_hdr}<line x1="24" y1="83" x2="896" y2="83" stroke="{t["border_soft"]}"/>{tbl_val}'
+    )
+    return svg_doc(w, h, "Live DuckDB Profile Query", f"{r['public_total']} repos, {c['total']} contributions, latest {latest['name']}.", body, css=css)
 
-    bx, bw = 220, 464
-    gx, gy = bx + 20.0, 50.0
+
+def build_dashboard(theme_name: str, m: dict[str, Any]) -> str:
+    """Merged ultra-fast Telemetry + Weekly Rhythm + Health Ring (1 SVG instead of 2, <pattern> grid!)."""
+    t = THEMES[theme_name]
+    w, h = 920, 300
+    c, r = m["contributions"], m["repos"]
+    weeks, langs = m["weeks"][-53:], m["languages"]
+    num_w = len(weeks)
+
+    # Pattern grid for empty cells (1 pattern replaces ~315 <rect> elements!)
     cell, gap = 6.2, 1.85
     step = cell + gap
-    num_w = min(len(weeks), 53)
-    slice_w = weeks[len(weeks) - num_w:]
-    hm = []
+    bx, bw, gx, gy = 220, 464, 240.0, 48.0
+    gw = num_w * step - gap
+    gh = 7 * step - gap
+    pat_id = f"g{theme_name[0]}"
+    defs = (
+        f'<pattern id="{pat_id}" x="{gx:.1f}" y="{gy:.1f}" width="{step:.2f}" height="{step:.2f}" patternUnits="userSpaceOnUse">'
+        f'<rect width="{cell}" height="{cell}" rx="1.6" fill="{t["empty_cell"]}"/></pattern>'
+        f'<clipPath id="l{theme_name[0]}"><rect x="720" y="90" width="178" height="7" rx="3.5"/></clipPath>'
+    )
+    active_rects = []
     last_mx = -99.0
-    for wi, wk in enumerate(slice_w):
+    month_lbls = []
+    for wi, wk in enumerate(weeks):
         if wk["contributionDays"] and any(d["date"][8:10] == "01" for d in wk["contributionDays"]):
             target = next(d["date"] for d in wk["contributionDays"] if d["date"][8:10] == "01")
             mx = gx + wi * step
             if mx - last_mx > 34 and mx < bx + bw - 30:
-                hm.append(f'<text x="{mx:.1f}" y="{gy - 8}" class="sans" font-size="8.8" fill="{t["ink_3"]}">{esc(fmt_month(target[:7]))}</text>')
+                month_lbls.append(f'<text x="{mx:.0f}" y="{gy-7:.0f}" class="s" font-size="8.6" fill="{t["ink_3"]}">{fmt_month(target[:7])}</text>')
                 last_mx = mx
-    for wi, wk in enumerate(slice_w):
         for d in wk["contributionDays"]:
-            x = gx + wi * step
-            y = gy + d["weekday"] * step
-            hm.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell}" height="{cell}" rx="1.6" fill="{t["heat"][heat_level(d["contributionCount"])]}"/>')
+            if d["contributionCount"] > 0:
+                x = gx + wi * step
+                y = gy + d["weekday"] * step
+                active_rects.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell}" height="{cell}" rx="1.6" fill="{t["heat"][heat_level(d["contributionCount"])]}"/>')
 
-    ly = 138
+    prog_w = 158.0 * min(c["active_days"] / max(c["days_window"], 1), 1.0)
     leg_end = bx + bw - 20
-    leg = [f'<text x="{leg_end - 80}" y="{ly + 6.8}" text-anchor="end" class="sans" font-size="8.8" fill="{t["ink_3"]}">Less</text>']
-    for i, col in enumerate(t["heat"]):
-        leg.append(f'<rect x="{leg_end - 74 + i * 9.5}" y="{ly}" width="7.2" height="7.2" rx="1.5" fill="{col}"/>')
-    leg.append(f'<text x="{leg_end}" y="{ly + 6.8}" text-anchor="end" class="sans" font-size="8.8" fill="{t["ink_3"]}">More</text>')
+    leg = f'<text x="{leg_end-78}" y="136.5" text-anchor="end" class="s" font-size="8.6" fill="{t["ink_3"]}">Less</text>'
+    leg += "".join(f'<rect x="{leg_end-72+i*9.2}" y="130" width="7" height="7" rx="1.5" fill="{col}"/>' for i, col in enumerate(t["heat"]))
+    leg += f'<text x="{leg_end}" y="136.5" text-anchor="end" class="s" font-size="8.6" fill="{t["ink_3"]}">More</text>'
 
-    tile_b = f"""  <rect x="{bx + 0.5}" y="0.5" width="{bw - 1}" height="165" rx="14" fill="{t['card']}" stroke="{t['border']}" stroke-width="1"/>
-  <text x="{bx + 20}" y="30" class="sans" font-size="11" font-weight="600" fill="{t['ink_3']}">Activity matrix</text>
-  <text x="{bx + bw - 20}" y="30" text-anchor="end" class="mono" font-size="9.5" fill="{t['ink_3']}">Peak {c['peak_count']} &#183; {esc(fmt_short_date(c['peak_date']))}</text>
-  {"".join(hm)}
-  <text x="{bx + 20}" y="{ly + 6.8}" class="sans" font-size="9" fill="{t['ink_3']}">{esc(fmt_month_year(m['date_range']['start']))} &#8211; {esc(fmt_month_year(m['date_range']['end']))}</text>
-  {"".join(leg)}"""
-
-    cx, cw = 698, 222
-    bar_x, bar_y, bar_w = cx + 22.0, 92.0, cw - 44.0
+    # Language stacked bar
+    bar_x, bar_y, bar_w = 720.0, 90.0, 178.0
     cur_x = bar_x
     segs = []
     for i, lg in enumerate(langs):
@@ -539,275 +556,176 @@ def build_telemetry(theme_name: str, m: dict[str, Any]) -> str:
             sw = max(bar_x + bar_w - cur_x, 0)
         segs.append(f'<rect x="{cur_x:.1f}" y="{bar_y}" width="{sw:.1f}" height="7" fill="{t["langs"].get(lg["name"], t["ink_3"])}"/>')
         cur_x += sw
+    lg_rows = "".join(
+        f'<circle cx="{723+(i%2)*94}" cy="{117+(i//2)*18}" r="3" fill="{t["langs"].get(lg["name"], t["ink_3"])}"/>'
+        f'<text x="{731+(i%2)*94}" y="{120+(i//2)*18}" class="s" font-size="9.6" font-weight="500" fill="{t["ink_2"]}">{"Jupyter" if lg["name"]=="Jupyter Notebook" else ("TS" if lg["name"]=="TypeScript" else ("JS" if lg["name"]=="JavaScript" else lg["name"]))}</text>'
+        f'<text x="{802+(i%2)*94}" y="{120+(i//2)*18}" text-anchor="end" class="m" font-size="9" fill="{t["ink_3"]}">{lg["pct"]:.0f}%</text>'
+        for i, lg in enumerate(langs[:4])
+    )
 
-    top4 = langs[:4]
-    lg_rows = []
-    for i, lg in enumerate(top4):
-        col_i = i % 2
-        row_i = i // 2
-        tx = cx + 22 + col_i * 94
-        ty = 122 + row_i * 19
-        lbl = "Jupyter" if lg["name"] == "Jupyter Notebook" else ("TS" if lg["name"] == "TypeScript" else ("JS" if lg["name"] == "JavaScript" else lg["name"]))
-        lg_rows.append(
-            f'<circle cx="{tx + 3}" cy="{ty - 3}" r="3" fill="{t["langs"].get(lg["name"], t["ink_3"])}"/>'
-            f'<text x="{tx + 11}" y="{ty}" class="sans" font-size="9.8" font-weight="500" fill="{t["ink_2"]}">{esc(lbl)}</text>'
-            f'<text x="{tx + 82}" y="{ty}" text-anchor="end" class="mono" font-size="9.2" fill="{t["ink_3"]}">{lg["pct"]:.0f}%</text>'
-        )
-
-    tile_c = f"""  <rect x="{cx + 0.5}" y="0.5" width="{cw - 1}" height="165" rx="14" fill="{t['card']}" stroke="{t['border']}" stroke-width="1"/>
-  <text x="{cx + 22}" y="30" class="sans" font-size="11" font-weight="600" fill="{t['ink_3']}">Public repos</text>
-  <text x="{cx + 22}" y="76" class="sans" font-size="38" font-weight="750" letter-spacing="-1.4" fill="{t['ink']}">{r['public_total']}</text>
-  <text x="{cx + 80}" y="66" class="sans" font-size="10.4" fill="{t['ink_2']}">{r['original_public']} original</text>
-  <text x="{cx + 80}" y="80" class="mono" font-size="9.2" fill="{t['ink_3']}">{r['stars']} stars &#183; +{r['created_this_year']}/yr</text>
-  <clipPath id="cl-{theme_name}"><rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="7" rx="3.5"/></clipPath>
-  <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="7" rx="3.5" fill="{t['bar_muted']}"/>
-  <g clip-path="url(#cl-{theme_name})">{"".join(segs)}</g>
-  {"".join(lg_rows)}"""
-
-    return svg_doc(w, h, "GitHub Telemetry Bento Row", "Live contributions, 53w activity matrix, and public repository mix.", tile_a + "\n" + tile_b + "\n" + tile_c)
-
-
-def build_insights(theme_name: str, m: dict[str, Any]) -> str:
-    """Two-tile Bento row: Weekly Coding Rhythm (Mon-Sun) + Live Portfolio Health Ring."""
-    t = THEMES[theme_name]
-    w, h = 920, 148
-    wd_vals = m["contributions"].get("weekday_mon_sun") or [0] * 7
+    # Bottom row (y=168..299): Weekly rhythm + Portfolio health ring
+    wd_vals = c.get("weekday_mon_sun") or [0] * 7
     wd_labels = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
     max_wd = max(wd_vals) or 1
     peak_i = wd_vals.index(max_wd)
-    tot_wd = sum(wd_vals) or 1
-    peak_pct = round(max_wd / tot_wd * 100)
-
-    # Left card: Weekly rhythm (x=0..452)
-    bx0, slot, bw, base_y, max_bh = 28.0, 56.5, 36.0, 114.0, 56.0
+    peak_pct = round(max_wd / (sum(wd_vals) or 1) * 100)
     wd_svg = []
     for i, (lbl, val) in enumerate(zip(wd_labels, wd_vals)):
-        bh = max(4.0, (val / max_wd) * max_bh) if val > 0 else 2.0
-        x = bx0 + i * slot + (slot - bw) / 2
-        y = base_y - bh
+        bh = max(4.0, (val / max_wd) * 48.0) if val else 2.0
+        x = 28 + i * 56.5 + 10.2
+        y = 268 - bh
         is_p = i == peak_i
-        col = t["accent"] if is_p else t["bar_muted"]
-        wd_svg.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{bw:.1f}" height="{bh:.1f}" rx="5" fill="{col}"/>')
-        if is_p or val > 0:
-            fg = t["accent_ink"] if is_p else t["ink_3"]
-            wd_svg.append(f'<text x="{x + bw/2:.1f}" y="{y - 5:.1f}" text-anchor="middle" class="mono" font-size="8.8" font-weight="600" fill="{fg}">{val}</text>')
-        lfg = t["ink"] if is_p else t["ink_3"]
-        wd_svg.append(f'<text x="{x + bw/2:.1f}" y="{base_y + 16}" text-anchor="middle" class="sans" font-size="9.6" font-weight="{"700" if is_p else "500"}" fill="{lfg}">{lbl}</text>')
-
-    left = f"""  <rect x="0.5" y="0.5" width="451" height="147" rx="14" fill="{t['card']}" stroke="{t['border']}" stroke-width="1"/>
-  <text x="24" y="28" class="sans" font-size="11" font-weight="600" fill="{t['ink_3']}">Weekly rhythm</text>
-  <text x="428" y="28" text-anchor="end" class="mono" font-size="9.5" fill="{t['accent_ink']}">Most active: {wd_labels[peak_i]} ({peak_pct}%)</text>
-  <line x1="24" y1="{base_y}" x2="428" y2="{base_y}" stroke="{t['border_soft']}" stroke-width="1"/>
-  {"".join(wd_svg)}"""
-
-    # Right card: Live Portfolio Health Ring (x=468..920)
-    hl = m.get("health") or {"total": 38, "with_readme": 36, "with_desc": 29, "with_topics": 25, "with_license": 25, "score_pct": 76}
-    tot_h = max(hl["total"], 1)
-    pct = hl["score_pct"]
-    rad = 36.0
-    circ = 2 * math.pi * rad
-    dash_on = circ * (pct / 100.0)
-    rcx, rcy = 532.0, 86.0
-
-    rows = [
-        ("README", hl["with_readme"]),
-        ("Description", hl["with_desc"]),
-        ("Topics", hl["with_topics"]),
-        ("MIT License", hl["with_license"]),
-    ]
-    bar_svg = []
-    for i, (lbl, cnt) in enumerate(rows):
-        ry = 53 + i * 22
-        rw = 148.0
-        fw = rw * (cnt / tot_h)
-        bar_svg.append(
-            f'<text x="602" y="{ry + 4}" class="sans" font-size="10.2" font-weight="500" fill="{t["ink_2"]}">{lbl}</text>'
-            f'<rect x="684" y="{ry - 3}" width="{rw:.0f}" height="6" rx="3" fill="{t["bar_muted"]}"/>'
-            f'<rect x="684" y="{ry - 3}" width="{fw:.1f}" height="6" rx="3" fill="{t["accent"]}"/>'
-            f'<text x="896" y="{ry + 4}" text-anchor="end" class="mono" font-size="9.5" fill="{t["ink_3"]}">{cnt}/{tot_h}</text>'
+        wd_svg.append(
+            f'<rect x="{x:.1f}" y="{y:.1f}" width="36" height="{bh:.1f}" rx="5" fill="{t["accent"] if is_p else t["bar_muted"]}"/>'
+            f'<text x="{x+18:.1f}" y="{y-4:.1f}" text-anchor="middle" class="m" font-size="8.6" font-weight="600" fill="{t["accent_ink"] if is_p else t["ink_3"]}">{val}</text>'
+            f'<text x="{x+18:.1f}" y="283" text-anchor="middle" class="s" font-size="9.4" font-weight="{"700" if is_p else "500"}" fill="{t["ink"] if is_p else t["ink_3"]}">{lbl}</text>'
         )
 
-    right = f"""  <rect x="468.5" y="0.5" width="451" height="147" rx="14" fill="{t['card']}" stroke="{t['border']}" stroke-width="1"/>
-  <text x="492" y="28" class="sans" font-size="11" font-weight="600" fill="{t['ink_3']}">Portfolio health</text>
-  <text x="896" y="28" text-anchor="end" class="mono" font-size="9.5" fill="{t['ink_3']}">{tot_h} original repos</text>
-
-  <circle cx="{rcx}" cy="{rcy}" r="{rad}" fill="none" stroke="{t['bar_muted']}" stroke-width="8"/>
-  <circle cx="{rcx}" cy="{rcy}" r="{rad}" fill="none" stroke="{t['accent']}" stroke-width="8"
-          stroke-linecap="round" stroke-dasharray="{dash_on:.1f} {circ:.1f}"
-          transform="rotate(-90 {rcx} {rcy})"/>
-  <text x="{rcx}" y="{rcy + 5}" text-anchor="middle" class="sans" font-size="20" font-weight="750" fill="{t['ink']}">{pct}%</text>
-  <text x="{rcx}" y="{rcy + 18}" text-anchor="middle" class="mono" font-size="7.8" fill="{t['ink_3']}">SCORE</text>
-  {"".join(bar_svg)}"""
-
-    return svg_doc(
-        w, h,
-        "Weekly Rhythm and Portfolio Health",
-        f"Most active weekday is {wd_labels[peak_i]} ({peak_pct}% of contributions). Portfolio documentation and hygiene score is {pct}%.",
-        left + "\n" + right,
+    hl = m.get("health") or {"total": 38, "with_readme": 36, "with_desc": 30, "with_topics": 26, "with_license": 26, "score_pct": 78}
+    tot_h = max(hl["total"], 1)
+    rad, rcx, rcy = 34.0, 532.0, 242.0
+    circ = 2 * math.pi * rad
+    dash_on = circ * (hl["score_pct"] / 100.0)
+    hbars = "".join(
+        f'<text x="602" y="{217+i*19}" class="s" font-size="10" font-weight="500" fill="{t["ink_2"]}">{lbl}</text>'
+        f'<rect x="684" y="{210+i*19}" width="150" height="6" rx="3" fill="{t["bar_muted"]}"/>'
+        f'<rect x="684" y="{210+i*19}" width="{150*cnt/tot_h:.1f}" height="6" rx="3" fill="{t["accent"]}"/>'
+        f'<text x="896" y="{217+i*19}" text-anchor="end" class="m" font-size="9.3" fill="{t["ink_3"]}">{cnt}/{tot_h}</text>'
+        for i, (lbl, cnt) in enumerate([("README", hl["with_readme"]), ("Description", hl["with_desc"]), ("Topics", hl["with_topics"]), ("MIT License", hl["with_license"])])
     )
+
+    body = (
+        f'<rect x=".5" y=".5" width="205" height="155" rx="14" fill="{t["card"]}" stroke="{t["border"]}"/>'
+        f'<text x="24" y="28" class="s" font-size="10.8" font-weight="600" fill="{t["ink_3"]}">Contributions · 12m</text>'
+        f'<text x="24" y="75" class="s" font-size="40" font-weight="750" letter-spacing="-1.6" fill="{t["ink"]}">{c["total"]}</text>'
+        f'<text x="24" y="95" class="s" font-size="10.8" fill="{t["ink_2"]}">{c["commits"]} commits · {c["private"]} private</text>'
+        f'<rect x="24" y="112" width="158" height="5" rx="2.5" fill="{t["bar_muted"]}"/>'
+        f'<rect x="24" y="112" width="{prog_w:.1f}" height="5" rx="2.5" fill="{t["accent"]}"/>'
+        f'<text x="24" y="136" class="m" font-size="9.2" fill="{t["ink_3"]}">{c["active_days"]} active days · best {c["longest_streak"]}d</text>'
+        f'<rect x="220.5" y=".5" width="463" height="155" rx="14" fill="{t["card"]}" stroke="{t["border"]}"/>'
+        f'<text x="240" y="28" class="s" font-size="10.8" font-weight="600" fill="{t["ink_3"]}">Activity matrix</text>'
+        f'<text x="664" y="28" text-anchor="end" class="m" font-size="9.2" fill="{t["ink_3"]}">Peak {c["peak_count"]} · {fmt_short_date(c["peak_date"])}</text>'
+        f'{"".join(month_lbls)}'
+        f'<rect x="{gx:.1f}" y="{gy:.1f}" width="{gw:.1f}" height="{gh:.1f}" fill="url(#{pat_id})"/>'
+        f'{"".join(active_rects)}'
+        f'<text x="240" y="136.5" class="s" font-size="8.8" fill="{t["ink_3"]}">{fmt_month_year(m["date_range"]["start"])} – {fmt_month_year(m["date_range"]["end"])}</text>{leg}'
+        f'<rect x="698.5" y=".5" width="221" height="155" rx="14" fill="{t["card"]}" stroke="{t["border"]}"/>'
+        f'<text x="720" y="28" class="s" font-size="10.8" font-weight="600" fill="{t["ink_3"]}">Public repos</text>'
+        f'<text x="720" y="73" class="s" font-size="38" font-weight="750" letter-spacing="-1.4" fill="{t["ink"]}">{r["public_total"]}</text>'
+        f'<text x="778" y="63" class="s" font-size="10.2" fill="{t["ink_2"]}">{r["original_public"]} original</text>'
+        f'<text x="778" y="77" class="m" font-size="9" fill="{t["ink_3"]}">{r["stars"]} {"star" if r["stars"]==1 else "stars"} · +{r["created_this_year"]}/yr</text>'
+        f'<rect x="720" y="90" width="178" height="7" rx="3.5" fill="{t["bar_muted"]}"/>'
+        f'<g clip-path="url(#l{theme_name[0]})">{"".join(segs)}</g>{lg_rows}'
+        f'<rect x=".5" y="168.5" width="451" height="131" rx="14" fill="{t["card"]}" stroke="{t["border"]}"/>'
+        f'<text x="24" y="192" class="s" font-size="10.8" font-weight="600" fill="{t["ink_3"]}">Weekly rhythm</text>'
+        f'<text x="428" y="192" text-anchor="end" class="m" font-size="9.3" fill="{t["accent_ink"]}">Most active: {wd_labels[peak_i]} ({peak_pct}%)</text>'
+        f'<line x1="24" y1="268" x2="428" y2="268" stroke="{t["border_soft"]}"/>{"".join(wd_svg)}'
+        f'<rect x="468.5" y="168.5" width="451" height="131" rx="14" fill="{t["card"]}" stroke="{t["border"]}"/>'
+        f'<text x="492" y="192" class="s" font-size="10.8" font-weight="600" fill="{t["ink_3"]}">Portfolio health</text>'
+        f'<text x="896" y="192" text-anchor="end" class="m" font-size="9.3" fill="{t["ink_3"]}">{tot_h} original repos</text>'
+        f'<circle cx="{rcx}" cy="{rcy}" r="{rad}" fill="none" stroke="{t["bar_muted"]}" stroke-width="7.5"/>'
+        f'<circle cx="{rcx}" cy="{rcy}" r="{rad}" fill="none" stroke="{t["accent"]}" stroke-width="7.5" stroke-linecap="round" stroke-dasharray="{dash_on:.1f} {circ:.1f}" transform="rotate(-90 {rcx} {rcy})"/>'
+        f'<text x="{rcx}" y="{rcy+5}" text-anchor="middle" class="s" font-size="19" font-weight="750" fill="{t["ink"]}">{hl["score_pct"]}%</text>'
+        f'<text x="{rcx}" y="{rcy+17}" text-anchor="middle" class="m" font-size="7.4" fill="{t["ink_3"]}">SCORE</text>{hbars}'
+    )
+    return svg_doc(w, h, "GitHub Telemetry and Health Dashboard", f"{c['total']} contributions, {r['public_total']} repos, health {hl['score_pct']}%.", body, defs=defs)
 
 
 def build_snake(theme_name: str, m: dict[str, Any]) -> str:
-    """Custom animated Contribution Snake with eyes & halo, clickable to docs/snake.html."""
+    """Ultra-light ~4 KB animated Contribution Snake (<pattern> + 14-vertex <mpath>)."""
     t = THEMES[theme_name]
-    w, h = 920, 152
+    w, h = 920, 148
     weeks = m["weeks"][-53:]
     cols = len(weeks)
     cell, gap = 12.6, 3.6
     step = cell + gap
-    grid_w = cols * step - gap
-    gx = (w - grid_w) / 2
-    gy = 38.0
+    gw = cols * step - gap
+    gh = 7 * step - gap
+    gx = (w - gw) / 2
+    gy = 36.0
 
-    rects = []
+    # Minimal 14-vertex serpentine path (2 points per row instead of 371 points!)
+    x0 = gx + cell / 2
+    x1 = gx + (cols - 1) * step + cell / 2
+    pts = []
+    for row in range(7):
+        py = gy + row * step + cell / 2
+        if row % 2 == 0:
+            pts.append(f"{x0:.0f} {py:.0f}")
+            pts.append(f"{x1:.0f} {py:.0f}")
+        else:
+            pts.append(f"{x1:.0f} {py:.0f}")
+            pts.append(f"{x0:.0f} {py:.0f}")
+    path_d = "M " + " L ".join(pts)
+
+    pid = f"s{theme_name[0]}"
+    defs = (
+        f'<pattern id="sp{theme_name[0]}" x="{gx:.1f}" y="{gy:.1f}" width="{step:.2f}" height="{step:.2f}" patternUnits="userSpaceOnUse">'
+        f'<rect width="{cell}" height="{cell}" rx="3" fill="{t["empty_cell"]}"/></pattern>'
+        f'<path id="{pid}" d="{path_d}"/>'
+    )
+    active_rects = []
     active_count = 0
     for wi, wk in enumerate(weeks):
         for d in wk["contributionDays"]:
-            cnt = d["contributionCount"]
-            if cnt > 0:
+            if d["contributionCount"] > 0:
                 active_count += 1
-            x = gx + wi * step
-            y = gy + d["weekday"] * step
-            rects.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell}" height="{cell}" rx="3" fill="{t["heat"][heat_level(cnt)]}"/>')
+                x = gx + wi * step
+                y = gy + d["weekday"] * step
+                active_rects.append(f'<rect x="{x:.0f}" y="{y:.0f}" width="{cell}" height="{cell}" rx="3" fill="{t["heat"][heat_level(d["contributionCount"])]}"/>')
 
-    pts: list[tuple[float, float]] = []
-    for row in range(7):
-        col_range = range(cols) if row % 2 == 0 else range(cols - 1, -1, -1)
-        for col in col_range:
-            pts.append((gx + col * step + cell / 2, gy + row * step + cell / 2))
-    path_d = "M " + " L ".join(f"{px:.1f} {py:.1f}" for px, py in pts)
-
-    dur = 26.0
-    start_phase = 0.36
-    snake_segs = []
-    seg_specs = [
-        (0.0034, 5.7, 0.90, t["accent"]),
-        (0.0068, 5.1, 0.78, t["accent_mid"]),
-        (0.0102, 4.6, 0.65, t["accent_mid"]),
-        (0.0136, 4.1, 0.50, t["accent_mid"]),
-        (0.0170, 3.6, 0.36, t["heat"][2]),
-        (0.0204, 3.1, 0.24, t["heat"][2]),
-    ]
-    for lag, rad, op, col in reversed(seg_specs):
-        begin = f"-{(start_phase - lag) * dur:.3f}s"
-        snake_segs.append(
-            f'<circle r="{rad}" fill="{col}" opacity="{op}">'
-            f'<animateMotion dur="{dur}s" begin="{begin}" repeatCount="indefinite" path="{path_d}"/>'
-            f'</circle>'
-        )
-    # Expressive snake head with soft halo + two tiny eyes
-    head_begin = f"-{start_phase * dur:.3f}s"
+    dur = 24.0
+    ph = 0.36
+    segs = "".join(
+        f'<circle r="{rad}" fill="{col}" opacity="{op}"><animateMotion dur="{dur}s" begin="-{(ph-lag)*dur:.2f}s" repeatCount="indefinite"><mpath href="#{pid}"/></animateMotion></circle>'
+        for lag, rad, op, col in [
+            (0.021, 3.0, 0.24, t["heat"][2]),
+            (0.017, 3.6, 0.38, t["heat"][2]),
+            (0.013, 4.2, 0.54, t["accent_mid"]),
+            (0.009, 4.8, 0.70, t["accent_mid"]),
+            (0.005, 5.4, 0.86, t["accent"]),
+        ]
+    )
     head = (
-        f'<g>'
-        f'<circle r="9.5" fill="{t["accent"]}" opacity="0.18"/>'
-        f'<circle r="6.6" fill="{t["accent"]}"/>'
-        f'<circle cx="-2.1" cy="-1.9" r="1.0" fill="{t["eye"]}"/>'
-        f'<circle cx="2.1" cy="-1.9" r="1.0" fill="{t["eye"]}"/>'
-        f'<animateMotion dur="{dur}s" begin="{head_begin}" repeatCount="indefinite" path="{path_d}"/>'
-        f'</g>'
+        f'<g><circle r="9.2" fill="{t["accent"]}" opacity=".18"/><circle r="6.4" fill="{t["accent"]}"/>'
+        f'<circle cx="-2" cy="-1.8" r="1" fill="{t["eye"]}"/><circle cx="2" cy="-1.8" r="1" fill="{t["eye"]}"/>'
+        f'<animateMotion dur="{dur}s" begin="-{ph*dur:.2f}s" repeatCount="indefinite"><mpath href="#{pid}"/></animateMotion></g>'
     )
-
-    body = f"""  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="14" fill="{t['card']}" stroke="{t['border']}" stroke-width="1"/>
-  <text x="24" y="24" class="sans" font-size="11" font-weight="600" fill="{t['ink']}">Contribution snake</text>
-  <text x="142" y="24" class="mono" font-size="9.5" fill="{t['ink_3']}">&#183; click to play Commit Snake &#8599;</text>
-  <rect x="{w - 134}" y="10" width="110" height="19" rx="9.5" fill="{t['accent_soft']}" stroke="{t['accent_border']}" stroke-width="0.9"/>
-  <text x="{w - 79}" y="22.8" text-anchor="middle" class="mono" font-size="9.2" font-weight="600" fill="{t['accent_ink']}">{active_count} active tiles</text>
-  {"".join(rects)}
-  {"".join(snake_segs)}
-  {head}"""
-
-    return svg_doc(w, h, "Contribution Snake Animation", f"Animated emerald snake traversing {active_count} active tiles. Click to play Commit Snake.", body)
-
-
-def build_pipeline(theme_name: str) -> str:
-    t = THEMES[theme_name]
-    w, h = 920, 114
-    p = f"pipe-{theme_name}"
-    defs = (
-        f'    <marker id="{p}-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto">'
-        f'<path d="M 0 1 L 7 4 L 0 7" fill="none" stroke="{t["arrow"]}" stroke-width="1.3" stroke-linecap="round"/></marker>'
+    body = (
+        f'<rect x=".5" y=".5" width="{w-1}" height="{h-1}" rx="14" fill="{t["card"]}" stroke="{t["border"]}"/>'
+        f'<text x="24" y="23" class="s" font-size="11" font-weight="600" fill="{t["ink"]}">Contribution snake</text>'
+        f'<text x="142" y="23" class="m" font-size="9.4" fill="{t["ink_3"]}">· click to play Commit Snake ↗</text>'
+        f'<rect x="786" y="9" width="110" height="19" rx="9.5" fill="{t["accent_soft"]}" stroke="{t["accent_border"]}" stroke-width=".9"/>'
+        f'<text x="841" y="21.8" text-anchor="middle" class="m" font-size="9.2" font-weight="600" fill="{t["accent_ink"]}">{active_count} active tiles</text>'
+        f'<rect x="{gx:.1f}" y="{gy:.1f}" width="{gw:.1f}" height="{gh:.1f}" fill="url(#sp{theme_name[0]})"/>'
+        f'{"".join(active_rects)}{segs}{head}'
     )
-    nodes = [
-        (24, 152, "Raw CSV / JSON"),
-        (206, 148, "DuckDB SQL"),
-        (384, 152, "ZSTD Parquet"),
-        (566, 148, "Python + Tests"),
-        (744, 152, "Streamlit + PDF"),
-    ]
-    n_svg = []
-    for i, (nx, nw, lbl) in enumerate(nodes):
-        if i < len(nodes) - 1:
-            x1, x2 = nx + nw, nodes[i + 1][0] - 2
-            n_svg.append(f'<line x1="{x1}" y1="48" x2="{x2}" y2="48" stroke="{t["arrow"]}" stroke-width="1.2" marker-end="url(#{p}-a)"/>')
-        stroke = t["accent_border"] if i == len(nodes) - 1 else t["border"]
-        fill = t["accent_soft"] if i == len(nodes) - 1 else t["pill_bg"]
-        fg = t["accent_ink"] if i == len(nodes) - 1 else t["ink"]
-        n_svg.append(
-            f'<rect x="{nx}" y="30" width="{nw}" height="36" rx="9" fill="{fill}" stroke="{stroke}" stroke-width="1"/>'
-            f'<text x="{nx + nw/2}" y="52" text-anchor="middle" class="sans" font-size="11.5" font-weight="600" fill="{fg}">{lbl}</text>'
-        )
-
-    body = f"""  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="14" fill="{t['card']}" stroke="{t['border']}" stroke-width="1"/>
-  <text x="24" y="20" class="sans" font-size="10.2" font-weight="600" fill="{t['ink_3']}">How I ship analytics</text>
-  <text x="{w - 24}" y="20" text-anchor="end" class="mono" font-size="9.5" fill="{t['accent_ink']}">zippto-night-owl</text>
-  {"".join(n_svg)}
-  <circle r="2.6" fill="{t['accent']}">
-    <animateMotion dur="5.8s" repeatCount="indefinite" path="M 176 48 L 744 48"/>
-    <animate attributeName="opacity" values="0;0.9;0.9;0" keyTimes="0;0.08;0.92;1" dur="5.8s" repeatCount="indefinite"/>
-  </circle>
-  <line x1="24" y1="80" x2="{w - 24}" y2="80" stroke="{t['border_soft']}" stroke-width="1"/>
-  <circle cx="29" cy="96" r="3" fill="none" stroke="{t['ink_3']}" stroke-width="1.2"/>
-  <text x="40" y="99.5" class="sans" font-size="10.4" fill="{t['ink_3']}"><tspan font-weight="600" fill="{t['ink_2']}">Design spec (README only):</tspan>  Clickstream events  &#8594;  Apache Kafka  &#8594;  Spark Streaming  &#8594;  PostgreSQL</text>"""
-
-    return svg_doc(w, h, "Data Pipeline Flow", "Shipped DuckDB pipeline and Clickstream design spec.", body, defs=defs)
+    return svg_doc(w, h, "Contribution Snake", f"Animated snake across {active_count} active tiles. Click to play Commit Snake.", body, defs=defs)
 
 
 def glyph_svg(kind: str, t: dict[str, Any]) -> str:
+    if kind == "spark":
+        return f'<path d="M418 17l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5z" fill="{t["accent"]}" opacity=".9"/>'
     if kind == "chart":
-        return (
-            f'<polyline points="392,35 402,30 411,36 420,23 429,27" fill="none" stroke="{t["accent"]}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
-            f'<circle cx="429" cy="27" r="2.6" fill="{t["accent"]}"/>'
-        )
+        return f'<polyline points="392,35 402,30 411,36 420,23 429,27" fill="none" stroke="{t["accent"]}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="429" cy="27" r="2.6" fill="{t["accent"]}"/>'
     if kind == "shield":
-        return (
-            f'<path d="M418 17 l9 3.6 v7.2 c0 5.4 -4 9 -9 10.8 c-5 -1.8 -9 -5.4 -9 -10.8 v-7.2 z" fill="none" stroke="{t["ink_2"]}" stroke-width="1.5" stroke-linejoin="round"/>'
-            f'<polyline points="414,28 417,31 422.5,25" fill="none" stroke="{t["accent"]}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'
-        )
-    if kind == "doc":
-        return (
-            f'<rect x="410" y="18" width="18" height="21" rx="3.2" fill="none" stroke="{t["ink_2"]}" stroke-width="1.5"/>'
-            f'<line x1="414" y1="24.5" x2="424" y2="24.5" stroke="{t["ink_2"]}" stroke-width="1.3"/>'
-            f'<line x1="414" y1="29" x2="424" y2="29" stroke="{t["ink_2"]}" stroke-width="1.3"/>'
-            f'<line x1="414" y1="33.5" x2="420" y2="33.5" stroke="{t["ink_3"]}" stroke-width="1.3"/>'
-        )
-    return (
-        f'<circle cx="394" cy="28" r="2.8" fill="none" stroke="{t["ink_2"]}" stroke-width="1.4"/>'
-        f'<line x1="397" y1="28" x2="408" y2="28" stroke="{t["ink_3"]}" stroke-width="1.3" stroke-dasharray="2 2"/>'
-        f'<circle cx="411" cy="28" r="2.8" fill="none" stroke="{t["ink_2"]}" stroke-width="1.4"/>'
-        f'<line x1="414" y1="28" x2="425" y2="28" stroke="{t["ink_3"]}" stroke-width="1.3" stroke-dasharray="2 2"/>'
-        f'<circle cx="428" cy="28" r="2.8" fill="none" stroke="{t["ink_2"]}" stroke-width="1.4"/>'
-    )
+        return f'<path d="M418 17l9 3.6v7.2c0 5.4-4 9-9 10.8-5-1.8-9-5.4-9-10.8v-7.2z" fill="none" stroke="{t["ink_2"]}" stroke-width="1.5" stroke-linejoin="round"/><polyline points="414,28 417,31 422.5,25" fill="none" stroke="{t["accent"]}" stroke-width="1.6" stroke-linecap="round"/>'
+    return f'<circle cx="404" cy="22" r="2.8" fill="none" stroke="{t["accent"]}" stroke-width="1.5"/><circle cx="426" cy="22" r="2.8" fill="none" stroke="{t["ink_2"]}" stroke-width="1.5"/><circle cx="415" cy="34" r="2.8" fill="none" stroke="{t["ink_2"]}" stroke-width="1.5"/><path d="M407 22h16M406 24.5l7 7.5M424 24.5l-7 7.5" stroke="{t["ink_3"]}" stroke-width="1.2"/>'
 
 
 def build_card(theme_name: str, spec: dict[str, Any], repo_meta: dict[str, Any] | None) -> str:
     t = THEMES[theme_name]
-    w, h = 452, 146
-    dashed = spec.get("dashed", False)
-    stroke_attr = ' stroke-dasharray="5 3"' if dashed else ""
+    w, h = 452, 144
     pill_fill = t["accent_soft"] if spec.get("accent") else t["pill_bg"]
     pill_stroke = t["accent_border"] if spec.get("accent") else t["pill_border"]
     pill_fg = t["accent_ink"] if spec.get("accent") else t["ink_2"]
     tag = spec["tag"]
     tag_w = len(tag) * 6.0 + 18
-
     cx = 22.0
-    chip_svg = []
+    chips = []
     for ch in spec["chips"]:
         cw = len(ch) * 5.8 + 16
-        chip_svg.append(
-            f'<rect x="{cx:.1f}" y="108" width="{cw:.1f}" height="21" rx="6" fill="{t["pill_bg"]}" stroke="{t["pill_border"]}" stroke-width="1"/>'
-            f'<text x="{cx + cw/2:.1f}" y="121.8" text-anchor="middle" class="mono" font-size="9" font-weight="500" fill="{t["ink_2"]}">{esc(ch)}</text>'
-        )
+        chips.append(f'<rect x="{cx:.1f}" y="106" width="{cw:.1f}" height="21" rx="6" fill="{t["pill_bg"]}" stroke="{t["pill_border"]}"/><text x="{cx+cw/2:.1f}" y="119.8" text-anchor="middle" class="m" font-size="9" font-weight="500" fill="{t["ink_2"]}">{esc(ch)}</text>')
         cx += cw + 6
 
     meta_parts = []
@@ -817,69 +735,137 @@ def build_card(theme_name: str, spec: dict[str, Any], repo_meta: dict[str, Any] 
         if repo_meta.get("pushed_at"):
             meta_parts.append(fmt_short_date(repo_meta["pushed_at"]))
     meta_parts.append(spec["meta"])
-    meta_text = " · ".join(meta_parts)
 
-    body = f"""  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="14" fill="{t['card']}" stroke="{t['border']}" stroke-width="1"{stroke_attr}/>
-  <rect x="22" y="18" width="{tag_w:.1f}" height="20" rx="10" fill="{pill_fill}" stroke="{pill_stroke}" stroke-width="0.9"/>
-  <text x="{22 + tag_w/2:.1f}" y="31.2" text-anchor="middle" class="sans" font-size="9.4" font-weight="600" fill="{pill_fg}">{esc(tag)}</text>
-  {glyph_svg(spec.get("glyph", "doc"), t)}
-  <text x="22" y="61" class="sans" font-size="16.5" font-weight="700" letter-spacing="-0.3" fill="{t['ink']}">{esc(spec['title'])}</text>
-  <text x="22" y="79" class="sans" font-size="11.2" fill="{t['ink_2']}">{esc(spec['line1'])}</text>
-  <text x="22" y="94" class="sans" font-size="11.2" fill="{t['ink_2']}">{esc(spec['line2'])}</text>
-  {"".join(chip_svg)}
-  <text x="{w - 22}" y="122" text-anchor="end" class="sans" font-size="9.2" font-weight="500" fill="{t['ink_3']}">{esc(meta_text)} &#8599;</text>"""
-
+    body = (
+        f'<rect x=".5" y=".5" width="{w-1}" height="{h-1}" rx="14" fill="{t["card"]}" stroke="{t["border"]}"/>'
+        f'<rect x="22" y="17" width="{tag_w:.1f}" height="20" rx="10" fill="{pill_fill}" stroke="{pill_stroke}" stroke-width=".9"/>'
+        f'<text x="{22+tag_w/2:.1f}" y="30.2" text-anchor="middle" class="s" font-size="9.4" font-weight="600" fill="{pill_fg}">{esc(tag)}</text>'
+        f'{glyph_svg(spec.get("glyph", "nodes"), t)}'
+        f'<text x="22" y="60" class="s" font-size="16.5" font-weight="700" letter-spacing="-.3" fill="{t["ink"]}">{esc(spec["title"])}</text>'
+        f'<text x="22" y="78" class="s" font-size="11.1" fill="{t["ink_2"]}">{esc(spec["line1"])}</text>'
+        f'<text x="22" y="93" class="s" font-size="11.1" fill="{t["ink_2"]}">{esc(spec["line2"])}</text>'
+        f'{"".join(chips)}'
+        f'<text x="{w-22}" y="120" text-anchor="end" class="s" font-size="9.2" font-weight="500" fill="{t["ink_3"]}">{esc(" · ".join(meta_parts))} ↗</text>'
+    )
     return svg_doc(w, h, spec["title"], f"{spec['line1']} {spec['line2']}", body)
 
 
 def build_arcade_banner(theme_name: str) -> str:
     t = THEMES[theme_name]
     w, h = 452, 232
-    css = (
-        "    @keyframes fall1 { 0% { transform: translateY(-20px); opacity: 0; } 12% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(112px); opacity: 0; } }\n"
-        "    @keyframes fall2 { 0% { transform: translateY(-30px); opacity: 0; } 15% { opacity: 1; } 82% { opacity: 1; } 100% { transform: translateY(112px); opacity: 0; } }\n"
-        "    @keyframes pod { 0%,100% { transform: translateX(0px); } 35% { transform: translateX(132px); } 70% { transform: translateX(48px); } }\n"
-        "    .f1 { animation: fall1 3.2s linear infinite; }\n"
-        "    .f2 { animation: fall2 3.8s linear 1.1s infinite; }\n"
-        "    .f3 { animation: fall1 3.5s linear 2.0s infinite; }\n"
-        "    .pod { animation: pod 4.8s ease-in-out infinite; }\n"
-    )
     btn_fg = "#09090b" if theme_name == "dark" else "#ffffff"
-    body = f"""  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="14" fill="{t['card']}" stroke="{t['border']}" stroke-width="1"/>
-  <text x="22" y="27" class="sans" font-size="11.5" font-weight="650" fill="{t['ink']}">Pipeline Rush</text>
-  <rect x="334" y="13" width="96" height="19" rx="9.5" fill="{t['accent_soft']}" stroke="{t['accent_border']}" stroke-width="0.9"/>
-  <text x="382" y="26" text-anchor="middle" class="mono" font-size="9.2" font-weight="600" fill="{t['accent_ink']}">60fps &#183; Play</text>
+    css = (
+        "@keyframes f{0%{transform:translateY(-18px);opacity:0}12%,84%{opacity:1}100%{transform:translateY(112px);opacity:0}}"
+        "@keyframes p{0%,100%{transform:translateX(0)}35%{transform:translateX(132px)}70%{transform:translateX(48px)}}"
+        ".a{animation:f 3.2s linear infinite}.b{animation:f 3.8s linear 1.1s infinite}.c{animation:f 3.5s linear 2s infinite}.p{animation:p 4.8s ease-in-out infinite}"
+    )
+    body = (
+        f'<rect x=".5" y=".5" width="{w-1}" height="{h-1}" rx="14" fill="{t["card"]}" stroke="{t["border"]}"/>'
+        f'<text x="22" y="27" class="s" font-size="11.5" font-weight="650" fill="{t["ink"]}">Pipeline Rush</text>'
+        f'<rect x="334" y="13" width="96" height="19" rx="9.5" fill="{t["accent_soft"]}" stroke="{t["accent_border"]}" stroke-width=".9"/>'
+        f'<text x="382" y="26" text-anchor="middle" class="m" font-size="9.2" font-weight="600" fill="{t["accent_ink"]}">60fps · Play</text>'
+        f'<clipPath id="ar{theme_name[0]}"><rect x="22" y="42" width="408" height="130" rx="10"/></clipPath>'
+        f'<rect x="22" y="42" width="408" height="130" rx="10" fill="{t["card_alt"]}" stroke="{t["border_soft"]}"/>'
+        f'<g clip-path="url(#ar{theme_name[0]})">'
+        f'<path d="M124 42v130M226 42v130M328 42v130" stroke="{t["border_soft"]}" stroke-dasharray="3 4"/>'
+        f'<g class="a"><rect x="139" y="44" width="66" height="22" rx="6" fill="{t["accent_soft"]}" stroke="{t["accent"]}" stroke-width="1.1"/><text x="172" y="58.5" text-anchor="middle" class="m" font-size="9.2" font-weight="700" fill="{t["accent_ink"]}">PARQUET</text></g>'
+        f'<g class="b"><rect x="250" y="44" width="54" height="22" rx="6" fill="{t["danger_soft"]}" stroke="{t["danger"]}" stroke-width="1.1"/><text x="277" y="58.5" text-anchor="middle" class="m" font-size="9.2" font-weight="700" fill="{t["danger"]}">NULL</text></g>'
+        f'<g class="c"><rect x="348" y="44" width="56" height="22" rx="6" fill="{t["accent_soft"]}" stroke="{t["accent"]}" stroke-width="1.1"/><text x="376" y="58.5" text-anchor="middle" class="m" font-size="9.2" font-weight="700" fill="{t["accent_ink"]}">SQL ✓</text></g>'
+        f'<g class="p"><rect x="114" y="148" width="76" height="12" rx="6" fill="{t["accent"]}"/><rect x="138" y="142" width="28" height="6" rx="3" fill="{t["ink"]}" opacity=".85"/></g></g>'
+        f'<text x="22" y="196" class="s" font-size="11.2" font-weight="600" fill="{t["ink"]}">Catch clean Parquet/SQL · Dodge NULL &amp; DUP</text>'
+        f'<text x="22" y="213" class="s" font-size="9.8" fill="{t["ink_3"]}">+ Commit Snake &amp; Tic-Tac-Toe inside Arcade</text>'
+        f'<rect x="332" y="187" width="98" height="28" rx="8" fill="{t["accent"]}"/>'
+        f'<text x="381" y="205" text-anchor="middle" class="s" font-size="10.8" font-weight="700" fill="{btn_fg}">Play now ↗</text>'
+    )
+    return svg_doc(w, h, "Pipeline Rush Arcade", "Click to play Pipeline Rush, Commit Snake, or Tic-Tac-Toe.", body, css=css)
 
-  <clipPath id="ar-{theme_name}"><rect x="22" y="42" width="408" height="130" rx="10"/></clipPath>
-  <rect x="22" y="42" width="408" height="130" rx="10" fill="{t['card_alt']}" stroke="{t['border_soft']}" stroke-width="1"/>
-  <g clip-path="url(#ar-{theme_name})">
-    <line x1="124" y1="42" x2="124" y2="172" stroke="{t['border_soft']}" stroke-width="1" stroke-dasharray="3 4"/>
-    <line x1="226" y1="42" x2="226" y2="172" stroke="{t['border_soft']}" stroke-width="1" stroke-dasharray="3 4"/>
-    <line x1="328" y1="42" x2="328" y2="172" stroke="{t['border_soft']}" stroke-width="1" stroke-dasharray="3 4"/>
-    <g class="f1">
-      <rect x="139" y="44" width="66" height="22" rx="6" fill="{t['accent_soft']}" stroke="{t['accent']}" stroke-width="1.1"/>
-      <text x="172" y="58.5" text-anchor="middle" class="mono" font-size="9.2" font-weight="700" fill="{t['accent_ink']}">PARQUET</text>
-    </g>
-    <g class="f2">
-      <rect x="250" y="44" width="54" height="22" rx="6" fill="{t['danger_soft']}" stroke="{t['danger']}" stroke-width="1.1"/>
-      <text x="277" y="58.5" text-anchor="middle" class="mono" font-size="9.2" font-weight="700" fill="{t['danger']}">NULL</text>
-    </g>
-    <g class="f3">
-      <rect x="348" y="44" width="56" height="22" rx="6" fill="{t['accent_soft']}" stroke="{t['accent']}" stroke-width="1.1"/>
-      <text x="376" y="58.5" text-anchor="middle" class="mono" font-size="9.2" font-weight="700" fill="{t['accent_ink']}">SQL &#10003;</text>
-    </g>
-    <g class="pod">
-      <rect x="114" y="148" width="76" height="12" rx="6" fill="{t['accent']}"/>
-      <rect x="138" y="142" width="28" height="6" rx="3" fill="{t['ink']}" opacity="0.85"/>
-    </g>
-  </g>
 
-  <text x="22" y="196" class="sans" font-size="11.2" font-weight="600" fill="{t['ink']}">Catch clean Parquet/SQL &#183; Dodge NULL &amp; DUP</text>
-  <text x="22" y="213" class="sans" font-size="9.8" fill="{t['ink_3']}">+ Commit Snake &amp; Tic-Tac-Toe inside Arcade</text>
-  <rect x="332" y="187" width="98" height="28" rx="8" fill="{t['accent']}" />
-  <text x="381" y="205" text-anchor="middle" class="sans" font-size="10.8" font-weight="700" fill="{btn_fg}">Play now &#8599;</text>"""
+def build_journey(theme_name: str) -> str:
+    """Visual Bento card replacing plain Education, Experience, Recognition & Stack bullets."""
+    t = THEMES[theme_name]
+    w, h = 920, 218
 
-    return svg_doc(w, h, "Play Pipeline Rush Mini-Game", "Animated preview card for Pipeline Rush browser arcade game.", body, css=css)
+    # Column 1: Education Timeline (x=0..308)
+    coursework = [("DBMS", 42), ("OS", 32), ("DSA", 38), ("Algorithms", 60), ("CN", 32)]
+    cx = 40.0
+    cw_chips = []
+    for lbl, cw in coursework:
+        cw_chips.append(
+            f'<rect x="{cx:.0f}" y="118" width="{cw}" height="19" rx="5" fill="{t["pill_bg"]}" stroke="{t["pill_border"]}"/>'
+            f'<text x="{cx+cw/2:.0f}" y="130.5" text-anchor="middle" class="m" font-size="8.2" font-weight="600" fill="{t["ink_2"]}">{lbl}</text>'
+        )
+        cx += cw + 5
+
+    edu = (
+        f'<rect x=".5" y=".5" width="307" height="217" rx="14" fill="{t["card"]}" stroke="{t["border"]}"/>'
+        f'<text x="22" y="28" class="s" font-size="11" font-weight="650" fill="{t["ink"]}">Education</text>'
+        f'<text x="286" y="28" text-anchor="end" class="m" font-size="8.8" fill="{t["ink_3"]}">ACADEMICS</text>'
+        f'<line x1="22" y1="38" x2="286" y2="38" stroke="{t["border_soft"]}"/>'
+        # Timeline rail
+        f'<line x1="27" y1="62" x2="27" y2="160" stroke="{t["border"]}" stroke-width="1.6"/>'
+        f'<circle cx="27" cy="62" r="6" fill="{t["accent_soft"]}" stroke="{t["accent"]}" stroke-width="1.5"/>'
+        f'<circle cx="27" cy="62" r="2.6" fill="{t["accent"]}"/>'
+        f'<text x="40" y="61" class="s" font-size="12" font-weight="700" fill="{t["ink"]}">B.E. Computer Science &amp; Eng.</text>'
+        f'<text x="40" y="77" class="s" font-size="10.2" fill="{t["ink_2"]}">SRM TRP Engineering College, Trichy</text>'
+        f'<rect x="40" y="88" width="90" height="20" rx="6" fill="{t["accent_soft"]}" stroke="{t["accent_border"]}" stroke-width=".9"/>'
+        f'<text x="85" y="101.2" text-anchor="middle" class="m" font-size="9.4" font-weight="700" fill="{t["accent_ink"]}">CGPA 8.21/10</text>'
+        f'<rect x="136" y="88" width="76" height="20" rx="6" fill="{t["pill_bg"]}" stroke="{t["pill_border"]}"/>'
+        f'<text x="174" y="101.2" text-anchor="middle" class="m" font-size="9.2" fill="{t["ink_2"]}">2023 – 2027</text>'
+        f'{"".join(cw_chips)}'
+        f'<circle cx="27" cy="164" r="4.5" fill="{t["card_alt"]}" stroke="{t["ink_3"]}" stroke-width="1.5"/>'
+        f'<text x="40" y="164" class="s" font-size="11.6" font-weight="700" fill="{t["ink"]}">Higher Secondary (HSC)</text>'
+        f'<text x="40" y="180" class="s" font-size="10" fill="{t["ink_2"]}">Maharishi Vidya Mandir HSS, Hosur</text>'
+        f'<text x="40" y="196" class="m" font-size="9.4" font-weight="600" fill="{t["ink_3"]}">2023 · <tspan fill="{t["ink"]}">82.3%</tspan></text>'
+    )
+
+    # Column 2: Experience & Recognition (x=322..626)
+    exp = (
+        f'<rect x="322.5" y=".5" width="303" height="217" rx="14" fill="{t["card"]}" stroke="{t["border"]}"/>'
+        f'<text x="344" y="28" class="s" font-size="11" font-weight="650" fill="{t["ink"]}">Experience &amp; Honors</text>'
+        f'<text x="604" y="28" text-anchor="end" class="m" font-size="8.8" fill="{t["ink_3"]}">CAREER</text>'
+        f'<line x1="344" y1="38" x2="604" y2="38" stroke="{t["border_soft"]}"/>'
+        f'<text x="344" y="59" class="s" font-size="12" font-weight="700" fill="{t["ink"]}">Data Engineer &amp; ML Intern</text>'
+        f'<text x="344" y="75" class="s" font-size="10.2" fill="{t["ink_2"]}">1M1B Foundation · Remote · <tspan class="m" fill="{t["accent_ink"]}">Sep–Dec 2025</tspan></text>'
+        f'<text x="344" y="92" class="s" font-size="9.7" fill="{t["ink_3"]}">Carbon-credit pipelines, ML + blockchain app</text>'
+        f'<text x="344" y="105" class="s" font-size="9.7" fill="{t["ink_3"]}">&amp; SME environmental impact scoring.</text>'
+        f'<rect x="344" y="118" width="260" height="25" rx="7" fill="{t["card_alt"]}" stroke="{t["border_soft"]}"/>'
+        f'<circle cx="357" cy="130.5" r="3" fill="{t["accent"]}"/>'
+        f'<text x="366" y="134" class="s" font-size="9.8" font-weight="600" fill="{t["ink"]}">Ceronix\'25 <tspan font-weight="400" fill="{t["ink_3"]}">· National 30-Hr Finalist</tspan></text>'
+        f'<rect x="344" y="149" width="260" height="25" rx="7" fill="{t["card_alt"]}" stroke="{t["border_soft"]}"/>'
+        f'<circle cx="357" cy="161.5" r="3" fill="{t["accent"]}"/>'
+        f'<text x="366" y="165" class="s" font-size="9.8" font-weight="600" fill="{t["ink"]}">Sindhanni AI <tspan font-weight="400" fill="{t["ink_3"]}">· Hackathon Finalist</tspan></text>'
+        f'<rect x="344" y="180" width="260" height="25" rx="7" fill="{t["accent_soft"]}" stroke="{t["accent_border"]}" stroke-width=".9"/>'
+        f'<circle cx="357" cy="192.5" r="3" fill="{t["accent"]}"/>'
+        f'<text x="366" y="196" class="s" font-size="9.8" font-weight="600" fill="{t["accent_ink"]}">1M1B Volunteer <tspan font-weight="400" fill="{t["ink_2"]}">· Selected of 800+</tspan></text>'
+    )
+
+    # Column 3: Tech Stack & Practice (x=640..920)
+    stack_rows = [
+        ("LANGS", "Python · SQL · Java · TS · Scala · C"),
+        ("DATA", "DuckDB · Spark · Kafka · Airflow · Hive"),
+        ("STORE", "PostgreSQL · MySQL · MongoDB · Parquet"),
+        ("ML/OPS", "PyTorch · Scikit · Streamlit · GCP · Docker"),
+    ]
+    sr_svg = "".join(
+        f'<text x="662" y="{60+i*25}" class="m" font-size="8.2" font-weight="700" fill="{t["ink_3"]}">{k}</text>'
+        f'<text x="706" y="{60+i*25}" class="s" font-size="9.5" font-weight="500" fill="{t["ink_2"]}">{v}</text>'
+        + (f'<line x1="662" y1="{69+i*25}" x2="898" y2="{69+i*25}" stroke="{t["border_soft"]}"/>' if i < 3 else "")
+        for i, (k, v) in enumerate(stack_rows)
+    )
+    stk = (
+        f'<rect x="640.5" y=".5" width="279" height="217" rx="14" fill="{t["card"]}" stroke="{t["border"]}"/>'
+        f'<text x="662" y="28" class="s" font-size="11" font-weight="650" fill="{t["ink"]}">Stack &amp; Practice</text>'
+        f'<text x="898" y="28" text-anchor="end" class="m" font-size="8.8" fill="{t["ink_3"]}">SKILLS</text>'
+        f'<line x1="662" y1="38" x2="898" y2="38" stroke="{t["border_soft"]}"/>'
+        f'{sr_svg}'
+        f'<rect x="662" y="152" width="112" height="51" rx="10" fill="{t["card_alt"]}" stroke="{t["border_soft"]}"/>'
+        f'<text x="718" y="177" text-anchor="middle" class="s" font-size="20" font-weight="750" fill="{t["accent_ink"]}">200+</text>'
+        f'<text x="718" y="193" text-anchor="middle" class="m" font-size="8.4" fill="{t["ink_3"]}">DSA problems</text>'
+        f'<rect x="784" y="152" width="114" height="51" rx="10" fill="{t["card_alt"]}" stroke="{t["border_soft"]}"/>'
+        f'<text x="841" y="177" text-anchor="middle" class="s" font-size="20" font-weight="750" fill="{t["ink"]}">50+</text>'
+        f'<text x="841" y="193" text-anchor="middle" class="m" font-size="8.4" fill="{t["ink_3"]}">SQL problems</text>'
+    )
+    return svg_doc(w, h, "Education, Experience and Stack", "B.E. CSE CGPA 8.21, HSC 82.3%, 1M1B Foundation internship, hackathons, tech stack, 200+ DSA and 50+ SQL.", edu + exp + stk)
 
 
 def replace_marker(text: str, name: str, content: str) -> str:
@@ -897,13 +883,10 @@ def update_readme_markers(m: dict[str, Any], cfg: dict[str, Any]) -> None:
 
     recent_rows = [r for r in m["repos"].get("recent", []) if r["name"] not in ignore and not r.get("archived")][:8]
     if recent_rows:
-        md_lines = [
-            "| Repository | Language | Updated |",
-            "|---|---|---|",
-        ]
+        md_lines = ["| Repository | Language | Updated |", "|---|---|---|"]
         for r in recent_rows:
             lang = r["language"] or "Docs / SQL"
-            desc = r.get("description") or ""
+            desc = (r.get("description") or "").replace("|", "/")
             if len(desc) > 64:
                 desc = desc[:62].rstrip() + "…"
             note = f" — {desc}" if desc else ""
@@ -915,7 +898,7 @@ def update_readme_markers(m: dict[str, Any], cfg: dict[str, Any]) -> None:
     if GAME_STATE_FILE.exists():
         gs = json.loads(GAME_STATE_FILE.read_text(encoding="utf-8"))
         board = gs["board"]
-        repo_slug = f"{cfg['login']}/{cfg['login']}"
+        slug = f"{cfg['login']}/{cfg['login']}"
         rows = ["| | | |", "|:---:|:---:|:---:|"]
         for r_idx in range(3):
             cols = []
@@ -925,10 +908,10 @@ def update_readme_markers(m: dict[str, Any], cfg: dict[str, Any]) -> None:
                 if val in ("X", "O"):
                     cols.append(f"**{val}**")
                 else:
-                    url = f"https://github.com/{repo_slug}/issues/new?title=tictactoe%3Amove%3A{idx}&body=Click+%22Submit+new+issue%22+to+play+cell+{idx+1}!"
+                    url = f"https://github.com/{slug}/issues/new?title=tictactoe%3Amove%3A{idx}&body=Click+%22Submit+new+issue%22+to+play+cell+{idx+1}!"
                     cols.append(f"[Play {idx+1}]({url})")
             rows.append("| " + " | ".join(cols) + " |")
-        reset_url = f"https://github.com/{repo_slug}/issues/new?title=tictactoe%3Areset&body=Click+%22Submit+new+issue%22+to+start+a+new+game!"
+        reset_url = f"https://github.com/{slug}/issues/new?title=tictactoe%3Areset&body=Click+%22Submit+new+issue%22+to+start+a+new+game!"
         pad = "\n".join(rows) + f"\n\n[New game]({reset_url}) · Last: `@{gs.get('last_player', 'pradeep-0918')}`"
         txt = replace_marker(txt, "GAME_PAD", pad)
 
@@ -937,7 +920,7 @@ def update_readme_markers(m: dict[str, Any], cfg: dict[str, Any]) -> None:
         f"<sub>Trichy, India · {m['repos']['public_total']} public repos · "
         f"{m['contributions']['total']} contribs (12m) · Health {hl_pct}% · "
         f"Synced {m['updated_date']} · "
-        f"<a href=\"https://github.com/{cfg['login']}/{cfg['login']}/actions/workflows/update-dashboard.yml\">Sync now &#8599;</a></sub>"
+        f"<a href=\"https://github.com/{cfg['login']}/{cfg['login']}/actions/workflows/update-dashboard.yml\">Sync now ↗</a></sub>"
     )
     txt = replace_marker(txt, "FOOTER", footer)
     README_FILE.write_text(txt, encoding="utf-8")
@@ -949,14 +932,14 @@ def generate_all(m: dict[str, Any], cfg: dict[str, Any]) -> list[Path]:
 
     builders: dict[str, Any] = {
         "masthead": lambda th: build_masthead(th, m, cfg),
-        "telemetry": lambda th: build_telemetry(th, m),
-        "insights": lambda th: build_insights(th, m),
+        "sql-card": lambda th: build_sql_card(th, m, cfg),
+        "dashboard": lambda th: build_dashboard(th, m),
         "snake": lambda th: build_snake(th, m),
-        "pipeline": build_pipeline,
         "arcade-banner": build_arcade_banner,
+        "journey": build_journey,
     }
-    card_names = ["card-zippto", "card-1m1b", "card-vault", "card-clickstream"]
-    for cname, spec in zip(card_names, cfg["featured_repos"]):
+    for spec in cfg["featured_repos"]:
+        cname = f"card-{spec['slug']}"
         builders[cname] = (lambda s, rm: lambda th: build_card(th, s, rm))(spec, recent_by_name.get(spec["name"]))
 
     keep = {f"{name}-{th}.svg" for name in builders for th in ("dark", "light")}
@@ -976,10 +959,10 @@ def generate_all(m: dict[str, Any], cfg: dict[str, Any]) -> list[Path]:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--refresh", action="store_true", help="Fetch fresh telemetry from GitHub GraphQL API")
-    parser.add_argument("--from-graphql", type=Path, help="Normalize a saved GraphQL JSON file into data/metrics.json")
-    parser.add_argument("--update-readme", action="store_true", help="Update AUTO markers inside README.md")
-    parser.add_argument("--skip-if-unchanged", action="store_true", help="Skip rewriting metrics/SVGs if only date changed")
+    parser.add_argument("--refresh", action="store_true")
+    parser.add_argument("--from-graphql", type=Path)
+    parser.add_argument("--update-readme", action="store_true")
+    parser.add_argument("--skip-if-unchanged", action="store_true")
     args = parser.parse_args()
 
     cfg = load_config()
@@ -987,8 +970,8 @@ def main() -> None:
         metrics = fetch_live_metrics(cfg["login"])
         if args.skip_if_unchanged and DATA_FILE.exists():
             old = json.loads(DATA_FILE.read_text(encoding="utf-8"))
-            if metrics_fingerprint(old) == metrics_fingerprint(metrics):
-                print("No metric or repo changes detected; skipping commit.")
+            if metrics_fingerprint(old, cfg["login"]) == metrics_fingerprint(metrics, cfg["login"]):
+                print("No real metric or repo changes detected; skipping commit.")
                 return
         DATA_FILE.parent.mkdir(parents=True, exist_ok=True)
         DATA_FILE.write_text(json.dumps(metrics, indent=2), encoding="utf-8")
@@ -1003,7 +986,7 @@ def main() -> None:
     written = generate_all(metrics, cfg)
     if args.update_readme:
         update_readme_markers(metrics, cfg)
-    print(f"Generated {len(written)} SVGs in {ASSETS_DIR}")
+    print(f"Generated {len(written)} ultra-light SVGs in {ASSETS_DIR}")
 
 
 if __name__ == "__main__":
