@@ -23,6 +23,16 @@
     ],
     "recent": [
       {
+        "name": "pradeep-0918",
+        "description": "GitHub profile README, auto-synced telemetry, contribution snake & interactive arcade",
+        "url": "https://github.com/pradeep-0918/pradeep-0918",
+        "language": "Python",
+        "stars": 0,
+        "forks": 0,
+        "pushed_at": "2026-12-28",
+        "archived": false
+      },
+      {
         "name": "gate-da-2027-studio",
         "description": "GATE DA 2027 Studio v12.2: 21K+ Qs (10K bank + 10.3K topic drills + 1K pred), 103 visual topics + Tanglish, 70 labs, 6 solvers, SM-2 queue, GA Lab & offline PWA",
         "url": "https://github.com/pradeep-0918/gate-da-2027-studio",
@@ -30,16 +40,6 @@
         "stars": 1,
         "forks": 1,
         "pushed_at": "2026-12-28",
-        "archived": false
-      },
-      {
-        "name": "pradeep-0918",
-        "description": "GitHub profile README, auto-synced telemetry, contribution snake & interactive arcade",
-        "url": "https://github.com/pradeep-0918/pradeep-0918",
-        "language": "Python",
-        "stars": 0,
-        "forks": 0,
-        "pushed_at": "2026-12-27",
         "archived": false
       },
       {
@@ -358,26 +358,26 @@
     {
       "name": "Jupyter Notebook",
       "bytes": 2745340,
-      "pct": 34.1
+      "pct": 33.8
     },
     {
       "name": "Python",
       "bytes": 2294138,
-      "pct": 28.5
+      "pct": 28.2
     },
     {
       "name": "TypeScript",
       "bytes": 1765497,
-      "pct": 22.0
+      "pct": 21.7
     },
     {
       "name": "JavaScript",
-      "bytes": 961912,
-      "pct": 12.0
+      "bytes": 1036205,
+      "pct": 12.8
     },
     {
       "name": "Other",
-      "bytes": 272877,
+      "bytes": 279859,
       "pct": 3.4
     }
   ],
