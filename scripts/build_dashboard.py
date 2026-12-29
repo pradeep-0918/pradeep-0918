@@ -808,7 +808,7 @@ def build_journey(theme_name: str) -> str:
         f'<text x="40" y="61" class="s" font-size="12" font-weight="700" fill="{t["ink"]}">B.E. Computer Science &amp; Eng.</text>'
         f'<text x="40" y="77" class="s" font-size="10.2" fill="{t["ink_2"]}">SRM TRP Engineering College, Trichy</text>'
         f'<rect x="40" y="88" width="90" height="20" rx="6" fill="{t["accent_soft"]}" stroke="{t["accent_border"]}" stroke-width=".9"/>'
-        f'<text x="85" y="101.2" text-anchor="middle" class="m" font-size="9.4" font-weight="700" fill="{t["accent_ink"]}">CGPA 8.21/10</text>'
+        f'<text x="85" y="101.2" text-anchor="middle" class="m" font-size="9.4" font-weight="700" fill="{t["accent_ink"]}">CGPA 8.38/10</text>'
         f'<rect x="136" y="88" width="76" height="20" rx="6" fill="{t["pill_bg"]}" stroke="{t["pill_border"]}"/>'
         f'<text x="174" y="101.2" text-anchor="middle" class="m" font-size="9.2" fill="{t["ink_2"]}">2023 – 2027</text>'
         f'{"".join(cw_chips)}'
@@ -865,7 +865,7 @@ def build_journey(theme_name: str) -> str:
         f'<text x="841" y="177" text-anchor="middle" class="s" font-size="20" font-weight="750" fill="{t["ink"]}">50+</text>'
         f'<text x="841" y="193" text-anchor="middle" class="m" font-size="8.4" fill="{t["ink_3"]}">SQL problems</text>'
     )
-    return svg_doc(w, h, "Education, Experience and Stack", "B.E. CSE CGPA 8.21, HSC 82.3%, 1M1B Foundation internship, hackathons, tech stack, 200+ DSA and 50+ SQL.", edu + exp + stk)
+    return svg_doc(w, h, "Education, Experience and Stack", "B.E. CSE CGPA 8.38, HSC 82.3%, 1M1B Foundation internship, hackathons, tech stack, 200+ DSA and 50+ SQL.", edu + exp + stk)
 
 
 def replace_marker(text: str, name: str, content: str) -> str:

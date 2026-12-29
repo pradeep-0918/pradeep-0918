@@ -78,7 +78,7 @@ Also explore: [`GATE DA Live App ↗`](https://pradeep-0918.github.io/gate-da-20
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/journey-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="assets/journey-light.svg" />
-  <img alt="Education timeline (B.E. CSE CGPA 8.21, HSC 82.3%), 1M1B Foundation internship, hackathons, tech stack, and DSA/SQL practice." src="assets/journey-light.svg" width="100%" />
+  <img alt="Education timeline (B.E. CSE CGPA 8.38, HSC 82.3%), 1M1B Foundation internship, hackathons, tech stack, and DSA/SQL practice." src="assets/journey-light.svg" width="100%" />
 </picture>
 
 ### Recently updated *(auto-synced)*
