@@ -283,11 +283,11 @@
     "score_pct": 78
   },
   "contributions": {
-    "total": 297,
-    "commits": 217,
+    "total": 300,
+    "commits": 218,
     "prs": 0,
     "issues": 1,
-    "private": 58,
+    "private": 60,
     "active_days": 60,
     "days_window": 367,
     "longest_streak": 5,
@@ -296,7 +296,7 @@
     "peak_date": "2026-12-23",
     "weekday_mon_sun": [
       50,
-      23,
+      26,
       71,
       23,
       41,
@@ -351,7 +351,7 @@
     },
     {
       "ym": "2026-12",
-      "count": 113
+      "count": 116
     }
   ],
   "languages": [
@@ -2423,7 +2423,7 @@
           "weekday": 1
         },
         {
-          "contributionCount": 2,
+          "contributionCount": 5,
           "date": "2026-12-29",
           "weekday": 2
         }
