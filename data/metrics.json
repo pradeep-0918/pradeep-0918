@@ -3,7 +3,7 @@
   "updated_date": "2026-12-30",
   "account": {
     "created_at": "2025-02-21",
-    "followers": 14
+    "followers": 15
   },
   "date_range": {
     "start": "2025-12-28",
@@ -23,6 +23,16 @@
     ],
     "recent": [
       {
+        "name": "pradeep-0918",
+        "description": "GitHub profile README, auto-synced telemetry, contribution snake & interactive arcade",
+        "url": "https://github.com/pradeep-0918/pradeep-0918",
+        "language": "Python",
+        "stars": 0,
+        "forks": 0,
+        "pushed_at": "2026-12-30",
+        "archived": false
+      },
+      {
         "name": "notebook-widgets",
         "description": "",
         "url": "https://github.com/pradeep-0918/notebook-widgets",
@@ -30,16 +40,6 @@
         "stars": 0,
         "forks": 0,
         "pushed_at": "2026-12-30",
-        "archived": false
-      },
-      {
-        "name": "pradeep-0918",
-        "description": "GitHub profile README, auto-synced telemetry, contribution snake & interactive arcade",
-        "url": "https://github.com/pradeep-0918/pradeep-0918",
-        "language": "Python",
-        "stars": 0,
-        "forks": 0,
-        "pushed_at": "2026-12-29",
         "archived": false
       },
       {
