@@ -9,6 +9,7 @@ on:
       - "scripts/build_dashboard.py"
       - "scripts/game_engine.py"
       - "data/config.json"
+      - "data/now.json"
   workflow_dispatch:
 
 permissions:
@@ -42,7 +43,7 @@ jobs:
           python - <<'PY'
           import pathlib, sys, xml.etree.ElementTree as ET
           svgs = sorted(pathlib.Path("assets").glob("*.svg"))
-          assert len(svgs) == 22, f"Expected 22 SVGs, got {len(svgs)}"
+          assert len(svgs) == 24, f"Expected 24 SVGs, got {len(svgs)}"
           total = 0
           for p in svgs:
               ET.parse(p)

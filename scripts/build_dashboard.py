@@ -25,6 +25,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG_FILE = ROOT / "data" / "config.json"
+NOW_FILE = ROOT / "data" / "now.json"
 DATA_FILE = ROOT / "data" / "metrics.json"
 GAME_STATE_FILE = ROOT / "data" / "game_state.json"
 README_FILE = ROOT / "README.md"
@@ -314,7 +315,20 @@ def normalize_graphql(raw: dict[str, Any], login: str = "pradeep-0918") -> dict[
     }
 
 
-def metrics_fingerprint(m: dict[str, Any], self_repo: str = "pradeep-0918") -> str:
+def load_now() -> dict[str, Any]:
+    if NOW_FILE.exists():
+        return json.loads(NOW_FILE.read_text(encoding="utf-8"))
+    return {
+        "building": "Data engineering pipelines & interactive tools",
+        "studying": "Probability, Linear Algebra & SQL",
+        "open_for": "2027 Data Engineering & Analytics roles",
+        "goal_label": "GATE DA 2027",
+        "goal_date": "2027-02-07",
+        "goal_start": "2026-09-01",
+    }
+
+
+def metrics_fingerprint(m: dict[str, Any], self_repo: str = "pradeep-0918", now: dict[str, Any] | None = None) -> str:
     """Stable hash of meaningful metrics — ignores updated_date, date_range window roll,
     and self-repo pushed_at so github-actions[bot] never triggers infinite sync loops."""
     c = m.get("contributions", {})
@@ -331,12 +345,14 @@ def metrics_fingerprint(m: dict[str, Any], self_repo: str = "pradeep-0918") -> s
         "issues": c.get("issues", 0),
         "private": c.get("private", 0),
         "active_days": c.get("active_days", 0),
+        "streak": (c.get("longest_streak", 0), c.get("current_streak", 0)),
         "peak": (c.get("peak_count", 0), c.get("peak_date", "")),
         "wd": c.get("weekday_mon_sun", []),
         "repos_cnt": (r.get("public_total", 0), r.get("original_public", 0), r.get("stars", 0), r.get("forks", 0)),
         "health": m.get("health", {}),
         "langs": [(x["name"], x["pct"]) for x in m.get("languages", [])],
         "non_self": non_self,
+        "now": now or {},
     }
     return json.dumps(payload, sort_keys=True)
 
@@ -415,7 +431,7 @@ def build_masthead(theme_name: str, m: dict[str, Any], cfg: dict[str, Any]) -> s
         l_name = l_name[:21] + "…"
     l_lang = latest.get("language") or "Docs"
     l_col = t["langs"].get(l_lang, t["accent"])
-    l_desc = latest.get("description") or f"Updated {fmt_short_date(latest.get('pushed_at', ''))}"
+    l_desc = latest.get("description") or f"Public {l_lang} repository"
     if len(l_desc) > 38:
         l_desc = l_desc[:37].rstrip() + "…"
     l_footer = f"Updated {fmt_short_date(latest.get('pushed_at', ''))} · ★ {latest.get('stars', 0)}"
@@ -481,27 +497,92 @@ def build_sql_card(theme_name: str, m: dict[str, Any], cfg: dict[str, Any]) -> s
     if latest.get("stars", 0):
         top_str += f" ★{latest['stars']}"
 
+    followers = (m.get("account") or {}).get("followers", 0)
     cols = [
         (24, "ROLE", "Data Eng · ML", t["ink"]),
-        (168, "REPOS", f"{r['public_total']} ({r['original_public']} orig)", t["ink"]),
-        (312, "CONTRIBS_12M", f"{c['total']} (+{c['private']} priv)", t["accent_ink"]),
-        (466, "STREAK", f"{c['longest_streak']}d best · {c['current_streak']}d now", t["ink"]),
-        (618, "PEAK_DAY", f"{wd_names[peak_i]} ({peak_pct}%)", t["ink"]),
-        (734, "LATEST_REPO", top_str, t["accent_ink"]),
+        (160, "REPOS", f"{r['public_total']} ({r['original_public']} orig)", t["ink"]),
+        (296, "CONTRIBS_12M", f"{c['total']} (+{c['private']} priv)", t["accent_ink"]),
+        (444, "STREAK", f"{c['current_streak']}d now · {c['longest_streak']}d best", t["ink"]),
+        (606, "FOLLOWERS", f"{followers} · {wd_names[peak_i]} peak", t["ink"]),
+        (742, "LATEST_REPO", top_str, t["accent_ink"]),
     ]
     tbl_hdr = "".join(f'<text x="{x}" y="77" class="m" font-size="8.6" font-weight="700" fill="{t["ink_3"]}">{lbl}</text>' for x, lbl, _, _ in cols)
-    tbl_val = "".join(f'<text x="{x}" y="97" class="m" font-size="10.4" font-weight="600" fill="{col}">{esc(val)}</text>' for x, _, val, col in cols)
+    tbl_val = "".join(f'<text x="{x}" y="97" class="m" font-size="10.2" font-weight="600" fill="{col}">{esc(val)}</text>' for x, _, val, col in cols)
     css = "@keyframes k{0%,49%{opacity:1}50%,100%{opacity:0}}.k{animation:k 1.2s step-end infinite}"
     body = (
         f'<rect x=".5" y=".5" width="{w-1}" height="{h-1}" rx="14" fill="{t["card"]}" stroke="{t["border"]}"/>'
         f'<circle cx="22" cy="19" r="3.4" fill="{t["accent"]}"/><text x="33" y="22.5" class="m" font-size="9.6" font-weight="600" fill="{t["ink_3"]}">duckdb · profile.sql</text>'
         f'<text x="896" y="22.5" text-anchor="end" class="m" font-size="9" fill="{t["ink_3"]}">1 row · {esc(m["updated_date"])} · live</text>'
         f'<line x1="16" y1="30" x2="904" y2="30" stroke="{t["border_soft"]}"/>'
-        f'<text x="24" y="49" class="m" font-size="10.6" fill="{t["ink_2"]}"><tspan fill="{t["kw"]}" font-weight="700">SELECT</tspan> role, repos, contribs_12m, streak, peak_day, latest_repo <tspan fill="{t["kw"]}" font-weight="700">FROM</tspan> github.pradeep_0918 <tspan fill="{t["kw"]}" font-weight="700">WHERE</tspan> status=<tspan fill="{t["str"]}">\'open_2027\'</tspan>;<tspan class="k" fill="{t["accent"]}"> ▌</tspan></text>'
+        f'<text x="24" y="49" class="m" font-size="10.4" fill="{t["ink_2"]}"><tspan fill="{t["kw"]}" font-weight="700">SELECT</tspan> role, repos, contribs_12m, streak, followers, latest_repo <tspan fill="{t["kw"]}" font-weight="700">FROM</tspan> github.pradeep_0918 <tspan fill="{t["kw"]}" font-weight="700">WHERE</tspan> status=<tspan fill="{t["str"]}">\'open_2027\'</tspan>;<tspan class="k" fill="{t["accent"]}"> ▌</tspan></text>'
         f'<rect x="16" y="61" width="888" height="47" rx="8" fill="{t["card_alt"]}" stroke="{t["border_soft"]}"/>'
         f'{tbl_hdr}<line x1="24" y1="83" x2="896" y2="83" stroke="{t["border_soft"]}"/>{tbl_val}'
     )
-    return svg_doc(w, h, "Live DuckDB Profile Query", f"{r['public_total']} repos, {c['total']} contributions, latest {latest['name']}.", body, css=css)
+    return svg_doc(w, h, "Live DuckDB Profile Query", f"{r['public_total']} repos, {c['total']} contributions, {followers} followers, latest {latest['name']}.", body, css=css)
+
+
+def build_now(theme_name: str, m: dict[str, Any], now: dict[str, Any]) -> str:
+    """3-tile live Bento: Now status (data/now.json) + GATE DA 2027 countdown + Streak/Reach."""
+    t = THEMES[theme_name]
+    w, h = 920, 118
+    c = m["contributions"]
+    r = m["repos"]
+    followers = (m.get("account") or {}).get("followers", 0)
+    today_iso = dt.date.today().isoformat()
+    try:
+        g_target = dt.date.fromisoformat(now.get("goal_date", "2027-02-07"))
+        g_start = dt.date.fromisoformat(now.get("goal_start", "2026-09-01"))
+        g_today = dt.date.fromisoformat(today_iso)
+        days_left = (g_target - g_today).days
+        span = max((g_target - g_start).days, 1)
+        pct = max(0.0, min(1.0, (g_today - g_start).days / span))
+    except ValueError:
+        days_left, pct = 0, 1.0
+
+    if days_left > 0:
+        cd_num, cd_sub = str(days_left), "days left · Feb 2027"
+    elif days_left == 0:
+        cd_num, cd_sub = "TODAY", "All the best!"
+    else:
+        cd_num, cd_sub = "2027", "Class of 2027"
+
+    at_peak = c["current_streak"] >= c["longest_streak"] and c["current_streak"] > 0
+    streak_note = "New best streak!" if at_peak else f"Best: {c['longest_streak']}d"
+    bld = (now.get("building", "")[:63] + "…") if len(now.get("building", "")) > 64 else now.get("building", "")
+    std = (now.get("studying", "")[:63] + "…") if len(now.get("studying", "")) > 64 else now.get("studying", "")
+    opn = (now.get("open_for", "")[:63] + "…") if len(now.get("open_for", "")) > 64 else now.get("open_for", "")
+    css = "@keyframes np{0%,100%{opacity:1}50%{opacity:.35}}.np{animation:np 2.6s ease-in-out infinite}"
+
+    body = (
+        # Left card: Now (x=0..514)
+        f'<rect x=".5" y=".5" width="513" height="117" rx="14" fill="{t["card"]}" stroke="{t["border"]}"/>'
+        f'<text x="22" y="25" class="s" font-size="10.6" font-weight="650" fill="{t["ink"]}">Now</text>'
+        f'<text x="52" y="25" class="m" font-size="9" fill="{t["ink_3"]}">· data/now.json</text>'
+        f'<circle cx="490" cy="21" r="3" fill="{t["accent"]}" class="np"/>'
+        f'<line x1="22" y1="34" x2="492" y2="34" stroke="{t["border_soft"]}"/>'
+        f'<text x="22" y="55" class="m" font-size="8.4" font-weight="700" fill="{t["ink_3"]}">BUILDING</text>'
+        f'<text x="92" y="55" class="s" font-size="10.4" font-weight="500" fill="{t["ink"]}">{esc(bld)}</text>'
+        f'<text x="22" y="76" class="m" font-size="8.4" font-weight="700" fill="{t["ink_3"]}">STUDYING</text>'
+        f'<text x="92" y="76" class="s" font-size="10.4" font-weight="500" fill="{t["ink_2"]}">{esc(std)}</text>'
+        f'<text x="22" y="97" class="m" font-size="8.4" font-weight="700" fill="{t["ink_3"]}">OPEN FOR</text>'
+        f'<text x="92" y="97" class="s" font-size="10.4" font-weight="600" fill="{t["accent_ink"]}">{esc(opn)}</text>'
+        # Center card: Countdown (x=528..728)
+        f'<rect x="528.5" y=".5" width="199" height="117" rx="14" fill="{t["card"]}" stroke="{t["border"]}"/>'
+        f'<text x="548" y="25" class="s" font-size="10.6" font-weight="650" fill="{t["ink"]}">{esc(now.get("goal_label","GATE DA 2027"))}</text>'
+        f'<text x="548" y="67" class="m" font-size="30" font-weight="700" letter-spacing="-1" fill="{t["ink"]}">{esc(cd_num)}</text>'
+        f'<text x="548" y="83" class="s" font-size="9.6" fill="{t["ink_3"]}">{esc(cd_sub)}</text>'
+        f'<rect x="548" y="94" width="159" height="5" rx="2.5" fill="{t["bar_muted"]}"/>'
+        f'<rect x="548" y="94" width="{159*pct:.1f}" height="5" rx="2.5" fill="{t["accent"]}"/>'
+        # Right card: Streak & Reach (x=742..920)
+        f'<rect x="742.5" y=".5" width="177" height="117" rx="14" fill="{t["card"]}" stroke="{t["border"]}"/>'
+        f'<text x="762" y="25" class="s" font-size="10.6" font-weight="650" fill="{t["ink"]}">Momentum</text>'
+        f'<text x="762" y="66" class="m" font-size="30" font-weight="700" letter-spacing="-1" fill="{t["accent_ink"] if at_peak else t["ink"]}">{c["current_streak"]}d</text>'
+        f'<text x="816" y="63" class="s" font-size="10" fill="{t["ink_2"]}">streak</text>'
+        f'<text x="762" y="82" class="s" font-size="9.5" fill="{t["accent_ink"] if at_peak else t["ink_3"]}">{esc(streak_note)}</text>'
+        f'<line x1="762" y1="91" x2="898" y2="91" stroke="{t["border_soft"]}"/>'
+        f'<text x="762" y="106" class="m" font-size="9.2" fill="{t["ink_2"]}"><tspan fill="{t["ink"]}" font-weight="700">{followers}</tspan> followers · <tspan fill="{t["ink"]}" font-weight="700">+{r["created_this_year"]}</tspan> repos/yr</text>'
+    )
+    return svg_doc(w, h, "Live Now Status and GATE DA 2027 Countdown", f"Building {bld}. {cd_num} {cd_sub}. Current streak {c['current_streak']}d, {followers} followers.", body, css=css)
 
 
 def build_dashboard(theme_name: str, m: dict[str, Any]) -> str:
@@ -926,13 +1007,15 @@ def update_readme_markers(m: dict[str, Any], cfg: dict[str, Any]) -> None:
     README_FILE.write_text(txt, encoding="utf-8")
 
 
-def generate_all(m: dict[str, Any], cfg: dict[str, Any]) -> list[Path]:
+def generate_all(m: dict[str, Any], cfg: dict[str, Any], now: dict[str, Any] | None = None) -> list[Path]:
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
     recent_by_name = {r["name"]: r for r in m["repos"].get("recent", [])}
+    now_data = now if now is not None else load_now()
 
     builders: dict[str, Any] = {
         "masthead": lambda th: build_masthead(th, m, cfg),
         "sql-card": lambda th: build_sql_card(th, m, cfg),
+        "now": lambda th: build_now(th, m, now_data),
         "dashboard": lambda th: build_dashboard(th, m),
         "snake": lambda th: build_snake(th, m),
         "arcade-banner": build_arcade_banner,
@@ -966,12 +1049,15 @@ def main() -> None:
     args = parser.parse_args()
 
     cfg = load_config()
+    now_data = load_now()
     if args.refresh:
         metrics = fetch_live_metrics(cfg["login"])
         if args.skip_if_unchanged and DATA_FILE.exists():
             old = json.loads(DATA_FILE.read_text(encoding="utf-8"))
-            if metrics_fingerprint(old, cfg["login"]) == metrics_fingerprint(metrics, cfg["login"]):
-                print("No real metric or repo changes detected; skipping commit.")
+            same_data = metrics_fingerprint(old, cfg["login"], now_data) == metrics_fingerprint(metrics, cfg["login"], now_data)
+            same_day = old.get("updated_date") == metrics.get("updated_date")
+            if same_data and same_day:
+                print("No real metric or day changes detected; skipping commit.")
                 return
         DATA_FILE.parent.mkdir(parents=True, exist_ok=True)
         DATA_FILE.write_text(json.dumps(metrics, indent=2), encoding="utf-8")
@@ -983,7 +1069,7 @@ def main() -> None:
     else:
         metrics = json.loads(DATA_FILE.read_text(encoding="utf-8"))
 
-    written = generate_all(metrics, cfg)
+    written = generate_all(metrics, cfg, now_data)
     if args.update_readme:
         update_readme_markers(metrics, cfg)
     print(f"Generated {len(written)} ultra-light SVGs in {ASSETS_DIR}")

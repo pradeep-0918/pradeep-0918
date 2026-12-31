@@ -25,6 +25,14 @@
 <br />
 
 <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/now-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/now-light.svg" />
+  <img alt="Live Now status, GATE DA 2027 countdown, and current streak momentum." src="assets/now-light.svg" width="100%" />
+</picture>
+
+<br />
+
+<picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/dashboard-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="assets/dashboard-light.svg" />
   <img alt="GitHub activity matrix, monthly contributions, weekly rhythm, and live portfolio health ring." src="assets/dashboard-light.svg" width="100%" />
