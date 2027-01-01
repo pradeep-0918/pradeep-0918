@@ -17,9 +17,15 @@
 </p>
 
 <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/sec-telemetry-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/sec-telemetry-light.svg" />
+  <img alt="01 Telemetry and Live Focus" src="assets/sec-telemetry-light.svg" width="100%" />
+</picture>
+
+<picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/sql-card-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="assets/sql-card-light.svg" />
-  <img alt="Live DuckDB SQL profile console summarizing repos, contributions, streak, and latest repository." src="assets/sql-card-light.svg" width="100%" />
+  <img alt="Live DuckDB SQL profile console summarizing repos, contributions, streak, followers, and latest repository." src="assets/sql-card-light.svg" width="100%" />
 </picture>
 
 <br />
@@ -27,7 +33,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/now-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="assets/now-light.svg" />
-  <img alt="Live Now status, GATE DA 2027 countdown, and current streak momentum." src="assets/now-light.svg" width="100%" />
+  <img alt="Live Now status, GATE DA 2027 radial countdown, and 7-day Momentum strip." src="assets/now-light.svg" width="100%" />
 </picture>
 
 <br />
@@ -35,7 +41,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/dashboard-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="assets/dashboard-light.svg" />
-  <img alt="GitHub activity matrix, monthly contributions, weekly rhythm, and live portfolio health ring." src="assets/dashboard-light.svg" width="100%" />
+  <img alt="GitHub activity matrix, monthly contributions breakdown, weekly rhythm, and live portfolio health ring." src="assets/dashboard-light.svg" width="100%" />
 </picture>
 
 <br />
@@ -48,7 +54,13 @@
   </picture>
 </a>
 
-### Selected work
+<br />
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/sec-work-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/sec-work-light.svg" />
+  <img alt="02 Selected Work" src="assets/sec-work-light.svg" width="100%" />
+</picture>
 
 <p align="center">
   <a href="https://github.com/pradeep-0918/gate-da-2027-studio"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-gate-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/card-gate-light.svg" /><img src="assets/card-gate-light.svg" width="49%" alt="GATE DA 2027 Studio" /></picture></a>
@@ -60,7 +72,13 @@
 
 Also explore: [`GATE DA Live App ↗`](https://pradeep-0918.github.io/gate-da-2027-studio/) · [`DE Obsidian Vault`](https://github.com/pradeep-0918/Obsidian-Notes-For-DataEngineer) · [`Clickstream Pipeline Spec`](https://github.com/pradeep-0918/Real_Time_Clickstream_Analytics_Pipeline-) *(design doc)*
 
-### Interactive arcade
+<br />
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/sec-arcade-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/sec-arcade-light.svg" />
+  <img alt="03 Interactive Arcade" src="assets/sec-arcade-light.svg" width="100%" />
+</picture>
 
 <p align="center">
   <a href="https://pradeep-0918.github.io/pradeep-0918/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/arcade-banner-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/arcade-banner-light.svg" /><img src="assets/arcade-banner-light.svg" width="49%" alt="Play Pipeline Rush 60fps browser arcade game" /></picture></a>
@@ -81,7 +99,13 @@ Also explore: [`GATE DA Live App ↗`](https://pradeep-0918.github.io/gate-da-20
 
 <!-- AUTO:GAME_PAD:END -->
 
-### Education, experience &amp; skills
+<br />
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/sec-journey-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/sec-journey-light.svg" />
+  <img alt="04 Journey and Stack" src="assets/sec-journey-light.svg" width="100%" />
+</picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/journey-dark.svg" />
@@ -89,7 +113,13 @@ Also explore: [`GATE DA Live App ↗`](https://pradeep-0918.github.io/gate-da-20
   <img alt="Education timeline (B.E. CSE CGPA 8.38, HSC 82.3%), 1M1B Foundation internship, hackathons, tech stack, and DSA/SQL practice." src="assets/journey-light.svg" width="100%" />
 </picture>
 
-### Recently updated *(auto-synced)*
+<br />
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/sec-recent-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/sec-recent-light.svg" />
+  <img alt="05 Recently Updated" src="assets/sec-recent-light.svg" width="100%" />
+</picture>
 
 <!-- AUTO:RECENT:START -->
 

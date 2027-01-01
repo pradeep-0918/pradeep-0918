@@ -43,7 +43,7 @@ jobs:
           python - <<'PY'
           import pathlib, sys, xml.etree.ElementTree as ET
           svgs = sorted(pathlib.Path("assets").glob("*.svg"))
-          assert len(svgs) == 24, f"Expected 24 SVGs, got {len(svgs)}"
+          assert len(svgs) == 34, f"Expected 34 SVGs, got {len(svgs)}"
           total = 0
           for p in svgs:
               ET.parse(p)
