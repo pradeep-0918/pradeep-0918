@@ -358,22 +358,22 @@
     {
       "name": "Jupyter Notebook",
       "bytes": 2745340,
-      "pct": 33.5
+      "pct": 33.4
     },
     {
       "name": "Python",
-      "bytes": 2299909,
-      "pct": 28.1
+      "bytes": 2321925,
+      "pct": 28.3
     },
     {
       "name": "TypeScript",
       "bytes": 1765497,
-      "pct": 21.6
+      "pct": 21.5
     },
     {
       "name": "JavaScript",
       "bytes": 1036205,
-      "pct": 12.7
+      "pct": 12.6
     },
     {
       "name": "Other",
