@@ -127,7 +127,7 @@ Also explore: [`GATE DA Live App ↗`](https://pradeep-0918.github.io/gate-da-20
 |---|---|---|
 | [`notebook-widgets`](https://github.com/pradeep-0918/notebook-widgets) `NEW` | HTML | Dec 30 |
 | [`gate-da-2027-studio`](https://github.com/pradeep-0918/gate-da-2027-studio) `NEW` — GATE DA 2027 Studio v12.2: 21K+ Qs (10K bank + 10.3K topic dri… | Python · ★ 1 | Dec 28 |
-| [`zippto-night-owl`](https://github.com/pradeep-0918/zippto-night-owl) `NEW` — Quick-commerce unit economics & free-delivery experiment audit… | Python | Dec 25 |
+| [`zippto-night-owl`](https://github.com/pradeep-0918/zippto-night-owl) — Quick-commerce unit economics & free-delivery experiment audit… | Python | Dec 25 |
 | [`Obsidian-Notes-For-DataEngineer`](https://github.com/pradeep-0918/Obsidian-Notes-For-DataEngineer) — Structured Obsidian vault covering SQL, Apache Spark, Kafka, C… | Docs / SQL | Dec 23 |
 | [`HCL`](https://github.com/pradeep-0918/HCL) — Structured Obsidian notes and roadmap for HCL on-campus placem… | Docs / SQL | Dec 23 |
 | [`SCT_ML_04`](https://github.com/pradeep-0918/SCT_ML_04) — SkillCraft Technology ML Task 4: Hand gesture recognition mode… | Python | Dec 23 |
@@ -140,6 +140,6 @@ Also explore: [`GATE DA Live App ↗`](https://pradeep-0918.github.io/gate-da-20
 
 <!-- AUTO:FOOTER:START -->
 
-<sub>Trichy, India · 46 public repos · 324 contribs (12m) · Health 76% · Synced 2027-01-01 · <a href="https://github.com/pradeep-0918/pradeep-0918/actions/workflows/update-dashboard.yml">Sync now ↗</a></sub>
+<sub>Trichy, India · 46 public repos · 324 contribs (12m) · Health 76% · Synced 2027-01-02 · <a href="https://github.com/pradeep-0918/pradeep-0918/actions/workflows/update-dashboard.yml">Sync now ↗</a></sub>
 
 <!-- AUTO:FOOTER:END -->
